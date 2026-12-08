@@ -3,6 +3,10 @@ import { useApp } from "../context/AppContext";
 
 export function FeedPage() {
   const { feed, settings } = useApp();
+  const commonPreview = settings.commonTopics.slice(0, 2).join(", ");
+  const hasPerLang = Object.values(settings.topicsByLanguage).some(
+    (topics) => topics.length > 0,
+  );
 
   return (
     <div className="page page--feed">
@@ -14,17 +18,18 @@ export function FeedPage() {
           {settings.languages.length
             ? settings.languages.slice(0, 3).join(", ")
             : "all languages"}
-          {settings.topics.length
-            ? ` · ${settings.topics.slice(0, 2).join(", ")}`
-            : ""}
-          {settings.topics.length > 2 ? "…" : ""}
+          {commonPreview ? ` · common: ${commonPreview}` : ""}
+          {settings.commonTopics.length > 2 ? "…" : ""}
+          {hasPerLang ? " · plus per-language topics" : ""}
         </p>
       </header>
 
       {feed.length === 0 ? (
         <div className="empty-state">
           <h2>Nothing matches yet</h2>
-          <p>Pick at least one language in Settings, or clear a few dislikes.</p>
+          <p>
+            Pick languages and topics in Settings, or clear a few dislikes.
+          </p>
         </div>
       ) : (
         <div className="feed-list">
@@ -39,7 +44,9 @@ export function FeedPage() {
           ))}
         </div>
       )}
-      <p className="sample-note">Showing sample multilingual stories while live APIs are unconnected.</p>
+      <p className="sample-note">
+        Showing sample multilingual stories while live APIs are unconnected.
+      </p>
     </div>
   );
 }

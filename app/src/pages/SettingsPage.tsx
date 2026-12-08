@@ -6,39 +6,81 @@ export function SettingsPage() {
     settings,
     languageOptions,
     topicOptions,
-    toggleLanguage,
-    toggleTopic,
+    topicOptionsForFocusedLanguage,
+    selectLanguage,
+    toggleCommonTopic,
+    toggleLanguageTopic,
     addLanguage,
-    addTopic,
+    addCommonTopic,
+    addLanguageTopic,
   } = useApp();
+
+  const focused = settings.focusedLanguage;
+  const languageTopics = focused
+    ? (settings.topicsByLanguage[focused] ?? [])
+    : [];
 
   return (
     <div className="page page--settings">
       <header className="page-header page-header--center">
         <p className="brand">Currents</p>
         <h1>Setting</h1>
-        <p className="lede">Choose languages and topics that shape your feed.</p>
+        <p className="lede">
+          Common topics apply everywhere; add extras per selected language.
+        </p>
       </header>
 
       <TagPicker
+        label="Common Topics"
+        hint="Applied to the news feed in all languages selected."
+        options={topicOptions}
+        selected={settings.commonTopics}
+        onToggle={toggleCommonTopic}
+        onAdd={addCommonTopic}
+        placeholder="Custom common topic"
+      />
+
+      <TagPicker
         label="Language"
-        hint="Multi-select tags — tap to toggle, or add your own."
+        hint="Tap a language to select and edit it. Tap a different selected language to switch. Tap the focused one again to remove."
         options={languageOptions}
         selected={settings.languages}
-        onToggle={toggleLanguage}
+        focused={focused}
+        onToggle={selectLanguage}
         onAdd={addLanguage}
         placeholder="Custom language"
       />
 
-      <TagPicker
-        label="Topics"
-        hint="Multi-optional tags and custom-made tags shape what appears."
-        options={topicOptions}
-        selected={settings.topics}
-        onToggle={toggleTopic}
-        onAdd={addTopic}
-        placeholder="Custom topic"
-      />
+      <section className="lang-topics">
+        <div className="tag-section__head">
+          <h2>Topics per language (Selected)</h2>
+          <p>Options already in Common Topics are hidden here.</p>
+        </div>
+
+        {focused && settings.languages.includes(focused) ? (
+          <div className="lang-topics__panel">
+            <div className="lang-topics__badge">
+              <span>{focused}</span>
+              <span className="lang-topics__check" aria-hidden="true">
+                ✓
+              </span>
+            </div>
+            <TagPicker
+              embedded
+              label={`${focused} topics`}
+              options={topicOptionsForFocusedLanguage}
+              selected={languageTopics}
+              onToggle={toggleLanguageTopic}
+              onAdd={addLanguageTopic}
+              placeholder={`Topic for ${focused}`}
+            />
+          </div>
+        ) : (
+          <div className="empty-state empty-state--compact">
+            <p>Select a language above to set topics unique to that language.</p>
+          </div>
+        )}
+      </section>
     </div>
   );
 }

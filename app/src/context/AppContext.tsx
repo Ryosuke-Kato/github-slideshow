@@ -11,10 +11,12 @@ import { rankFeed } from "../lib/rank";
 import {
   allLanguageOptions,
   allTopicOptions,
+  languageTopicOptions,
   loadReactions,
   loadSettings,
   saveReactions,
   saveSettings,
+  stripCommonFromLanguageMap,
   type Reaction,
   type UserReactions,
   type UserSettings,
@@ -27,14 +29,18 @@ interface AppContextValue {
   topicOptions: string[];
   feed: FeedItem[];
   savedItems: FeedItem[];
-  toggleLanguage: (lang: string) => void;
-  toggleTopic: (topic: string) => void;
+  /** Language click: select+focus, focus if already selected, or deselect if focused. */
+  selectLanguage: (lang: string) => void;
+  toggleCommonTopic: (topic: string) => void;
+  toggleLanguageTopic: (topic: string) => void;
   addLanguage: (lang: string) => void;
-  addTopic: (topic: string) => void;
+  addCommonTopic: (topic: string) => void;
+  addLanguageTopic: (topic: string) => void;
   setReaction: (id: string, reaction: Reaction) => void;
   toggleSaved: (id: string) => void;
   getReaction: (id: string) => Reaction;
   isSaved: (id: string) => boolean;
+  topicOptionsForFocusedLanguage: string[];
 }
 
 const AppContext = createContext<AppContextValue | null>(null);
@@ -53,6 +59,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const languageOptions = useMemo(() => allLanguageOptions(settings), [settings]);
   const topicOptions = useMemo(() => allTopicOptions(settings), [settings]);
+  const topicOptionsForFocusedLanguage = useMemo(() => {
+    if (!settings.focusedLanguage) return [];
+    return languageTopicOptions(settings);
+  }, [settings]);
 
   const feed = useMemo(
     () => rankFeed(FEED_ITEMS, settings, reactions),
@@ -64,25 +74,60 @@ export function AppProvider({ children }: { children: ReactNode }) {
     [reactions],
   );
 
-  const toggleLanguage = (lang: string) => {
+  const selectLanguage = (lang: string) => {
     setSettings((prev) => {
-      const has = prev.languages.includes(lang);
+      const selected = prev.languages.includes(lang);
+      if (selected) {
+        if (prev.focusedLanguage === lang) {
+          const languages = prev.languages.filter((l) => l !== lang);
+          const { [lang]: _removed, ...rest } = prev.topicsByLanguage;
+          return {
+            ...prev,
+            languages,
+            topicsByLanguage: rest,
+            focusedLanguage: languages[0] ?? null,
+          };
+        }
+        return { ...prev, focusedLanguage: lang };
+      }
       return {
         ...prev,
-        languages: has
-          ? prev.languages.filter((l) => l !== lang)
-          : [...prev.languages, lang],
+        languages: [...prev.languages, lang],
+        focusedLanguage: lang,
       };
     });
   };
 
-  const toggleTopic = (topic: string) => {
+  const toggleCommonTopic = (topic: string) => {
     setSettings((prev) => {
-      const has = prev.topics.includes(topic);
+      const has = prev.commonTopics.includes(topic);
+      const commonTopics = has
+        ? prev.commonTopics.filter((t) => t !== topic)
+        : [...prev.commonTopics, topic];
       return {
         ...prev,
-        topics: has ? prev.topics.filter((t) => t !== topic) : [...prev.topics, topic],
+        commonTopics,
+        // Drop from per-language lists when moved into common (sketch note).
+        topicsByLanguage: has
+          ? prev.topicsByLanguage
+          : stripCommonFromLanguageMap(prev.topicsByLanguage, commonTopics),
       };
+    });
+  };
+
+  const toggleLanguageTopic = (topic: string) => {
+    setSettings((prev) => {
+      const lang = prev.focusedLanguage;
+      if (!lang || prev.commonTopics.includes(topic)) return prev;
+      const current = prev.topicsByLanguage[lang] ?? [];
+      const has = current.includes(topic);
+      const nextTopics = has
+        ? current.filter((t) => t !== topic)
+        : [...current, topic];
+      const topicsByLanguage = { ...prev.topicsByLanguage };
+      if (nextTopics.length === 0) delete topicsByLanguage[lang];
+      else topicsByLanguage[lang] = nextTopics;
+      return { ...prev, topicsByLanguage };
     });
   };
 
@@ -96,21 +141,57 @@ export function AppProvider({ children }: { children: ReactNode }) {
       const languages = prev.languages.includes(trimmed)
         ? prev.languages
         : [...prev.languages, trimmed];
-      return { ...prev, customLanguages, languages };
+      return {
+        ...prev,
+        customLanguages,
+        languages,
+        focusedLanguage: trimmed,
+      };
     });
   };
 
-  const addTopic = (topic: string) => {
+  const addCommonTopic = (topic: string) => {
     const trimmed = topic.trim();
     if (!trimmed) return;
     setSettings((prev) => {
       const customTopics = prev.customTopics.includes(trimmed)
         ? prev.customTopics
         : [...prev.customTopics, trimmed];
-      const topics = prev.topics.includes(trimmed)
-        ? prev.topics
-        : [...prev.topics, trimmed];
-      return { ...prev, customTopics, topics };
+      const commonTopics = prev.commonTopics.includes(trimmed)
+        ? prev.commonTopics
+        : [...prev.commonTopics, trimmed];
+      return {
+        ...prev,
+        customTopics,
+        commonTopics,
+        topicsByLanguage: stripCommonFromLanguageMap(
+          prev.topicsByLanguage,
+          commonTopics,
+        ),
+      };
+    });
+  };
+
+  const addLanguageTopic = (topic: string) => {
+    const trimmed = topic.trim();
+    if (!trimmed) return;
+    setSettings((prev) => {
+      const lang = prev.focusedLanguage;
+      if (!lang) return prev;
+      // If it belongs in common already, ignore for per-language.
+      if (prev.commonTopics.includes(trimmed)) return prev;
+      const customTopics = prev.customTopics.includes(trimmed)
+        ? prev.customTopics
+        : [...prev.customTopics, trimmed];
+      const current = prev.topicsByLanguage[lang] ?? [];
+      const nextTopics = current.includes(trimmed)
+        ? current
+        : [...current, trimmed];
+      return {
+        ...prev,
+        customTopics,
+        topicsByLanguage: { ...prev.topicsByLanguage, [lang]: nextTopics },
+      };
     });
   };
 
@@ -147,14 +228,17 @@ export function AppProvider({ children }: { children: ReactNode }) {
     topicOptions,
     feed,
     savedItems,
-    toggleLanguage,
-    toggleTopic,
+    selectLanguage,
+    toggleCommonTopic,
+    toggleLanguageTopic,
     addLanguage,
-    addTopic,
+    addCommonTopic,
+    addLanguageTopic,
     setReaction,
     toggleSaved,
     getReaction,
     isSaved,
+    topicOptionsForFocusedLanguage,
   };
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

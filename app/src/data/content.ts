@@ -20,6 +20,8 @@ export const DEFAULT_LANGUAGES = ["English", "Français", "中文", "Español", 
 export const DEFAULT_TOPICS = [
   "Politics",
   "Technology",
+  "Food",
+  "History",
   "Science",
   "Business",
   "Culture",
@@ -259,5 +261,47 @@ export const FEED_ITEMS: FeedItem[] = [
     source: "宇宙ラボ",
     publishedAt: "2026-12-03T03:00:00Z",
     url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+  },
+  {
+    id: "news-11",
+    type: "news",
+    title: "City markets revive forgotten grain breads",
+    description:
+      "Bakers across the Midwest are milling heritage wheat again, drawing weekend lines for loaves that taste like archives.",
+    language: "English",
+    topic: "Food",
+    imageUrl:
+      "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=640&h=360&fit=crop",
+    source: "Table Notes",
+    publishedAt: "2026-12-05T10:05:00Z",
+    url: "#",
+  },
+  {
+    id: "news-12",
+    type: "news",
+    title: "中国芯片初创公司公布低功耗推理方案",
+    description:
+      "面向边缘设备的新型加速器宣称在同样精度下功耗下降三成，引发供应链关注。",
+    language: "中文",
+    topic: "Technology",
+    imageUrl:
+      "https://images.unsplash.com/photo-1518770660439-4636190af475?w=640&h=360&fit=crop",
+    source: "科技周刊",
+    publishedAt: "2026-12-05T04:40:00Z",
+    url: "#",
+  },
+  {
+    id: "news-13",
+    type: "news",
+    title: "Archives digitize letters from the 1918 flu",
+    description:
+      "A university consortium released searchable scans that map how families described quarantine life a century ago.",
+    language: "English",
+    topic: "History",
+    imageUrl:
+      "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=640&h=360&fit=crop",
+    source: "Past Forward",
+    publishedAt: "2026-12-04T13:20:00Z",
+    url: "#",
   },
 ];
