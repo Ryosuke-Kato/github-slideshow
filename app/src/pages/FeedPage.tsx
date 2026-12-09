@@ -2,7 +2,7 @@ import { FeedCard } from "../components/FeedCard";
 import { useApp } from "../context/AppContext";
 
 export function FeedPage() {
-  const { feed, settings } = useApp();
+  const { feed, settings, newsStatus, feedLoading } = useApp();
   const commonPreview = settings.commonTopics.slice(0, 2).join(", ");
   const hasPerLang = Object.values(settings.topicsByLanguage).some(
     (topics) => topics.length > 0,
@@ -24,7 +24,12 @@ export function FeedPage() {
         </p>
       </header>
 
-      {feed.length === 0 ? (
+      {feedLoading ? (
+        <div className="empty-state">
+          <h2>Loading live news…</h2>
+          <p>Fetching from NewsAPI.ai for your languages and topics.</p>
+        </div>
+      ) : feed.length === 0 ? (
         <div className="empty-state">
           <h2>Nothing matches yet</h2>
           <p>
@@ -45,7 +50,12 @@ export function FeedPage() {
         </div>
       )}
       <p className="sample-note">
-        Showing sample multilingual stories while live APIs are unconnected.
+        {newsStatus.kind === "live" &&
+          `Live news via NewsAPI.ai (${newsStatus.count}) · YouTube items are still sample clips.`}
+        {newsStatus.kind === "sample" &&
+          "Showing sample stories. Add a free NewsAPI.ai key in Settings for live articles."}
+        {newsStatus.kind === "error" &&
+          `Live fetch failed (${newsStatus.message}). Showing sample corpus.`}
       </p>
     </div>
   );

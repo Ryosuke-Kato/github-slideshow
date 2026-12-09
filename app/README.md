@@ -43,8 +43,16 @@ npm run android:open
 - JDK 17+
 - Android SDK (platform 36 / build-tools) with `ANDROID_HOME` set
 
+### Live news (NewsAPI.ai free plan)
+
+1. Create a free key at [newsapi.ai/free-news-api](https://newsapi.ai/free-news-api) (2,000 tokens).
+2. In the app: **Settings** → paste the key → **Save** (or **Refresh feed**).
+3. The key is stored only on-device in `localStorage` (never committed).
+4. Without a key, Currents uses the sample corpus. YouTube cards stay sample either way.
+
+Each refresh of recent articles (last ~31 days) costs **1 token**.
+
 ### Notes
 
 - Preferences and reactions persist in `localStorage` (WebView).
-- Content is sample data (stands in for live news / YouTube APIs).
 - Debug APK is unsigned for sideload demos only — not Play Store ready.

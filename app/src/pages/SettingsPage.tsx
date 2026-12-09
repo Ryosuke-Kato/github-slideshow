@@ -1,3 +1,4 @@
+import { useEffect, useState, type FormEvent } from "react";
 import { TagPicker } from "../components/TagPicker";
 import { useApp } from "../context/AppContext";
 
@@ -7,6 +8,11 @@ export function SettingsPage() {
     languageOptions,
     topicOptions,
     topicOptionsForFocusedLanguage,
+    newsApiKey,
+    newsStatus,
+    feedLoading,
+    setNewsApiKey,
+    refreshFeed,
     selectLanguage,
     toggleCommonTopic,
     toggleLanguageTopic,
@@ -15,10 +21,19 @@ export function SettingsPage() {
     addLanguageTopic,
   } = useApp();
 
+  const [draftKey, setDraftKey] = useState(newsApiKey);
+  useEffect(() => {
+    setDraftKey(newsApiKey);
+  }, [newsApiKey]);
   const focused = settings.focusedLanguage;
   const languageTopics = focused
     ? (settings.topicsByLanguage[focused] ?? [])
     : [];
+
+  const saveKey = (e: FormEvent) => {
+    e.preventDefault();
+    setNewsApiKey(draftKey.trim());
+  };
 
   return (
     <div className="page page--settings">
@@ -29,6 +44,63 @@ export function SettingsPage() {
           Common topics apply everywhere; add extras per selected language.
         </p>
       </header>
+
+      <section className="tag-section api-section">
+        <div className="tag-section__head">
+          <h2>NewsAPI.ai</h2>
+          <p>
+            Free plan key from{" "}
+            <a
+              href="https://newsapi.ai/free-news-api"
+              target="_blank"
+              rel="noreferrer"
+            >
+              newsapi.ai
+            </a>{" "}
+            (2,000 tokens). Stored only on this device. Leave empty to use sample
+            articles.
+          </p>
+        </div>
+        <form className="api-key-form" onSubmit={saveKey}>
+          <input
+            type="password"
+            autoComplete="off"
+            spellCheck={false}
+            placeholder="Paste free API key"
+            value={draftKey}
+            onChange={(e) => setDraftKey(e.target.value)}
+            aria-label="NewsAPI.ai API key"
+          />
+          <button type="submit" className="tag-add-confirm">
+            Save
+          </button>
+          <button
+            type="button"
+            className="tag-add-cancel"
+            onClick={() => {
+              setDraftKey("");
+              setNewsApiKey("");
+            }}
+          >
+            Clear
+          </button>
+          <button
+            type="button"
+            className="tag-add-confirm api-refresh"
+            onClick={() => refreshFeed()}
+            disabled={feedLoading || !newsApiKey.trim()}
+          >
+            {feedLoading ? "Loading…" : "Refresh feed"}
+          </button>
+        </form>
+        <p className="api-status" role="status">
+          {newsStatus.kind === "live" &&
+            `Live · ${newsStatus.count} articles (1 token / refresh)`}
+          {newsStatus.kind === "sample" &&
+            "Sample corpus · add a key to pull live news"}
+          {newsStatus.kind === "error" && `Error · ${newsStatus.message}`}
+        </p>
+      </section>
 
       <TagPicker
         label="Common Topics"

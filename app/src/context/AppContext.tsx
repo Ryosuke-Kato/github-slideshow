@@ -1,5 +1,6 @@
 import {
   createContext,
+  useCallback,
   useContext,
   useEffect,
   useMemo,
@@ -7,13 +8,16 @@ import {
   type ReactNode,
 } from "react";
 import { FEED_ITEMS, type FeedItem } from "../data/content";
+import { fetchNewsArticles, type NewsFetchStatus } from "../lib/newsapi";
 import { rankFeed } from "../lib/rank";
 import {
   allLanguageOptions,
   allTopicOptions,
   languageTopicOptions,
+  loadNewsApiKey,
   loadReactions,
   loadSettings,
+  saveNewsApiKey,
   saveReactions,
   saveSettings,
   stripCommonFromLanguageMap,
@@ -29,6 +33,11 @@ interface AppContextValue {
   topicOptions: string[];
   feed: FeedItem[];
   savedItems: FeedItem[];
+  newsApiKey: string;
+  newsStatus: NewsFetchStatus;
+  feedLoading: boolean;
+  setNewsApiKey: (key: string) => void;
+  refreshFeed: () => void;
   /** Language click: select+focus, focus if already selected, or deselect if focused. */
   selectLanguage: (lang: string) => void;
   toggleCommonTopic: (topic: string) => void;
@@ -45,9 +54,21 @@ interface AppContextValue {
 
 const AppContext = createContext<AppContextValue | null>(null);
 
+function mergeCorpus(liveNews: FeedItem[], useLiveNews: boolean): FeedItem[] {
+  const youtube = FEED_ITEMS.filter((item) => item.type === "youtube");
+  if (!useLiveNews) return FEED_ITEMS;
+  // Live news replaces sample news; keep YouTube samples for mixed feed demos.
+  return [...liveNews, ...youtube];
+}
+
 export function AppProvider({ children }: { children: ReactNode }) {
   const [settings, setSettings] = useState<UserSettings>(() => loadSettings());
   const [reactions, setReactions] = useState<UserReactions>(() => loadReactions());
+  const [newsApiKey, setNewsApiKeyState] = useState(() => loadNewsApiKey());
+  const [liveNews, setLiveNews] = useState<FeedItem[]>([]);
+  const [newsStatus, setNewsStatus] = useState<NewsFetchStatus>({ kind: "sample" });
+  const [feedLoading, setFeedLoading] = useState(false);
+  const [refreshNonce, setRefreshNonce] = useState(0);
 
   useEffect(() => {
     saveSettings(settings);
@@ -57,6 +78,32 @@ export function AppProvider({ children }: { children: ReactNode }) {
     saveReactions(reactions);
   }, [reactions]);
 
+  useEffect(() => {
+    saveNewsApiKey(newsApiKey);
+  }, [newsApiKey]);
+
+  useEffect(() => {
+    let cancelled = false;
+    const run = async () => {
+      if (!newsApiKey.trim()) {
+        setLiveNews([]);
+        setNewsStatus({ kind: "sample" });
+        setFeedLoading(false);
+        return;
+      }
+      setFeedLoading(true);
+      const result = await fetchNewsArticles(settings, newsApiKey);
+      if (cancelled) return;
+      setLiveNews(result.items);
+      setNewsStatus(result.status);
+      setFeedLoading(false);
+    };
+    void run();
+    return () => {
+      cancelled = true;
+    };
+  }, [settings, newsApiKey, refreshNonce]);
+
   const languageOptions = useMemo(() => allLanguageOptions(settings), [settings]);
   const topicOptions = useMemo(() => allTopicOptions(settings), [settings]);
   const topicOptionsForFocusedLanguage = useMemo(() => {
@@ -64,15 +111,28 @@ export function AppProvider({ children }: { children: ReactNode }) {
     return languageTopicOptions(settings);
   }, [settings]);
 
+  const corpus = useMemo(
+    () => mergeCorpus(liveNews, newsStatus.kind === "live" && liveNews.length > 0),
+    [liveNews, newsStatus],
+  );
+
   const feed = useMemo(
-    () => rankFeed(FEED_ITEMS, settings, reactions),
-    [settings, reactions],
+    () => rankFeed(corpus, settings, reactions),
+    [corpus, settings, reactions],
   );
 
   const savedItems = useMemo(
-    () => FEED_ITEMS.filter((item) => reactions[item.id]?.saved),
-    [reactions],
+    () => corpus.filter((item) => reactions[item.id]?.saved),
+    [corpus, reactions],
   );
+
+  const setNewsApiKey = useCallback((key: string) => {
+    setNewsApiKeyState(key);
+  }, []);
+
+  const refreshFeed = useCallback(() => {
+    setRefreshNonce((n) => n + 1);
+  }, []);
 
   const selectLanguage = (lang: string) => {
     setSettings((prev) => {
@@ -107,7 +167,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
       return {
         ...prev,
         commonTopics,
-        // Drop from per-language lists when moved into common (sketch note).
         topicsByLanguage: has
           ? prev.topicsByLanguage
           : stripCommonFromLanguageMap(prev.topicsByLanguage, commonTopics),
@@ -178,7 +237,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setSettings((prev) => {
       const lang = prev.focusedLanguage;
       if (!lang) return prev;
-      // If it belongs in common already, ignore for per-language.
       if (prev.commonTopics.includes(trimmed)) return prev;
       const customTopics = prev.customTopics.includes(trimmed)
         ? prev.customTopics
@@ -228,6 +286,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
     topicOptions,
     feed,
     savedItems,
+    newsApiKey,
+    newsStatus,
+    feedLoading,
+    setNewsApiKey,
+    refreshFeed,
     selectLanguage,
     toggleCommonTopic,
     toggleLanguageTopic,
