@@ -27,7 +27,7 @@ export function FeedPage() {
       {feedLoading ? (
         <div className="empty-state">
           <h2>Loading live news…</h2>
-          <p>Fetching from NewsAPI.ai for your languages and topics.</p>
+          <p>Fetching from NewsAPI.org for your languages and topics.</p>
         </div>
       ) : feed.length === 0 ? (
         <div className="empty-state">
@@ -51,9 +51,9 @@ export function FeedPage() {
       )}
       <p className="sample-note">
         {newsStatus.kind === "live" &&
-          `Live news via NewsAPI.ai (${newsStatus.count}) · YouTube items are still sample clips.`}
+          `Live news via NewsAPI.org (${newsStatus.count}${newsStatus.cached ? ", cached" : ""}) · YouTube items are still sample clips.`}
         {newsStatus.kind === "sample" &&
-          "Showing sample stories. Add a free NewsAPI.ai key in Settings for live articles."}
+          "Showing sample stories. Add a free NewsAPI.org key in Settings for live articles."}
         {newsStatus.kind === "error" &&
           `Live fetch failed (${newsStatus.message}). Showing sample corpus.`}
       </p>

@@ -47,18 +47,14 @@ export function SettingsPage() {
 
       <section className="tag-section api-section">
         <div className="tag-section__head">
-          <h2>NewsAPI.ai</h2>
+          <h2>NewsAPI.org</h2>
           <p>
-            Free plan key from{" "}
-            <a
-              href="https://newsapi.ai/free-news-api"
-              target="_blank"
-              rel="noreferrer"
-            >
-              newsapi.ai
+            Free developer key from{" "}
+            <a href="https://newsapi.org/register" target="_blank" rel="noreferrer">
+              newsapi.org
             </a>{" "}
-            (2,000 tokens). Stored only on this device. Leave empty to use sample
-            articles.
+            (100 requests/day). Languages: English, Français, 中文, Español.
+            Key stays on this device. Leave empty for sample articles.
           </p>
         </div>
         <form className="api-key-form" onSubmit={saveKey}>
@@ -66,10 +62,10 @@ export function SettingsPage() {
             type="password"
             autoComplete="off"
             spellCheck={false}
-            placeholder="Paste free API key"
+            placeholder="Paste NewsAPI.org key"
             value={draftKey}
             onChange={(e) => setDraftKey(e.target.value)}
-            aria-label="NewsAPI.ai API key"
+            aria-label="NewsAPI.org API key"
           />
           <button type="submit" className="tag-add-confirm">
             Save
@@ -95,9 +91,9 @@ export function SettingsPage() {
         </form>
         <p className="api-status" role="status">
           {newsStatus.kind === "live" &&
-            `Live · ${newsStatus.count} articles (1 token / refresh)`}
+            `Live · ${newsStatus.count} articles${newsStatus.cached ? " (cached 15m)" : ""}`}
           {newsStatus.kind === "sample" &&
-            "Sample corpus · add a key to pull live news"}
+            "Sample corpus · add a NewsAPI.org key to pull live news"}
           {newsStatus.kind === "error" && `Error · ${newsStatus.message}`}
         </p>
       </section>

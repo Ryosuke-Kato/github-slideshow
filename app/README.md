@@ -43,14 +43,14 @@ npm run android:open
 - JDK 17+
 - Android SDK (platform 36 / build-tools) with `ANDROID_HOME` set
 
-### Live news (NewsAPI.ai free plan)
+### Live news (NewsAPI.org developer plan)
 
-1. Create a free key at [newsapi.ai/free-news-api](https://newsapi.ai/free-news-api) (2,000 tokens).
+1. Create a free developer key at [newsapi.org/register](https://newsapi.org/register) (100 requests/day).
 2. In the app: **Settings** → paste the key → **Save** (or **Refresh feed**).
 3. The key is stored only on-device in `localStorage` (never committed).
 4. Without a key, Currents uses the sample corpus. YouTube cards stay sample either way.
 
-Each refresh of recent articles (last ~31 days) costs **1 token**.
+**Quota-friendly behavior:** one request per supported language (en/fr/zh/es), topic OR-query, 15‑minute on-device cache. Japanese is not supported by NewsAPI.org’s language filter.
 
 ### Notes
 

@@ -2,58 +2,48 @@ import { Capacitor, CapacitorHttp } from "@capacitor/core";
 import type { FeedItem } from "../data/content";
 import { effectiveTopicsForLanguage, type UserSettings } from "./storage";
 
-const ER_HOST = "https://eventregistry.org";
-const ER_PATH = "/api/v1/article/getArticles";
+const NEWS_HOST = "https://newsapi.org";
+const EVERYTHING_PATH = "/v2/everything";
+const CACHE_KEY = "currents.newsapiorg.cache.v1";
+/** Avoid burning the free 100 req/day quota on every settings nudge. */
+const CACHE_TTL_MS = 15 * 60 * 1000;
 
-/** Display language → Event Registry ISO-639-3 code. */
-export const LANGUAGE_TO_ISO3: Record<string, string> = {
-  English: "eng",
-  Français: "fra",
-  中文: "zho",
-  Español: "spa",
-  日本語: "jpn",
-};
-
-const ISO3_TO_LANGUAGE: Record<string, string> = Object.fromEntries(
-  Object.entries(LANGUAGE_TO_ISO3).map(([name, code]) => [code, name]),
-);
-
-/** Prefer DMOZ categories when NewsAPI.ai knows them; else keyword search. */
-const TOPIC_CATEGORY: Record<string, string> = {
-  Politics: "dmoz/Society/Politics",
-  Technology: "dmoz/Computers",
-  Business: "dmoz/Business",
-  Science: "dmoz/Science",
-  Health: "dmoz/Health",
-  Sports: "dmoz/Sports",
-  Culture: "dmoz/Arts",
-  Environment: "dmoz/Science/Environment",
+/** Display language → NewsAPI.org ISO-639-1 (unsupported langs are skipped). */
+export const LANGUAGE_TO_ISO1: Record<string, string> = {
+  English: "en",
+  Français: "fr",
+  中文: "zh",
+  Español: "es",
+  // NewsAPI.org free/developer language list does not include Japanese.
 };
 
 export type NewsFetchStatus =
   | { kind: "sample" }
-  | { kind: "live"; count: number }
+  | { kind: "live"; count: number; cached?: boolean }
   | { kind: "error"; message: string };
 
-interface ErArticle {
-  uri?: string;
-  title?: string;
-  body?: string;
-  url?: string;
-  lang?: string;
-  image?: string;
-  dateTime?: string;
-  dateTimePub?: string;
-  source?: { title?: string; uri?: string };
-  categories?: Array<{ label?: string; uri?: string }>;
+interface NewsApiArticle {
+  source?: { id?: string | null; name?: string | null };
+  title?: string | null;
+  description?: string | null;
+  content?: string | null;
+  url?: string | null;
+  urlToImage?: string | null;
+  publishedAt?: string | null;
 }
 
-interface ErResponse {
-  error?: string;
-  articles?: {
-    results?: ErArticle[];
-    totalResults?: number;
-  };
+interface NewsApiResponse {
+  status?: string;
+  code?: string;
+  message?: string;
+  totalResults?: number;
+  articles?: NewsApiArticle[];
+}
+
+interface CacheEntry {
+  signature: string;
+  savedAt: number;
+  items: FeedItem[];
 }
 
 function uniqueTopics(settings: UserSettings): string[] {
@@ -64,32 +54,66 @@ function uniqueTopics(settings: UserSettings): string[] {
   return Array.from(set);
 }
 
-function guessTopic(article: ErArticle, fallbackTopics: string[]): string {
-  const labels =
-    article.categories
-      ?.map((c) => c.label ?? c.uri ?? "")
-      .join(" ")
-      .toLowerCase() ?? "";
-  for (const topic of fallbackTopics) {
-    if (labels.includes(topic.toLowerCase())) return topic;
-  }
-  for (const [topic, uri] of Object.entries(TOPIC_CATEGORY)) {
-    if (article.categories?.some((c) => c.uri?.includes(uri.split("/").pop() ?? ""))) {
-      return topic;
-    }
-  }
-  return fallbackTopics[0] ?? "News";
+function buildQuery(topics: string[]): string {
+  const cleaned = topics
+    .map((t) => t.trim())
+    .filter(Boolean)
+    .slice(0, 8)
+    .map((t) => (/\s/.test(t) ? `"${t}"` : t));
+  if (cleaned.length === 0) return "world OR news";
+  // OR keeps one request broad across favorite topics (free-plan efficient).
+  return cleaned.join(" OR ").slice(0, 500);
 }
 
-function mapArticle(article: ErArticle, topics: string[]): FeedItem | null {
+function requestSignature(settings: UserSettings, apiKey: string): string {
+  const langs = settings.languages
+    .map((l) => LANGUAGE_TO_ISO1[l])
+    .filter(Boolean)
+    .sort()
+    .join(",");
+  const topics = uniqueTopics(settings).slice().sort().join(",");
+  return `${apiKey.slice(0, 8)}|${langs}|${topics}`;
+}
+
+function loadCache(signature: string): FeedItem[] | null {
+  try {
+    const raw = localStorage.getItem(CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as CacheEntry;
+    if (parsed.signature !== signature) return null;
+    if (Date.now() - parsed.savedAt > CACHE_TTL_MS) return null;
+    return parsed.items ?? null;
+  } catch {
+    return null;
+  }
+}
+
+function saveCache(signature: string, items: FeedItem[]): void {
+  const entry: CacheEntry = { signature, savedAt: Date.now(), items };
+  localStorage.setItem(CACHE_KEY, JSON.stringify(entry));
+}
+
+function guessTopic(article: NewsApiArticle, topics: string[]): string {
+  const hay = `${article.title ?? ""} ${article.description ?? ""}`.toLowerCase();
+  for (const topic of topics) {
+    if (hay.includes(topic.toLowerCase())) return topic;
+  }
+  return topics[0] ?? "News";
+}
+
+function mapArticle(
+  article: NewsApiArticle,
+  language: string,
+  topics: string[],
+): FeedItem | null {
   const title = article.title?.trim();
-  if (!title) return null;
-  const langCode = (article.lang ?? "eng").toLowerCase();
-  const language = ISO3_TO_LANGUAGE[langCode] ?? langCode;
+  if (!title || title === "[Removed]") return null;
   const description =
-    (article.body ?? "").replace(/\s+/g, " ").trim().slice(0, 220) ||
-    "Open the article for the full story.";
-  const id = `er-${article.uri ?? title}`;
+    (article.description ?? article.content ?? "")
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, 220) || "Open the article for the full story.";
+  const id = `na-${article.url ?? title}`;
   return {
     id,
     type: "news",
@@ -98,101 +122,86 @@ function mapArticle(article: ErArticle, topics: string[]): FeedItem | null {
     language,
     topic: guessTopic(article, topics),
     imageUrl:
-      article.image ||
+      article.urlToImage ||
       "https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=640&h=360&fit=crop",
-    source: article.source?.title ?? "NewsAPI.ai",
-    publishedAt: article.dateTimePub || article.dateTime || new Date().toISOString(),
+    source: article.source?.name ?? "NewsAPI.org",
+    publishedAt: article.publishedAt || new Date().toISOString(),
     url: article.url || "#",
   };
 }
 
-function buildRequestBody(settings: UserSettings, apiKey: string) {
-  const langs = settings.languages
-    .map((l) => LANGUAGE_TO_ISO3[l])
-    .filter(Boolean)
-    .slice(0, 5);
-  const topics = uniqueTopics(settings);
-  const categories = topics
-    .map((t) => TOPIC_CATEGORY[t])
-    .filter((v): v is string => Boolean(v));
-  const keywordTopics = topics.filter((t) => !TOPIC_CATEGORY[t]);
-
-  const body: Record<string, unknown> = {
-    action: "getArticles",
-    apiKey,
-    resultType: "articles",
-    articlesPage: 1,
-    articlesCount: 40,
-    articlesSortBy: "date",
-    articlesSortByAsc: false,
-    dataType: ["news"],
-    forceMaxDataTimeWindow: 31,
-    includeArticleImage: true,
-    isDuplicateFilter: "skipDuplicates",
-  };
-
-  if (langs.length > 0) body.lang = langs.length === 1 ? langs[0] : langs;
-
-  // Prefer category filters (1 token); blend leftover topics as OR keywords.
-  if (categories.length > 0) {
-    body.categoryUri = categories.length === 1 ? categories[0] : categories;
-    body.categoryOper = "or";
-  }
-  if (keywordTopics.length > 0 || categories.length === 0) {
-    const keywords =
-      keywordTopics.length > 0
-        ? keywordTopics
-        : topics.length > 0
-          ? topics
-          : ["world news"];
-    body.keyword = keywords.length === 1 ? keywords[0] : keywords;
-    body.keywordOper = "or";
-  }
-
-  return { body, topics };
-}
-
-function parseErPayload(raw: unknown, httpStatus?: number): ErResponse {
-  if (raw && typeof raw === "object") return raw as ErResponse;
+function parsePayload(raw: unknown, httpStatus?: number): NewsApiResponse {
+  if (raw && typeof raw === "object") return raw as NewsApiResponse;
   const text = typeof raw === "string" ? raw.trim() : "";
   if (text.startsWith("{")) {
     try {
-      return JSON.parse(text) as ErResponse;
+      return JSON.parse(text) as NewsApiResponse;
     } catch {
       /* fall through */
     }
   }
-  if (text) return { error: text };
-  return { error: `NewsAPI.ai HTTP ${httpStatus ?? "error"}` };
+  if (text) return { status: "error", message: text };
+  return { status: "error", message: `NewsAPI.org HTTP ${httpStatus ?? "error"}` };
 }
 
-async function postArticles(payload: Record<string, unknown>): Promise<ErResponse> {
+async function getEverything(params: URLSearchParams): Promise<NewsApiResponse> {
+  const query = params.toString();
   if (Capacitor.isNativePlatform()) {
-    const response = await CapacitorHttp.post({
-      url: `${ER_HOST}${ER_PATH}`,
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      data: payload,
+    const response = await CapacitorHttp.get({
+      url: `${NEWS_HOST}${EVERYTHING_PATH}?${query}`,
+      headers: { Accept: "application/json" },
     });
-    return parseErPayload(response.data, response.status);
+    return parsePayload(response.data, response.status);
   }
 
-  // Browser: Vite (and Capacitor live-reload) proxy avoids CORS.
-  const response = await fetch(`/er-api${ER_PATH}`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", Accept: "application/json" },
-    body: JSON.stringify(payload),
+  // Browser: Vite proxy avoids NewsAPI.org CORS blocks on the free developer plan.
+  const response = await fetch(`/newsapi${EVERYTHING_PATH}?${query}`, {
+    method: "GET",
+    headers: { Accept: "application/json" },
   });
   const text = await response.text();
-  const parsed = parseErPayload(text, response.status);
-  if (!response.ok && !parsed.error) {
-    parsed.error = `NewsAPI.ai HTTP ${response.status}`;
+  const parsed = parsePayload(text, response.status);
+  if (!response.ok && !parsed.message) {
+    parsed.status = "error";
+    parsed.message = `NewsAPI.org HTTP ${response.status}`;
   }
   return parsed;
 }
 
+async function fetchForLanguage(
+  apiKey: string,
+  languageCode: string,
+  languageName: string,
+  topics: string[],
+): Promise<FeedItem[]> {
+  const params = new URLSearchParams({
+    apiKey,
+    q: buildQuery(topics),
+    language: languageCode,
+    sortBy: "publishedAt",
+    pageSize: "20",
+    page: "1",
+    searchIn: "title,description",
+  });
+  // Free developer plan: last ~30 days; pin a recent window to keep results relevant.
+  const from = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000)
+    .toISOString()
+    .slice(0, 10);
+  params.set("from", from);
+
+  const data = await getEverything(params);
+  if (data.status === "error") {
+    throw new Error(data.message || data.code || "NewsAPI.org error");
+  }
+  return (data.articles ?? [])
+    .map((article) => mapArticle(article, languageName, topics))
+    .filter((item): item is FeedItem => item !== null);
+}
+
 /**
- * Fetch recent articles from NewsAPI.ai (Event Registry).
- * Costs 1 free-plan token when limited to the last ~31 days.
+ * Fetch recent articles from NewsAPI.org.
+ * One request per supported selected language (sequential) to stay within
+ * the free developer quota; results are cached ~15 minutes on-device.
  */
 export async function fetchNewsArticles(
   settings: UserSettings,
@@ -203,19 +212,52 @@ export async function fetchNewsArticles(
     return { items: [], status: { kind: "sample" } };
   }
 
+  const signature = requestSignature(settings, key);
+  const cached = loadCache(signature);
+  if (cached) {
+    return { items: cached, status: { kind: "live", count: cached.length, cached: true } };
+  }
+
+  const topics = uniqueTopics(settings);
+  const languagePairs = settings.languages
+    .map((name) => {
+      const code = LANGUAGE_TO_ISO1[name];
+      return code ? { name, code } : null;
+    })
+    .filter((v): v is { name: string; code: string } => v !== null)
+    .slice(0, 4);
+
+  if (languagePairs.length === 0) {
+    return {
+      items: [],
+      status: {
+        kind: "error",
+        message:
+          "No NewsAPI.org-supported languages selected (en, fr, zh, es). Japanese is not available on this API.",
+      },
+    };
+  }
+
   try {
-    const { body, topics } = buildRequestBody(settings, key);
-    const data = await postArticles(body);
-    if (data.error) {
-      return { items: [], status: { kind: "error", message: String(data.error) } };
+    const collected: FeedItem[] = [];
+    const seen = new Set<string>();
+    // Sequential calls — free plan is sensitive to bursts; also clearer error attribution.
+    for (const { name, code } of languagePairs) {
+      const batch = await fetchForLanguage(key, code, name, topics);
+      for (const item of batch) {
+        if (seen.has(item.id)) continue;
+        seen.add(item.id);
+        collected.push(item);
+      }
     }
-    const results = data.articles?.results ?? [];
-    const items = results
-      .map((article) => mapArticle(article, topics))
-      .filter((item): item is FeedItem => item !== null);
-    return { items, status: { kind: "live", count: items.length } };
+    saveCache(signature, collected);
+    return { items: collected, status: { kind: "live", count: collected.length } };
   } catch (error) {
     const message = error instanceof Error ? error.message : "Request failed";
     return { items: [], status: { kind: "error", message } };
   }
+}
+
+export function clearNewsCache(): void {
+  localStorage.removeItem(CACHE_KEY);
 }

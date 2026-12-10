@@ -8,7 +8,11 @@ import {
   type ReactNode,
 } from "react";
 import { FEED_ITEMS, type FeedItem } from "../data/content";
-import { fetchNewsArticles, type NewsFetchStatus } from "../lib/newsapi";
+import {
+  clearNewsCache,
+  fetchNewsArticles,
+  type NewsFetchStatus,
+} from "../lib/newsapi";
 import { rankFeed } from "../lib/rank";
 import {
   allLanguageOptions,
@@ -127,10 +131,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
   );
 
   const setNewsApiKey = useCallback((key: string) => {
+    clearNewsCache();
     setNewsApiKeyState(key);
   }, []);
 
   const refreshFeed = useCallback(() => {
+    clearNewsCache();
     setRefreshNonce((n) => n + 1);
   }, []);
 

@@ -24,7 +24,8 @@ export interface UserReactions {
 const SETTINGS_KEY = "currents.settings.v2";
 const LEGACY_SETTINGS_KEY = "currents.settings.v1";
 const REACTIONS_KEY = "currents.reactions.v1";
-const NEWS_API_KEY = "currents.newsapi.key.v1";
+const NEWS_API_KEY = "currents.newsapiorg.key.v1";
+const LEGACY_NEWS_API_KEY = "currents.newsapi.key.v1";
 
 export const defaultSettings = (): UserSettings => ({
   languages: ["English", "Français", "中文"],
@@ -101,10 +102,14 @@ export function saveReactions(reactions: UserReactions): void {
   localStorage.setItem(REACTIONS_KEY, JSON.stringify(reactions));
 }
 
-/** NewsAPI.ai key stays on-device (not committed). Empty → sample corpus. */
+/** NewsAPI.org key stays on-device (not committed). Empty → sample corpus. */
 export function loadNewsApiKey(): string {
   try {
-    return localStorage.getItem(NEWS_API_KEY)?.trim() ?? "";
+    return (
+      localStorage.getItem(NEWS_API_KEY)?.trim() ||
+      localStorage.getItem(LEGACY_NEWS_API_KEY)?.trim() ||
+      ""
+    );
   } catch {
     return "";
   }
