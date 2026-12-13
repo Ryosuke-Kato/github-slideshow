@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import type { FeedItem } from "../data/content";
 import { useApp } from "../context/AppContext";
 
@@ -5,48 +6,55 @@ interface FeedCardProps {
   item: FeedItem;
 }
 
+function formatTime(iso: string): string {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return "";
+  return date.toLocaleString(undefined, {
+    month: "short",
+    day: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
+
 export function FeedCard({ item }: FeedCardProps) {
-  const { getReaction, isSaved, setReaction, toggleSaved } = useApp();
+  const { getReaction, isSaved, setReaction, toggleSaved, markRead } = useApp();
   const reaction = getReaction(item.id);
   const saved = isSaved(item.id);
+  const keywords = (item.keywords ?? []).slice(0, 3);
 
   return (
-    <article className="feed-card" data-type={item.type}>
-      <a
+    <article className="feed-card" data-type="news">
+      <Link
         className="feed-card__media"
-        href={item.url}
-        target="_blank"
-        rel="noreferrer"
+        to={`/read/${encodeURIComponent(item.id)}`}
+        onClick={() => markRead(item.id)}
         aria-label={`Open ${item.title}`}
       >
         <img src={item.imageUrl} alt="" loading="lazy" />
-        {item.type === "youtube" ? (
-          <>
-            <span className="feed-card__play" aria-hidden="true">
-              ▶
-            </span>
-            {item.duration ? (
-              <span className="feed-card__duration">{item.duration}</span>
-            ) : null}
-          </>
-        ) : null}
-      </a>
+      </Link>
 
       <div className="feed-card__body">
         <div className="feed-card__meta">
-          <span className={`pill pill--${item.type}`}>
-            {item.type === "youtube" ? "YouTube" : "News"}
-          </span>
           <span className="meta-dot">{item.language}</span>
           <span className="meta-dot">{item.topic}</span>
         </div>
         <h2 className="feed-card__title">
-          <a href={item.url} target="_blank" rel="noreferrer">
+          <Link to={`/read/${encodeURIComponent(item.id)}`} onClick={() => markRead(item.id)}>
             {item.title}
-          </a>
+          </Link>
         </h2>
-        <p className="feed-card__desc">{item.description}</p>
-        <div className="feed-card__source">{item.source}</div>
+        {keywords.length > 0 ? (
+          <ul className="keyword-row">
+            {keywords.map((keyword) => (
+              <li key={keyword}>{keyword}</li>
+            ))}
+          </ul>
+        ) : null}
+        <div className="feed-card__source">
+          {item.source}
+          {item.publishedAt ? ` · ${formatTime(item.publishedAt)}` : ""}
+        </div>
 
         <div className="reactions" role="group" aria-label="Reactions">
           <button
@@ -55,7 +63,7 @@ export function FeedCard({ item }: FeedCardProps) {
             aria-pressed={reaction === "like"}
             onClick={() => setReaction(item.id, "like")}
           >
-            <span aria-hidden="true">▲</span> Like
+            Like
           </button>
           <button
             type="button"
@@ -63,7 +71,7 @@ export function FeedCard({ item }: FeedCardProps) {
             aria-pressed={saved}
             onClick={() => toggleSaved(item.id)}
           >
-            <span aria-hidden="true">◇</span> Save
+            Save
           </button>
           <button
             type="button"
@@ -71,7 +79,7 @@ export function FeedCard({ item }: FeedCardProps) {
             aria-pressed={reaction === "dislike"}
             onClick={() => setReaction(item.id, "dislike")}
           >
-            <span aria-hidden="true">▼</span> Dislike
+            Dislike
           </button>
         </div>
       </div>

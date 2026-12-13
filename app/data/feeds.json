@@ -1,0 +1,66 @@
+[
+  {
+    "id": "bbc-world",
+    "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Politics",
+    "publisher": "BBC News"
+  },
+  {
+    "id": "bbc-tech",
+    "url": "https://feeds.bbci.co.uk/news/technology/rss.xml",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Technology",
+    "publisher": "BBC News"
+  },
+  {
+    "id": "bbc-business",
+    "url": "https://feeds.bbci.co.uk/news/business/rss.xml",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Business",
+    "publisher": "BBC News"
+  },
+  {
+    "id": "bbc-science",
+    "url": "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Science",
+    "publisher": "BBC News"
+  },
+  {
+    "id": "france24-fr",
+    "url": "https://www.france24.com/fr/rss",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Politics",
+    "publisher": "France 24"
+  },
+  {
+    "id": "bbc-zh",
+    "url": "https://feeds.bbci.co.uk/zhongwen/simp/rss.xml",
+    "language": "中文",
+    "lang": "zh",
+    "defaultTopic": "Politics",
+    "publisher": "BBC 中文"
+  },
+  {
+    "id": "bbc-mundo",
+    "url": "https://feeds.bbci.co.uk/mundo/rss.xml",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Politics",
+    "publisher": "BBC Mundo"
+  },
+  {
+    "id": "nhk-news",
+    "url": "https://www3.nhk.or.jp/rss/news/cat0.xml",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Politics",
+    "publisher": "NHK"
+  }
+]

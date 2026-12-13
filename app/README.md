@@ -1,58 +1,46 @@
 # Currents
 
-Mobile-first multilingual news feed. Settings let you pick **common topics** (all languages) and **per-language topics**, plus languages. The feed ranks sample news articles and YouTube videos from those preferences plus like / save / dislike history.
+Mobile-first multilingual news feed. Articles come from curated public RSS feeds. Settings choose languages and shared topics. The feed mixes languages evenly and uses like, save, dislike, and read signals.
 
 ## Run on the web
 
 ```bash
 cd app
 npm install
+npm run dev:api
+```
+
+In a second terminal:
+
+```bash
 npm run dev
 ```
 
+The API listens on port 8787. Vite proxies `/api` to it.
+
+## Content pipeline
+
+- RSS registry: `data/feeds.json`
+- Headline cleanup, URL canonicalization, language checks
+- Topic labels from feed presets and title hints
+- Top 3 keywords, refined with multilingual-e5-small when the model loads
+- Near-duplicate stories hidden within 48 hours
+- Feed page of 30 items, split evenly across selected languages
+
+No NewsAPI key is required. YouTube videos are not shown.
+
 ## Android demo (Capacitor)
-
-The same UI is wrapped with [Capacitor](https://capacitorjs.com/) as a native Android app (`com.currents.news`).
-
-### Quick demo APK
-
-A debug APK is produced by:
 
 ```bash
 cd app
 npm install
 ./scripts/build-android-demo.sh
-# → demo/currents-debug.apk
-```
-
-Install on a device/emulator (USB debugging on):
-
-```bash
 adb install -r demo/currents-debug.apk
 ```
 
-Or open the project in Android Studio:
-
-```bash
-npm run android:open
-```
-
-### Requirements
-
-- Node.js 20+ (22 recommended)
-- JDK 17+
-- Android SDK (platform 36 / build-tools) with `ANDROID_HOME` set
-
-### Live news (NewsAPI.org developer plan)
-
-1. Create a free developer key at [newsapi.org/register](https://newsapi.org/register) (100 requests/day).
-2. In the app: **Settings** → paste the key → **Save** (or **Refresh feed**).
-3. The key is stored only on-device in `localStorage` (never committed).
-4. Without a key, Currents uses the sample corpus. YouTube cards stay sample either way.
-
-**Quota-friendly behavior:** one request per supported language (en/fr/zh/es), topic OR-query, 15‑minute on-device cache. Japanese is not supported by NewsAPI.org’s language filter.
+The checked-in APK is an older build. Rebuild after this pipeline change before installing on a phone.
 
 ### Notes
 
-- Preferences and reactions persist in `localStorage` (WebView).
-- Debug APK is unsigned for sideload demos only — not Play Store ready.
+- Preferences and reactions persist in `localStorage`.
+- Debug APK is unsigned for sideload demos only.

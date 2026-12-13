@@ -1,24 +1,126 @@
 import express from "express";
-import { createProxyMiddleware } from "http-proxy-middleware";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { getCatalog, ingestAgeMs, ingestAll } from "./server/ingest.mjs";
+import { mixFeed } from "./server/mixer.mjs";
+import { isSafeHttpUrl } from "./server/text.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const dist = path.join(__dirname, "dist");
-const port = Number(process.env.PORT || 3000);
+const port = Number(process.env.PORT || 8787);
+const REFRESH_MS = 15 * 60 * 1000;
 
 const app = express();
+app.use(express.json({ limit: "32kb" }));
 
-// Production CORS bypass for NewsAPI.org (Vite proxy only covers `npm run dev`).
-app.use(
-  "/newsapi",
-  createProxyMiddleware({
-    target: "https://newsapi.org",
-    changeOrigin: true,
-    pathRewrite: { "^/newsapi": "" },
-    secure: true,
-  }),
-);
+const feedback = new Map();
+
+function userState(userId) {
+  const key = String(userId || "anon").slice(0, 80);
+  if (!feedback.has(key)) {
+    feedback.set(key, { disliked: new Set(), read: new Set(), likedTopics: new Map(), keywordScore: new Map() });
+  }
+  return feedback.get(key);
+}
+
+async function ensureCatalog() {
+  if (getCatalog().length === 0 || ingestAgeMs() > REFRESH_MS) {
+    await ingestAll();
+  }
+  return getCatalog();
+}
+
+app.get("/api/health", (_req, res) => {
+  res.json({ ok: true, articles: getCatalog().length });
+});
+
+app.post("/api/feed", async (req, res) => {
+  try {
+    const languages = Array.isArray(req.body?.languages) ? req.body.languages.slice(0, 8) : [];
+    const topics = Array.isArray(req.body?.topics) ? req.body.topics.slice(0, 12) : [];
+    const pageSize = Math.min(30, Math.max(1, Number(req.body?.pageSize) || 30));
+    const state = userState(req.body?.userId);
+    const catalog = await ensureCatalog();
+
+    const byLanguage = {};
+    for (const lang of languages) byLanguage[lang] = [];
+
+    const ranked = catalog
+      .filter((item) => languages.length === 0 || languages.includes(item.language))
+      .filter((item) => topics.length === 0 || topics.includes(item.topic) || (item.topics || []).some((t) => topics.includes(t)))
+      .filter((item) => !state.disliked.has(item.id) && !state.read.has(item.id))
+      .map((item) => {
+        let score = Date.parse(item.publishedAt) || 0;
+        score += (state.likedTopics.get(item.topic) || 0) * 3_600_000;
+        for (const keyword of item.keywords || []) {
+          score += (state.keywordScore.get(keyword) || 0) * 60_000;
+        }
+        return { item, score };
+      })
+      .sort((a, b) => b.score - a.score);
+
+    for (const { item } of ranked) {
+      if (!byLanguage[item.language]) byLanguage[item.language] = [];
+      byLanguage[item.language].push(publicItem(item, topics));
+    }
+
+    const activeLangs = languages.length ? languages : Object.keys(byLanguage);
+    const items = mixFeed(byLanguage, activeLangs, pageSize, 0);
+    res.json({ items, total: catalog.length });
+  } catch (error) {
+    res.status(500).json({ error: error instanceof Error ? error.message : "feed failed" });
+  }
+});
+
+app.get("/api/item/:id", async (req, res) => {
+  const catalog = await ensureCatalog();
+  const item = catalog.find((entry) => entry.id === req.params.id);
+  if (!item || !isSafeHttpUrl(item.url)) {
+    res.status(404).json({ error: "not found" });
+    return;
+  }
+  res.json({ item: publicItem(item, []) });
+});
+
+app.post("/api/feedback", (req, res) => {
+  const type = String(req.body?.type || "");
+  const itemId = String(req.body?.itemId || "");
+  if (!itemId || !["save", "like", "click", "dislike", "read"].includes(type)) {
+    res.status(400).json({ error: "invalid feedback" });
+    return;
+  }
+  const state = userState(req.body?.userId);
+  const item = getCatalog().find((entry) => entry.id === itemId);
+  if (type === "dislike") state.disliked.add(itemId);
+  if (type === "read" || type === "click") state.read.add(itemId);
+  if ((type === "like" || type === "save" || type === "click") && item) {
+    const weight = type === "save" ? 3 : type === "like" ? 2 : 1;
+    state.likedTopics.set(item.topic, (state.likedTopics.get(item.topic) || 0) + weight);
+    for (const keyword of item.keywords || []) {
+      state.keywordScore.set(keyword, (state.keywordScore.get(keyword) || 0) + weight);
+    }
+  }
+  res.json({ ok: true });
+});
+
+function publicItem(item, selectedTopics) {
+  const topic =
+    selectedTopics.find((candidate) => (item.topics || []).includes(candidate) || item.topic === candidate) ||
+    item.topic;
+  return {
+    id: item.id,
+    type: "news",
+    title: item.title,
+    description: "",
+    language: item.language,
+    topic,
+    keywords: item.keywords || [],
+    imageUrl: item.imageUrl,
+    source: item.source,
+    publishedAt: item.publishedAt,
+    url: item.url,
+  };
+}
 
 app.use(express.static(dist));
 app.get(/.*/, (_req, res) => {
@@ -27,4 +129,5 @@ app.get(/.*/, (_req, res) => {
 
 app.listen(port, "0.0.0.0", () => {
   console.log(`Currents listening on http://127.0.0.1:${port}`);
+  void ingestAll();
 });

@@ -2,11 +2,8 @@ import { FeedCard } from "../components/FeedCard";
 import { useApp } from "../context/AppContext";
 
 export function FeedPage() {
-  const { feed, settings, newsStatus, feedLoading } = useApp();
-  const commonPreview = settings.commonTopics.slice(0, 2).join(", ");
-  const hasPerLang = Object.values(settings.topicsByLanguage).some(
-    (topics) => topics.length > 0,
-  );
+  const { feed, settings, feedLoading, feedError } = useApp();
+  const topicPreview = settings.commonTopics.slice(0, 2).join(", ");
 
   return (
     <div className="page page--feed">
@@ -14,27 +11,25 @@ export function FeedPage() {
         <p className="brand">Currents</p>
         <h1>Your feed</h1>
         <p className="lede">
-          Matched to{" "}
-          {settings.languages.length
-            ? settings.languages.slice(0, 3).join(", ")
-            : "all languages"}
-          {commonPreview ? ` · common: ${commonPreview}` : ""}
-          {settings.commonTopics.length > 2 ? "…" : ""}
-          {hasPerLang ? " · plus per-language topics" : ""}
+          {settings.languages.length ? settings.languages.join(", ") : "All languages"}
+          {topicPreview ? ` · ${topicPreview}` : ""}
         </p>
       </header>
 
       {feedLoading ? (
         <div className="empty-state">
-          <h2>Loading live news…</h2>
-          <p>Fetching from NewsAPI.org for your languages and topics.</p>
+          <h2>Loading articles…</h2>
+          <p>Pulling RSS feeds for your languages and topics.</p>
+        </div>
+      ) : feedError ? (
+        <div className="empty-state">
+          <h2>Feed unavailable</h2>
+          <p>{feedError}</p>
         </div>
       ) : feed.length === 0 ? (
         <div className="empty-state">
           <h2>Nothing matches yet</h2>
-          <p>
-            Pick languages and topics in Settings, or clear a few dislikes.
-          </p>
+          <p>Pick languages and topics in Settings, or clear a few dislikes.</p>
         </div>
       ) : (
         <div className="feed-list">
@@ -49,14 +44,6 @@ export function FeedPage() {
           ))}
         </div>
       )}
-      <p className="sample-note">
-        {newsStatus.kind === "live" &&
-          `Live news via NewsAPI.org (${newsStatus.count}${newsStatus.cached ? ", cached" : ""}) · YouTube items are still sample clips.`}
-        {newsStatus.kind === "sample" &&
-          "Showing sample stories. Add a free NewsAPI.org key in Settings for live articles."}
-        {newsStatus.kind === "error" &&
-          `Live fetch failed (${newsStatus.message}). Showing sample corpus.`}
-      </p>
     </div>
   );
 }
