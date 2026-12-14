@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { TagPicker } from "../components/TagPicker";
 import { useApp } from "../context/AppContext";
 
@@ -7,24 +8,43 @@ export function SettingsPage() {
     languageOptions,
     topicOptions,
     toggleLanguage,
+    setLanguages,
+    focusLanguage,
     toggleTopic,
-    addLanguage,
+    toggleLanguageTopic,
     addTopic,
     refreshFeed,
     feedLoading,
   } = useApp();
+
+  const [pickerOpen, setPickerOpen] = useState(false);
+  const [draftLanguages, setDraftLanguages] = useState<string[]>(settings.languages);
+  const focused = settings.focusedLanguage;
+  const languageTopics = focused ? (settings.topicsByLanguage[focused] ?? []) : [];
+  const perLanguageOptions = topicOptions.filter((topic) => !settings.commonTopics.includes(topic));
+
+  const openPicker = () => {
+    setDraftLanguages(settings.languages);
+    setPickerOpen(true);
+  };
+
+  const toggleDraft = (lang: string) => {
+    setDraftLanguages((prev) =>
+      prev.includes(lang) ? prev.filter((item) => item !== lang) : [...prev, lang],
+    );
+  };
 
   return (
     <div className="page page--settings">
       <header className="page-header page-header--center">
         <p className="brand">Currents</p>
         <h1>Setting</h1>
-        <p className="lede">Selected topics apply to every selected language.</p>
+        <p className="lede">Common topics apply to every language. Each language can also have its own topics.</p>
       </header>
 
       <TagPicker
-        label="Topics"
-        hint="These topics apply identically across the languages you select."
+        label="Common Topics"
+        hint="These topics apply to every selected language."
         options={topicOptions}
         selected={settings.commonTopics}
         onToggle={toggleTopic}
@@ -32,19 +52,117 @@ export function SettingsPage() {
         placeholder="Custom topic"
       />
 
-      <TagPicker
-        label="Language"
-        hint="Tap a language to include or remove it from the feed."
-        options={languageOptions}
-        selected={settings.languages}
-        onToggle={toggleLanguage}
-        onAdd={addLanguage}
-        placeholder="Custom language"
-      />
+      <section className="tag-section">
+        <div className="tag-section__head">
+          <h2>Language</h2>
+          <p>Tap a selected language to remove it. Use + to choose favorite languages.</p>
+        </div>
+        <div className="tag-cloud" role="group" aria-label="Language">
+          {settings.languages.map((lang) => (
+            <button
+              key={lang}
+              type="button"
+              className={`tag tag--active ${focused === lang ? "tag--focused" : ""}`}
+              aria-pressed="true"
+              onClick={() => toggleLanguage(lang)}
+            >
+              {lang}
+            </button>
+          ))}
+          <button type="button" className="tag-plus" aria-label="Choose languages" onClick={openPicker}>
+            +
+          </button>
+        </div>
+      </section>
+
+      <section className="lang-topics">
+        <div className="tag-section__head">
+          <h2>Topics for each language</h2>
+          <p>Choose a language, then pick topics that apply only to that language.</p>
+        </div>
+        {settings.languages.length === 0 ? (
+          <div className="empty-state empty-state--compact">
+            <p>Select a language first.</p>
+          </div>
+        ) : (
+          <div className="lang-topics__panel">
+            <div className="tag-cloud" role="tablist" aria-label="Languages">
+              {settings.languages.map((lang) => (
+                <button
+                  key={lang}
+                  type="button"
+                  role="tab"
+                  aria-selected={focused === lang}
+                  className={`tag ${focused === lang ? "tag--active" : ""}`}
+                  onClick={() => focusLanguage(lang)}
+                >
+                  {lang}
+                </button>
+              ))}
+            </div>
+            {focused ? (
+              <TagPicker
+                embedded
+                label={`${focused} topics`}
+                options={perLanguageOptions}
+                selected={languageTopics}
+                onToggle={toggleLanguageTopic}
+                onAdd={() => undefined}
+                hideAdd
+              />
+            ) : null}
+          </div>
+        )}
+      </section>
 
       <button type="button" className="tag-add-confirm" onClick={() => refreshFeed()} disabled={feedLoading}>
         {feedLoading ? "Loading…" : "Refresh feed"}
       </button>
+
+      {pickerOpen ? (
+        <div className="choice-backdrop" role="presentation" onClick={() => setPickerOpen(false)}>
+          <div
+            className="choice-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="language-picker-title"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <h2 id="language-picker-title">Favorite languages</h2>
+            <p>Select one or more languages.</p>
+            <div className="choice-list">
+              {languageOptions.map((lang) => {
+                const checked = draftLanguages.includes(lang);
+                return (
+                  <label key={lang} className={`choice-row ${checked ? "is-on" : ""}`}>
+                    <input
+                      type="checkbox"
+                      checked={checked}
+                      onChange={() => toggleDraft(lang)}
+                    />
+                    {lang}
+                  </label>
+                );
+              })}
+            </div>
+            <div className="choice-actions">
+              <button type="button" className="tag-add-cancel" onClick={() => setPickerOpen(false)}>
+                Cancel
+              </button>
+              <button
+                type="button"
+                className="tag-add-confirm"
+                onClick={() => {
+                  setLanguages(draftLanguages);
+                  setPickerOpen(false);
+                }}
+              >
+                Done
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }

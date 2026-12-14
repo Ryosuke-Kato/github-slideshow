@@ -12,6 +12,7 @@ interface TagPickerProps {
   placeholder?: string;
   /** Render without outer section chrome (for nested panels). */
   embedded?: boolean;
+  hideAdd?: boolean;
 }
 
 export function TagPicker({
@@ -24,6 +25,7 @@ export function TagPicker({
   onAdd,
   placeholder = "Add custom…",
   embedded = false,
+  hideAdd = false,
 }: TagPickerProps) {
   const [adding, setAdding] = useState(false);
   const [draft, setDraft] = useState("");
@@ -54,7 +56,7 @@ export function TagPicker({
           </button>
         );
       })}
-      {adding ? (
+      {hideAdd ? null : adding ? (
         <form className="tag-add-form" onSubmit={submit}>
           <input
             autoFocus

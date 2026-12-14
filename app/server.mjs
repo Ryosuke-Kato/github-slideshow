@@ -38,6 +38,10 @@ app.post("/api/feed", async (req, res) => {
   try {
     const languages = Array.isArray(req.body?.languages) ? req.body.languages.slice(0, 8) : [];
     const topics = Array.isArray(req.body?.topics) ? req.body.topics.slice(0, 12) : [];
+    const topicsByLanguage =
+      req.body?.topicsByLanguage && typeof req.body.topicsByLanguage === "object"
+        ? req.body.topicsByLanguage
+        : {};
     const pageSize = Math.min(40, Math.max(1, Number(req.body?.pageSize) || 40));
     const state = userState(req.body?.userId);
     const catalog = await ensureCatalog();
@@ -61,8 +65,10 @@ app.post("/api/feed", async (req, res) => {
     const langs = languages.length ? languages : [...new Set(ranked.map(({ item }) => item.language))];
     for (const lang of langs) {
       const inLang = ranked.filter(({ item }) => item.language === lang);
+      const extra = Array.isArray(topicsByLanguage[lang]) ? topicsByLanguage[lang].slice(0, 12) : [];
+      const wanted = [...topics, ...extra];
       const preferred = inLang.filter(({ item }) =>
-        topics.length === 0 || topics.includes(item.topic) || (item.topics || []).some((t) => topics.includes(t)),
+        wanted.length === 0 || wanted.includes(item.topic) || (item.topics || []).some((t) => wanted.includes(t)),
       );
       const rest = inLang.filter((entry) => !preferred.includes(entry));
       byLanguage[lang] = [...preferred, ...rest].map(({ item }) => publicItem(item, topics));

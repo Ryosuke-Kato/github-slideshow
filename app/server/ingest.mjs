@@ -115,9 +115,9 @@ async function mapItem(feed, item) {
   const lead = leadFrom(item);
   const detected = detectLanguage(`${title} ${lead}`, feed.lang);
   if (detected !== feed.lang) return null;
-  if (feed.lang === "en" || feed.lang === "fr" || feed.lang === "es") {
+  if (["en", "fr", "es", "de", "it", "pt"].includes(feed.lang)) {
     const guessed = franc(`${title} ${lead}`, { minLength: 20 });
-    const expected = { en: "eng", fr: "fra", es: "spa" }[feed.lang];
+    const expected = { en: "eng", fr: "fra", es: "spa", de: "deu", it: "ita", pt: "por" }[feed.lang];
     if (guessed !== "und" && guessed !== expected) return null;
   }
   const categories = (item.categories || []).map((c) => String(c));

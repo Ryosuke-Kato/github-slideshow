@@ -31,5 +31,11 @@
   {"id":"nhk-society","url":"https://www3.nhk.or.jp/rss/news/cat1.xml","language":"日本語","lang":"ja","defaultTopic":"Politics","publisher":"NHK"},
   {"id":"nhk-science","url":"https://www3.nhk.or.jp/rss/news/cat3.xml","language":"日本語","lang":"ja","defaultTopic":"Science","publisher":"NHK"},
   {"id":"japantimes","url":"https://www.japantimes.co.jp/feed/","language":"English","lang":"en","defaultTopic":"Politics","publisher":"The Japan Times"},
-  {"id":"asahi","url":"https://www.asahi.com/rss/asahi/newsheadlines.rdf","language":"日本語","lang":"ja","defaultTopic":"Politics","publisher":"朝日新聞"}
+  {"id":"asahi","url":"https://www.asahi.com/rss/asahi/newsheadlines.rdf","language":"日本語","lang":"ja","defaultTopic":"Politics","publisher":"朝日新聞"},
+
+  {"id":"tagesschau","url":"https://www.tagesschau.de/index~rss2.xml","language":"Deutsch","lang":"de","defaultTopic":"Politics","publisher":"tagesschau"},
+  {"id":"dw-de","url":"https://rss.dw.com/rdf/rss-de-all","language":"Deutsch","lang":"de","defaultTopic":"Politics","publisher":"DW"},
+  {"id":"ansa","url":"https://www.ansa.it/sito/ansait_rss.xml","language":"Italiano","lang":"it","defaultTopic":"Politics","publisher":"ANSA"},
+  {"id":"repubblica","url":"https://www.repubblica.it/rss/homepage/rss2.0.xml","language":"Italiano","lang":"it","defaultTopic":"Politics","publisher":"la Repubblica"},
+  {"id":"bbc-pt","url":"https://feeds.bbci.co.uk/portuguese/rss.xml","language":"Português","lang":"pt","defaultTopic":"Politics","publisher":"BBC News Brasil"}
 ]

@@ -45,6 +45,7 @@ export function selectFeed(
   topics: string[],
   disliked: Set<string>,
   pageSize: number,
+  topicsByLanguage: Record<string, string[]> = {},
 ): FeedItem[] {
   const byLanguage: Record<string, FeedItem[]> = {};
   for (const lang of languages) byLanguage[lang] = [];
@@ -55,8 +56,9 @@ export function selectFeed(
 
   for (const lang of languages.length ? languages : [...new Set(ranked.map((item) => item.language))]) {
     const inLang = ranked.filter((item) => item.language === lang);
-    const preferred = inLang.filter((item) => topicMatch(item, topics));
-    const rest = inLang.filter((item) => !topicMatch(item, topics));
+    const wanted = [...topics, ...(topicsByLanguage[lang] ?? [])];
+    const preferred = inLang.filter((item) => topicMatch(item, wanted));
+    const rest = inLang.filter((item) => !topicMatch(item, wanted));
     // Keep looking in this language until its share can be filled.
     byLanguage[lang] = [...preferred, ...rest];
   }

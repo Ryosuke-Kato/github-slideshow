@@ -33,8 +33,10 @@ interface AppContextValue {
   feedError: string;
   refreshFeed: () => void;
   toggleLanguage: (lang: string) => void;
+  setLanguages: (languages: string[]) => void;
+  focusLanguage: (lang: string) => void;
   toggleTopic: (topic: string) => void;
-  addLanguage: (lang: string) => void;
+  toggleLanguageTopic: (topic: string) => void;
   addTopic: (topic: string) => void;
   setReaction: (id: string, reaction: Reaction) => void;
   toggleSaved: (id: string) => void;
@@ -66,6 +68,7 @@ function loadRead(): string[] {
 async function loadFeedItems(
   languages: string[],
   topics: string[],
+  topicsByLanguage: Record<string, string[]>,
   reactions: UserReactions,
 ): Promise<FeedItem[]> {
   const disliked = new Set(
@@ -81,7 +84,8 @@ async function loadFeedItems(
         userId: userId(),
         languages,
         topics,
-            pageSize: 40,
+        topicsByLanguage,
+        pageSize: 40,
       }),
     });
     const type = res.headers.get("content-type") || "";
@@ -96,13 +100,13 @@ async function loadFeedItems(
   // Bundle the snapshot so a host that 404s /api/feed and /feed.json still has articles.
   const bundled = (feedSnapshot as { items?: FeedItem[] }).items ?? [];
   if (bundled.length > 0) {
-    return selectFeed(bundled, languages, topics, disliked, 40);
+    return selectFeed(bundled, languages, topics, disliked, 40, topicsByLanguage);
   }
 
   const snap = await fetch("/feed.json", { cache: "no-store" });
   if (!snap.ok) throw new Error("Feed snapshot unavailable");
   const data = (await snap.json()) as { items?: FeedItem[] };
-  return selectFeed(data.items ?? [], languages, topics, disliked, 40);
+  return selectFeed(data.items ?? [], languages, topics, disliked, 40, topicsByLanguage);
 }
 
 async function postFeedback(itemId: string, type: string) {
@@ -139,7 +143,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
       setFeedLoading(true);
       setFeedError("");
       try {
-        const items = await loadFeedItems(settings.languages, settings.commonTopics, reactions);
+        const items = await loadFeedItems(
+          settings.languages,
+          settings.commonTopics,
+          settings.topicsByLanguage,
+          reactions,
+        );
         if (!cancelled) setFeed(items);
       } catch (error) {
         if (!cancelled) {
@@ -185,7 +194,41 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setSettings((prev) => {
       const has = prev.languages.includes(lang);
       const languages = has ? prev.languages.filter((l) => l !== lang) : [...prev.languages, lang];
-      return { ...prev, languages, focusedLanguage: languages[0] ?? null };
+      const focusedLanguage =
+        prev.focusedLanguage && languages.includes(prev.focusedLanguage)
+          ? prev.focusedLanguage
+          : (languages[0] ?? null);
+      return { ...prev, languages, focusedLanguage };
+    });
+  };
+
+  const setLanguages = (languages: string[]) => {
+    setSettings((prev) => ({
+      ...prev,
+      languages,
+      focusedLanguage:
+        prev.focusedLanguage && languages.includes(prev.focusedLanguage)
+          ? prev.focusedLanguage
+          : (languages[0] ?? null),
+    }));
+  };
+
+  const focusLanguage = (lang: string) => {
+    setSettings((prev) => ({ ...prev, focusedLanguage: lang }));
+  };
+
+  const toggleLanguageTopic = (topic: string) => {
+    setSettings((prev) => {
+      const lang = prev.focusedLanguage;
+      if (!lang || prev.commonTopics.includes(topic)) return prev;
+      const current = prev.topicsByLanguage[lang] ?? [];
+      const next = current.includes(topic)
+        ? current.filter((item) => item !== topic)
+        : [...current, topic];
+      const topicsByLanguage = { ...prev.topicsByLanguage };
+      if (next.length === 0) delete topicsByLanguage[lang];
+      else topicsByLanguage[lang] = next;
+      return { ...prev, topicsByLanguage };
     });
   };
 
@@ -199,18 +242,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
           : [...prev.commonTopics, topic],
       };
     });
-  };
-
-  const addLanguage = (lang: string) => {
-    const trimmed = lang.trim();
-    if (!trimmed) return;
-    setSettings((prev) => ({
-      ...prev,
-      customLanguages: prev.customLanguages.includes(trimmed)
-        ? prev.customLanguages
-        : [...prev.customLanguages, trimmed],
-      languages: prev.languages.includes(trimmed) ? prev.languages : [...prev.languages, trimmed],
-    }));
   };
 
   const addTopic = (topic: string) => {
@@ -273,8 +304,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
     feedError,
     refreshFeed,
     toggleLanguage,
+    setLanguages,
+    focusLanguage,
     toggleTopic,
-    addLanguage,
+    toggleLanguageTopic,
     addTopic,
     setReaction,
     toggleSaved,

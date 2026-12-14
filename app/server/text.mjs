@@ -73,6 +73,9 @@ const ISO_TO_LANG = {
   zh: "中文",
   es: "Español",
   ja: "日本語",
+  de: "Deutsch",
+  it: "Italiano",
+  pt: "Português",
   cmn: "中文",
 };
 

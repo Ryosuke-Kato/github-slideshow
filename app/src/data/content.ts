@@ -16,7 +16,16 @@ export interface FeedItem {
   url: string;
 }
 
-export const DEFAULT_LANGUAGES = ["English", "Français", "中文", "Español", "日本語"];
+export const DEFAULT_LANGUAGES = [
+  "English",
+  "Français",
+  "中文",
+  "Español",
+  "日本語",
+  "Deutsch",
+  "Italiano",
+  "Português",
+];
 export const DEFAULT_TOPICS = [
   "Politics",
   "Technology",
