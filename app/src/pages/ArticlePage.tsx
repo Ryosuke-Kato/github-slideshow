@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo } from "react";
 import { Link, useParams } from "react-router-dom";
 import type { FeedItem } from "../data/content";
+import feedSnapshot from "../data/feedSnapshot.json";
 import { useApp } from "../context/AppContext";
 
 function safeUrl(raw: string): string {
@@ -13,25 +14,35 @@ function safeUrl(raw: string): string {
   return "";
 }
 
+function formatTime(iso: string): string {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return iso;
+  return date.toLocaleString(undefined, {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
+
 export function ArticlePage() {
   const { id = "" } = useParams();
   const { feed, savedItems, markRead } = useApp();
-  const local = [...feed, ...savedItems].find((item) => item.id === id);
-  const [item, setItem] = useState<FeedItem | null>(local ?? null);
+  const catalog = (feedSnapshot as { items?: FeedItem[] }).items ?? [];
+  const item = useMemo(() => {
+    return (
+      [...feed, ...savedItems, ...catalog].find((entry) => entry.id === id) ?? null
+    );
+  }, [catalog, feed, id, savedItems]);
 
   useEffect(() => {
     markRead(id);
-    if (local) {
-      setItem(local);
-      return;
-    }
-    void fetch(`/api/item/${encodeURIComponent(id)}`)
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => setItem(data?.item ?? null))
-      .catch(() => setItem(null));
-  }, [id, local, markRead]);
+  }, [id, markRead]);
 
   const url = item ? safeUrl(item.url) : "";
+  const image = item ? safeUrl(item.imageUrl) : "";
+  const paragraphs = item?.paragraphs?.filter(Boolean).slice(0, 3) ?? [];
 
   return (
     <div className="page page--reader">
@@ -43,13 +54,23 @@ export function ArticlePage() {
           </a>
         ) : null}
       </header>
-      {item && url ? (
-        <>
-          <iframe className="reader-frame" title={item.title} src={url} referrerPolicy="no-referrer" />
-          <p className="reader-note">
-            If the page stays blank, the publisher blocked the in-app view. Use Open in Browser.
+      {item ? (
+        <article className="reader-article">
+          {image ? <img className="reader-image" src={image} alt="" /> : null}
+          <h1>{item.title}</h1>
+          <p className="reader-meta">
+            {[item.author, item.source, item.publishedAt ? formatTime(item.publishedAt) : ""]
+              .filter(Boolean)
+              .join(" · ")}
           </p>
-        </>
+          {paragraphs.length > 0 ? (
+            paragraphs.map((paragraph) => <p key={paragraph.slice(0, 48)}>{paragraph}</p>)
+          ) : (
+            <p className="reader-note">
+              The publisher did not provide readable paragraphs. Use Open in Browser for the full article.
+            </p>
+          )}
+        </article>
       ) : (
         <div className="empty-state">
           <h2>Article unavailable</h2>

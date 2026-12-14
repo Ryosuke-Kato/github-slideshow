@@ -33,10 +33,11 @@ export function mixFeed(
   return mixed;
 }
 
-function topicMatch(item: FeedItem, topics: string[]): boolean {
-  if (topics.length === 0) return true;
-  const extra = (item as FeedItem & { topics?: string[] }).topics ?? [];
-  return topics.includes(item.topic) || extra.some((topic) => topics.includes(topic));
+function shownTopic(item: FeedItem, topics: string[]): string {
+  if (topics.length === 0) return item.topic;
+  if (topics.includes(item.topic)) return item.topic;
+  const extra = item.topics ?? [];
+  return topics.find((topic) => extra.includes(topic)) ?? "";
 }
 
 export function selectFeed(
@@ -57,10 +58,11 @@ export function selectFeed(
   for (const lang of languages.length ? languages : [...new Set(ranked.map((item) => item.language))]) {
     const inLang = ranked.filter((item) => item.language === lang);
     const wanted = [...topics, ...(topicsByLanguage[lang] ?? [])];
-    const preferred = inLang.filter((item) => topicMatch(item, wanted));
-    const rest = inLang.filter((item) => !topicMatch(item, wanted));
-    // Keep looking in this language until its share can be filled.
-    byLanguage[lang] = [...preferred, ...rest];
+    // Keep a story only when its shown topic is one the reader selected.
+    byLanguage[lang] = inLang.flatMap((item) => {
+      const topic = shownTopic(item, wanted);
+      return topic ? [{ ...item, topic }] : [];
+    });
   }
   const active = languages.length ? languages : Object.keys(byLanguage);
   return mixFeed(byLanguage, active, pageSize);

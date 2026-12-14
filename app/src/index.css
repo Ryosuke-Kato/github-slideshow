@@ -303,6 +303,34 @@ input {
   color: var(--accent);
 }
 
+.reader-article h1 {
+  margin: 12px 0 6px;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  line-height: 1.25;
+}
+
+.reader-image {
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+}
+
+.reader-meta {
+  margin: 0 0 12px;
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.reader-article p {
+  margin: 0 0 10px;
+  line-height: 1.5;
+  font-size: 0.95rem;
+}
+
 .reader-frame {
   width: 100%;
   min-height: 62vh;

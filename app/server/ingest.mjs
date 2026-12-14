@@ -14,6 +14,7 @@ import {
 } from "./text.mjs";
 import { embedItem, extractKeywords } from "./keywords.mjs";
 import { extractKeywordsFallback } from "./text.mjs";
+import { paragraphsFromHtml } from "./extract.mjs";
 import { cosine } from "./text.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -100,11 +101,27 @@ async function fetchOgImage(pageUrl) {
 }
 
 function leadFrom(item) {
-  const text = decodeEntities(item.contentSnippet || item.summary || item.content || "")
+  const text = decodeEntities(item.contentSnippet || item.summary || item.content || item["content:encoded"] || "")
     .replace(/<[^>]+>/g, " ")
     .replace(/\s+/g, " ")
     .trim();
   return text.slice(0, 280);
+}
+
+function leadForReader(item, fallback) {
+  const text = decodeEntities(item.contentSnippet || item.summary || item.content || item["content:encoded"] || fallback || "")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (text.length <= 700) return text;
+  const clipped = text.slice(0, 700);
+  const stop = Math.max(clipped.lastIndexOf(". "), clipped.lastIndexOf("。"), clipped.lastIndexOf("! "), clipped.lastIndexOf("? "));
+  return (stop > 200 ? clipped.slice(0, stop + 1) : clipped).trim();
+}
+
+function rssParagraphs(item) {
+  const html = String(item["content:encoded"] || item.content || "");
+  return paragraphsFromHtml(html);
 }
 
 async function mapItem(feed, item) {
@@ -115,6 +132,8 @@ async function mapItem(feed, item) {
   const lead = leadFrom(item);
   const detected = detectLanguage(`${title} ${lead}`, feed.lang);
   if (detected !== feed.lang) return null;
+  if (feed.lang === "zh" && !/[\u4e00-\u9fff]/.test(`${title} ${lead}`)) return null;
+  if (feed.lang === "ja" && !/[\u3040-\u30ff\u4e00-\u9fff]/.test(`${title} ${lead}`)) return null;
   if (["en", "fr", "es", "de", "it", "pt"].includes(feed.lang)) {
     const guessed = franc(`${title} ${lead}`, { minLength: 20 });
     const expected = { en: "eng", fr: "fra", es: "spa", de: "deu", it: "ita", pt: "por" }[feed.lang];
@@ -140,8 +159,11 @@ async function mapItem(feed, item) {
       imageUrl ||
       "https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=640&h=360&fit=crop",
     source: feed.publisher,
+    author: String(item.creator || item.author || "").replace(/^https?:\/\/\S+$/, "").slice(0, 80),
     publishedAt: new Date(publishedAt).toISOString(),
     url,
+    paragraphs: rssParagraphs(item),
+    lead: leadForReader(item, lead),
     embedding,
     clusterId: null,
     hidden: false,

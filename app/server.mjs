@@ -67,11 +67,11 @@ app.post("/api/feed", async (req, res) => {
       const inLang = ranked.filter(({ item }) => item.language === lang);
       const extra = Array.isArray(topicsByLanguage[lang]) ? topicsByLanguage[lang].slice(0, 12) : [];
       const wanted = [...topics, ...extra];
-      const preferred = inLang.filter(({ item }) =>
-        wanted.length === 0 || wanted.includes(item.topic) || (item.topics || []).some((t) => wanted.includes(t)),
-      );
-      const rest = inLang.filter((entry) => !preferred.includes(entry));
-      byLanguage[lang] = [...preferred, ...rest].map(({ item }) => publicItem(item, topics));
+      const preferred = inLang.filter(({ item }) => {
+        if (wanted.length === 0) return true;
+        return wanted.includes(item.topic) || (item.topics || []).some((topic) => wanted.includes(topic));
+      });
+      byLanguage[lang] = preferred.map(({ item }) => publicItem(item, topics));
     }
 
     const activeLangs = languages.length ? languages : Object.keys(byLanguage);
@@ -127,8 +127,10 @@ function publicItem(item, selectedTopics) {
     keywords: item.keywords || [],
     imageUrl: item.imageUrl,
     source: item.source,
+    author: item.author || "",
     publishedAt: item.publishedAt,
     url: item.url,
+    paragraphs: item.paragraphs || [],
   };
 }
 

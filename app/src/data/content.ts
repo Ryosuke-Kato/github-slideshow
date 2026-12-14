@@ -9,11 +9,14 @@ export interface FeedItem {
   description: string;
   language: LanguageCode;
   topic: Topic;
+  topics?: string[];
   keywords?: string[];
   imageUrl: string;
   source: string;
+  author?: string;
   publishedAt: string;
   url: string;
+  paragraphs?: string[];
 }
 
 export const DEFAULT_LANGUAGES = [

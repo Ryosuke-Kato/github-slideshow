@@ -29,6 +29,8 @@ export function decodeEntities(value) {
     .replace(/&gt;/g, ">")
     .replace(/&quot;/g, '"')
     .replace(/&#39;/g, "'")
+    .replace(/&#x27;/gi, "'")
+    .replace(/&#(\d+);/g, (_, code) => String.fromCharCode(Number(code)))
     .replace(/&nbsp;/g, " ");
 }
 
@@ -91,13 +93,28 @@ export function detectLanguage(text, fallbackLang) {
   return fallbackLang;
 }
 
+function hintHit(hay, hint) {
+  const needle = hint.toLowerCase();
+  const latin = /^[\p{L}\p{N}]+$/u.test(needle) && !/[\u4e00-\u9fff\u3040-\u30ff]/.test(needle);
+  if (latin && needle.length <= 5) {
+    const escaped = needle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return new RegExp(`(^|[^\\p{L}\\p{N}])${escaped}([^\\p{L}\\p{N}]|$)`, "u").test(hay);
+  }
+  return hay.includes(needle);
+}
+
 export function classifyTopics(title, lead, categories, defaultTopic) {
   const hay = `${title} ${lead} ${(categories || []).join(" ")}`.toLowerCase();
   const hits = [];
   for (const [topic, hints] of Object.entries(TOPIC_HINTS)) {
-    if (hints.some((hint) => hay.includes(hint.toLowerCase()))) hits.push(topic);
+    if (hints.some((hint) => hintHit(hay, hint))) hits.push(topic);
   }
+  // A section feed's own topic stays primary. A stray hint should not relabel a politics wire story.
   if (defaultTopic && !hits.includes(defaultTopic)) hits.unshift(defaultTopic);
+  else if (defaultTopic) {
+    hits.splice(hits.indexOf(defaultTopic), 1);
+    hits.unshift(defaultTopic);
+  }
   return hits.length ? hits.slice(0, 3) : [defaultTopic || "Politics"];
 }
 
