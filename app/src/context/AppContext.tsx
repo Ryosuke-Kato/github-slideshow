@@ -81,7 +81,7 @@ async function loadFeedItems(
         userId: userId(),
         languages,
         topics,
-        pageSize: 30,
+            pageSize: 40,
       }),
     });
     const type = res.headers.get("content-type") || "";
@@ -96,13 +96,13 @@ async function loadFeedItems(
   // Bundle the snapshot so a host that 404s /api/feed and /feed.json still has articles.
   const bundled = (feedSnapshot as { items?: FeedItem[] }).items ?? [];
   if (bundled.length > 0) {
-    return selectFeed(bundled, languages, topics, disliked, 30);
+    return selectFeed(bundled, languages, topics, disliked, 40);
   }
 
   const snap = await fetch("/feed.json", { cache: "no-store" });
   if (!snap.ok) throw new Error("Feed snapshot unavailable");
   const data = (await snap.json()) as { items?: FeedItem[] };
-  return selectFeed(data.items ?? [], languages, topics, disliked, 30);
+  return selectFeed(data.items ?? [], languages, topics, disliked, 40);
 }
 
 async function postFeedback(itemId: string, type: string) {

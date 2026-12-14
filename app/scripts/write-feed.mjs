@@ -1,7 +1,8 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { ingestAll } from "../server/ingest.mjs";
+process.env.CURRENTS_SNAPSHOT = "1";
+const { ingestAll } = await import("../server/ingest.mjs");
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 // Snapshot uses the first ingest pass so a static host can publish without waiting on the embedding model.

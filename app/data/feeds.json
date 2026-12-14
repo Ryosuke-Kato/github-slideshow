@@ -1,66 +1,35 @@
 [
-  {
-    "id": "bbc-world",
-    "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
-    "language": "English",
-    "lang": "en",
-    "defaultTopic": "Politics",
-    "publisher": "BBC News"
-  },
-  {
-    "id": "bbc-tech",
-    "url": "https://feeds.bbci.co.uk/news/technology/rss.xml",
-    "language": "English",
-    "lang": "en",
-    "defaultTopic": "Technology",
-    "publisher": "BBC News"
-  },
-  {
-    "id": "bbc-business",
-    "url": "https://feeds.bbci.co.uk/news/business/rss.xml",
-    "language": "English",
-    "lang": "en",
-    "defaultTopic": "Business",
-    "publisher": "BBC News"
-  },
-  {
-    "id": "bbc-science",
-    "url": "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml",
-    "language": "English",
-    "lang": "en",
-    "defaultTopic": "Science",
-    "publisher": "BBC News"
-  },
-  {
-    "id": "france24-fr",
-    "url": "https://www.france24.com/fr/rss",
-    "language": "Français",
-    "lang": "fr",
-    "defaultTopic": "Politics",
-    "publisher": "France 24"
-  },
-  {
-    "id": "bbc-zh",
-    "url": "https://feeds.bbci.co.uk/zhongwen/simp/rss.xml",
-    "language": "中文",
-    "lang": "zh",
-    "defaultTopic": "Politics",
-    "publisher": "BBC 中文"
-  },
-  {
-    "id": "bbc-mundo",
-    "url": "https://feeds.bbci.co.uk/mundo/rss.xml",
-    "language": "Español",
-    "lang": "es",
-    "defaultTopic": "Politics",
-    "publisher": "BBC Mundo"
-  },
-  {
-    "id": "nhk-news",
-    "url": "https://www3.nhk.or.jp/rss/news/cat0.xml",
-    "language": "日本語",
-    "lang": "ja",
-    "defaultTopic": "Politics",
-    "publisher": "NHK"
-  }
+  {"id":"bbc-top","url":"https://feeds.bbci.co.uk/news/rss.xml","language":"English","lang":"en","defaultTopic":"Politics","publisher":"BBC News"},
+  {"id":"bbc-world","url":"https://feeds.bbci.co.uk/news/world/rss.xml","language":"English","lang":"en","defaultTopic":"Politics","publisher":"BBC News"},
+  {"id":"bbc-politics","url":"https://feeds.bbci.co.uk/news/politics/rss.xml","language":"English","lang":"en","defaultTopic":"Politics","publisher":"BBC News"},
+  {"id":"bbc-tech","url":"https://feeds.bbci.co.uk/news/technology/rss.xml","language":"English","lang":"en","defaultTopic":"Technology","publisher":"BBC News"},
+  {"id":"bbc-business","url":"https://feeds.bbci.co.uk/news/business/rss.xml","language":"English","lang":"en","defaultTopic":"Business","publisher":"BBC News"},
+  {"id":"bbc-science","url":"https://feeds.bbci.co.uk/news/science_and_environment/rss.xml","language":"English","lang":"en","defaultTopic":"Science","publisher":"BBC News"},
+  {"id":"bbc-health","url":"https://feeds.bbci.co.uk/news/health/rss.xml","language":"English","lang":"en","defaultTopic":"Health","publisher":"BBC News"},
+  {"id":"bbc-culture","url":"https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml","language":"English","lang":"en","defaultTopic":"Culture","publisher":"BBC News"},
+  {"id":"guardian-world","url":"https://www.theguardian.com/world/rss","language":"English","lang":"en","defaultTopic":"Politics","publisher":"The Guardian"},
+  {"id":"guardian-tech","url":"https://www.theguardian.com/technology/rss","language":"English","lang":"en","defaultTopic":"Technology","publisher":"The Guardian"},
+  {"id":"nyt-world","url":"https://rss.nytimes.com/services/xml/rss/nyt/World.xml","language":"English","lang":"en","defaultTopic":"Politics","publisher":"The New York Times"},
+  {"id":"npr-news","url":"https://feeds.npr.org/1001/rss.xml","language":"English","lang":"en","defaultTopic":"Politics","publisher":"NPR"},
+
+  {"id":"france24-fr","url":"https://www.france24.com/fr/rss","language":"Français","lang":"fr","defaultTopic":"Politics","publisher":"France 24"},
+  {"id":"france24-fr-france","url":"https://www.france24.com/fr/france/rss","language":"Français","lang":"fr","defaultTopic":"Politics","publisher":"France 24"},
+  {"id":"france24-fr-eco","url":"https://www.france24.com/fr/economie/rss","language":"Français","lang":"fr","defaultTopic":"Business","publisher":"France 24"},
+  {"id":"lemonde","url":"https://www.lemonde.fr/rss/une.xml","language":"Français","lang":"fr","defaultTopic":"Politics","publisher":"Le Monde"},
+  {"id":"rfi-fr","url":"https://www.rfi.fr/fr/rss","language":"Français","lang":"fr","defaultTopic":"Politics","publisher":"RFI"},
+
+  {"id":"bbc-zh","url":"https://feeds.bbci.co.uk/zhongwen/simp/rss.xml","language":"中文","lang":"zh","defaultTopic":"Politics","publisher":"BBC 中文"},
+  {"id":"bbc-zh-trad","url":"https://feeds.bbci.co.uk/zhongwen/trad/rss.xml","language":"中文","lang":"zh","defaultTopic":"Politics","publisher":"BBC 中文"},
+  {"id":"rfi-zh","url":"https://www.rfi.fr/cn/rss","language":"中文","lang":"zh","defaultTopic":"Politics","publisher":"RFI 中文"},
+
+  {"id":"bbc-mundo","url":"https://feeds.bbci.co.uk/mundo/rss.xml","language":"Español","lang":"es","defaultTopic":"Politics","publisher":"BBC Mundo"},
+  {"id":"france24-es","url":"https://www.france24.com/es/rss","language":"Español","lang":"es","defaultTopic":"Politics","publisher":"France 24"},
+  {"id":"elpais","url":"https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada","language":"Español","lang":"es","defaultTopic":"Politics","publisher":"El País"},
+  {"id":"dw-es","url":"https://rss.dw.com/rdf/rss-sp-all","language":"Español","lang":"es","defaultTopic":"Politics","publisher":"DW"},
+
+  {"id":"nhk-news","url":"https://www3.nhk.or.jp/rss/news/cat0.xml","language":"日本語","lang":"ja","defaultTopic":"Politics","publisher":"NHK"},
+  {"id":"nhk-society","url":"https://www3.nhk.or.jp/rss/news/cat1.xml","language":"日本語","lang":"ja","defaultTopic":"Politics","publisher":"NHK"},
+  {"id":"nhk-science","url":"https://www3.nhk.or.jp/rss/news/cat3.xml","language":"日本語","lang":"ja","defaultTopic":"Science","publisher":"NHK"},
+  {"id":"japantimes","url":"https://www.japantimes.co.jp/feed/","language":"English","lang":"en","defaultTopic":"Politics","publisher":"The Japan Times"},
+  {"id":"asahi","url":"https://www.asahi.com/rss/asahi/newsheadlines.rdf","language":"日本語","lang":"ja","defaultTopic":"Politics","publisher":"朝日新聞"}
 ]

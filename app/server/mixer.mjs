@@ -31,19 +31,7 @@ export function mixFeed(itemsByLanguage, languages, pageSize, page = 0) {
     }
   }
 
-  // Backfill if a language ran out, still preferring unused items.
-  if (mixed.length < pageSize) {
-    const seen = new Set(mixed.map((item) => item.id));
-    for (const lang of langs) {
-      for (const item of itemsByLanguage[lang] || []) {
-        if (mixed.length >= pageSize) break;
-        if (seen.has(item.id)) continue;
-        mixed.push(item);
-        seen.add(item.id);
-      }
-    }
-  }
-
+  // Do not let one language take another language's share.
   return diversifyPublishers(mixed);
 }
 

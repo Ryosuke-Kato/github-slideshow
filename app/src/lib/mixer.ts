@@ -30,18 +30,13 @@ export function mixFeed(
     }
   }
 
-  if (mixed.length < pageSize) {
-    const seen = new Set(mixed.map((item) => item.id));
-    for (const lang of langs) {
-      for (const item of itemsByLanguage[lang] || []) {
-        if (mixed.length >= pageSize) break;
-        if (seen.has(item.id)) continue;
-        mixed.push(item);
-        seen.add(item.id);
-      }
-    }
-  }
   return mixed;
+}
+
+function topicMatch(item: FeedItem, topics: string[]): boolean {
+  if (topics.length === 0) return true;
+  const extra = (item as FeedItem & { topics?: string[] }).topics ?? [];
+  return topics.includes(item.topic) || extra.some((topic) => topics.includes(topic));
 }
 
 export function selectFeed(
@@ -55,17 +50,15 @@ export function selectFeed(
   for (const lang of languages) byLanguage[lang] = [];
   const ranked = catalog
     .filter((item) => languages.length === 0 || languages.includes(item.language))
-    .filter((item) => {
-      if (topics.length === 0) return true;
-      const itemTopics = item.keywords ? [item.topic, ...(item as FeedItem & { topics?: string[] }).topics ?? []] : [item.topic];
-      return itemTopics.some((topic) => topics.includes(topic)) || topics.includes(item.topic);
-    })
     .filter((item) => !disliked.has(item.id))
     .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
 
-  for (const item of ranked) {
-    if (!byLanguage[item.language]) byLanguage[item.language] = [];
-    byLanguage[item.language].push(item);
+  for (const lang of languages.length ? languages : [...new Set(ranked.map((item) => item.language))]) {
+    const inLang = ranked.filter((item) => item.language === lang);
+    const preferred = inLang.filter((item) => topicMatch(item, topics));
+    const rest = inLang.filter((item) => !topicMatch(item, topics));
+    // Keep looking in this language until its share can be filled.
+    byLanguage[lang] = [...preferred, ...rest];
   }
   const active = languages.length ? languages : Object.keys(byLanguage);
   return mixFeed(byLanguage, active, pageSize);

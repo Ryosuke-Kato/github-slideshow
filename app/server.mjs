@@ -38,7 +38,7 @@ app.post("/api/feed", async (req, res) => {
   try {
     const languages = Array.isArray(req.body?.languages) ? req.body.languages.slice(0, 8) : [];
     const topics = Array.isArray(req.body?.topics) ? req.body.topics.slice(0, 12) : [];
-    const pageSize = Math.min(30, Math.max(1, Number(req.body?.pageSize) || 30));
+    const pageSize = Math.min(40, Math.max(1, Number(req.body?.pageSize) || 40));
     const state = userState(req.body?.userId);
     const catalog = await ensureCatalog();
 
@@ -47,7 +47,6 @@ app.post("/api/feed", async (req, res) => {
 
     const ranked = catalog
       .filter((item) => languages.length === 0 || languages.includes(item.language))
-      .filter((item) => topics.length === 0 || topics.includes(item.topic) || (item.topics || []).some((t) => topics.includes(t)))
       .filter((item) => !state.disliked.has(item.id) && !state.read.has(item.id))
       .map((item) => {
         let score = Date.parse(item.publishedAt) || 0;
@@ -59,9 +58,14 @@ app.post("/api/feed", async (req, res) => {
       })
       .sort((a, b) => b.score - a.score);
 
-    for (const { item } of ranked) {
-      if (!byLanguage[item.language]) byLanguage[item.language] = [];
-      byLanguage[item.language].push(publicItem(item, topics));
+    const langs = languages.length ? languages : [...new Set(ranked.map(({ item }) => item.language))];
+    for (const lang of langs) {
+      const inLang = ranked.filter(({ item }) => item.language === lang);
+      const preferred = inLang.filter(({ item }) =>
+        topics.length === 0 || topics.includes(item.topic) || (item.topics || []).some((t) => topics.includes(t)),
+      );
+      const rest = inLang.filter((entry) => !preferred.includes(entry));
+      byLanguage[lang] = [...preferred, ...rest].map(({ item }) => publicItem(item, topics));
     }
 
     const activeLangs = languages.length ? languages : Object.keys(byLanguage);

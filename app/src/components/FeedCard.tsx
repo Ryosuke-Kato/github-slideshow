@@ -21,8 +21,6 @@ export function FeedCard({ item }: FeedCardProps) {
   const { getReaction, isSaved, setReaction, toggleSaved, markRead } = useApp();
   const reaction = getReaction(item.id);
   const saved = isSaved(item.id);
-  const keywords = (item.keywords ?? []).slice(0, 3);
-
   return (
     <article className="feed-card" data-type="news">
       <Link
@@ -44,13 +42,6 @@ export function FeedCard({ item }: FeedCardProps) {
             {item.title}
           </Link>
         </h2>
-        {keywords.length > 0 ? (
-          <ul className="keyword-row">
-            {keywords.map((keyword) => (
-              <li key={keyword}>{keyword}</li>
-            ))}
-          </ul>
-        ) : null}
         <div className="feed-card__source">
           {item.source}
           {item.publishedAt ? ` · ${formatTime(item.publishedAt)}` : ""}

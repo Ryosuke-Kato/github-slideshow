@@ -123,7 +123,7 @@ async function mapItem(feed, item) {
   const categories = (item.categories || []).map((c) => String(c));
   const topics = classifyTopics(title, lead, categories, feed.defaultTopic);
   let imageUrl = rssImage(item);
-  if (!imageUrl) imageUrl = await fetchOgImage(url);
+  if (!imageUrl && process.env.CURRENTS_SNAPSHOT !== "1") imageUrl = await fetchOgImage(url);
   const keywords = extractKeywordsFallback(title, lead);
   const embedding = null;
   const publishedAt = item.isoDate || item.pubDate || new Date().toISOString();
@@ -181,7 +181,7 @@ export async function ingestAll() {
     for (const feed of feeds) {
       try {
         const parsed = await parser.parseURL(feed.url);
-        const entries = (parsed.items || []).slice(0, 12);
+        const entries = (parsed.items || []).slice(0, 30);
         for (const entry of entries) {
           const mapped = await mapItem(feed, entry);
           if (!mapped || seen.has(mapped.url)) continue;

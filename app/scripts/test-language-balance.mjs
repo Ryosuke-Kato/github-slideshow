@@ -13,18 +13,20 @@ const mixed = mixFeed(
     English: make("English", 20),
     中文: make("中文", 20),
     Français: make("Français", 20),
+    Español: make("Español", 20),
   },
-  ["English", "中文", "Français"],
-  30,
+  ["English", "中文", "Français", "Español"],
+  40,
   0,
 );
 
 const counts = countByLanguage(mixed);
 const ok =
-  mixed.length === 30 &&
+  mixed.length === 40 &&
   counts.English === 10 &&
   counts["中文"] === 10 &&
-  counts["Français"] === 10;
+  counts["Français"] === 10 &&
+  counts["Español"] === 10;
 
 if (!ok) {
   console.error("language balance failed", counts, mixed.length);
