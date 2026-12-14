@@ -23,8 +23,10 @@ const snapshot = items
     url: item.url,
   }));
 
+const payload = JSON.stringify({ generatedAt: new Date().toISOString(), items: snapshot });
 const out = path.join(root, "public", "feed.json");
 await mkdir(path.dirname(out), { recursive: true });
-await writeFile(out, JSON.stringify({ generatedAt: new Date().toISOString(), items: snapshot }));
-console.log(`wrote ${snapshot.length} articles to public/feed.json`);
+await writeFile(out, payload);
+await writeFile(path.join(root, "src", "data", "feedSnapshot.json"), payload);
+console.log(`wrote ${snapshot.length} articles to public/feed.json and src/data/feedSnapshot.json`);
 process.exit(0);

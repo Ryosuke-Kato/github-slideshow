@@ -8,6 +8,7 @@ import {
   type ReactNode,
 } from "react";
 import type { FeedItem } from "../data/content";
+import feedSnapshot from "../data/feedSnapshot.json";
 import { selectFeed } from "../lib/mixer";
 import {
   allLanguageOptions,
@@ -92,8 +93,14 @@ async function loadFeedItems(
     // Published hosting serves the static snapshot when /api is absent.
   }
 
+  // Bundle the snapshot so a host that 404s /api/feed and /feed.json still has articles.
+  const bundled = (feedSnapshot as { items?: FeedItem[] }).items ?? [];
+  if (bundled.length > 0) {
+    return selectFeed(bundled, languages, topics, disliked, 30);
+  }
+
   const snap = await fetch("/feed.json", { cache: "no-store" });
-  if (!snap.ok) throw new Error(`Feed HTTP ${snap.status}`);
+  if (!snap.ok) throw new Error("Feed snapshot unavailable");
   const data = (await snap.json()) as { items?: FeedItem[] };
   return selectFeed(data.items ?? [], languages, topics, disliked, 30);
 }
