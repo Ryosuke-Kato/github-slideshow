@@ -204,6 +204,12 @@ export async function ingestAll() {
   return ingesting;
 }
 
+export async function ingestAndRefine() {
+  await ingestAll();
+  await refineCatalog();
+  return catalog;
+}
+
 async function refineCatalog() {
   const snapshot = catalog;
   for (const item of snapshot) {

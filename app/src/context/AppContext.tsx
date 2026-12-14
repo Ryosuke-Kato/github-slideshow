@@ -8,6 +8,7 @@ import {
   type ReactNode,
 } from "react";
 import type { FeedItem } from "../data/content";
+import { selectFeed } from "../lib/mixer";
 import {
   allLanguageOptions,
   allTopicOptions,
@@ -61,6 +62,42 @@ function loadRead(): string[] {
   }
 }
 
+async function loadFeedItems(
+  languages: string[],
+  topics: string[],
+  reactions: UserReactions,
+): Promise<FeedItem[]> {
+  const disliked = new Set(
+    Object.entries(reactions)
+      .filter(([, value]) => value.reaction === "dislike")
+      .map(([id]) => id),
+  );
+  try {
+    const res = await fetch("/api/feed", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        userId: userId(),
+        languages,
+        topics,
+        pageSize: 30,
+      }),
+    });
+    const type = res.headers.get("content-type") || "";
+    if (res.ok && type.includes("application/json")) {
+      const data = (await res.json()) as { items?: FeedItem[] };
+      if (Array.isArray(data.items)) return data.items;
+    }
+  } catch {
+    // Published hosting serves the static snapshot when /api is absent.
+  }
+
+  const snap = await fetch("/feed.json", { cache: "no-store" });
+  if (!snap.ok) throw new Error(`Feed HTTP ${snap.status}`);
+  const data = (await snap.json()) as { items?: FeedItem[] };
+  return selectFeed(data.items ?? [], languages, topics, disliked, 30);
+}
+
 async function postFeedback(itemId: string, type: string) {
   try {
     await fetch("/api/feedback", {
@@ -95,19 +132,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
       setFeedLoading(true);
       setFeedError("");
       try {
-        const res = await fetch("/api/feed", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            userId: userId(),
-            languages: settings.languages,
-            topics: settings.commonTopics,
-            pageSize: 30,
-          }),
-        });
-        if (!res.ok) throw new Error(`Feed HTTP ${res.status}`);
-        const data = (await res.json()) as { items?: FeedItem[] };
-        if (!cancelled) setFeed(data.items ?? []);
+        const items = await loadFeedItems(settings.languages, settings.commonTopics, reactions);
+        if (!cancelled) setFeed(items);
       } catch (error) {
         if (!cancelled) {
           setFeedError(error instanceof Error ? error.message : "Feed unavailable");
@@ -121,7 +147,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     return () => {
       cancelled = true;
     };
-  }, [settings, refreshNonce]);
+  }, [settings, reactions, refreshNonce]);
 
   const languageOptions = useMemo(() => allLanguageOptions(settings), [settings]);
   const topicOptions = useMemo(() => allTopicOptions(settings), [settings]);
