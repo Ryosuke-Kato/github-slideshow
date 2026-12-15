@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 
 interface TagPickerProps {
   label: string;
@@ -29,7 +29,12 @@ export function TagPicker({
 }: TagPickerProps) {
   const [adding, setAdding] = useState(false);
   const [draft, setDraft] = useState("");
+  const inputRef = useRef<HTMLInputElement>(null);
 
+  useEffect(() => {
+    if (!adding) return;
+    inputRef.current?.focus({ preventScroll: true });
+  }, [adding]);
   const submit = (e: FormEvent) => {
     e.preventDefault();
     if (!draft.trim()) return;
@@ -38,8 +43,34 @@ export function TagPicker({
     setAdding(false);
   };
 
+  const addForm = adding ? (
+    <form className="tag-add-form" onSubmit={submit}>
+      <input
+        ref={inputRef}
+        value={draft}
+        onChange={(e) => setDraft(e.target.value)}
+        placeholder={placeholder}
+        aria-label={placeholder}
+      />
+      <button type="submit" className="tag-add-confirm">
+        Add
+      </button>
+      <button
+        type="button"
+        className="tag-add-cancel"
+        onClick={() => {
+          setAdding(false);
+          setDraft("");
+        }}
+      >
+        Cancel
+      </button>
+    </form>
+  ) : null;
+
   const cloud = (
     <div className="tag-cloud" role="group" aria-label={label}>
+      {addForm}
       {options.map((option) => {
         const active = selected.includes(option);
         const isFocused = focused === option;
@@ -56,30 +87,7 @@ export function TagPicker({
           </button>
         );
       })}
-      {hideAdd ? null : adding ? (
-        <form className="tag-add-form" onSubmit={submit}>
-          <input
-            autoFocus
-            value={draft}
-            onChange={(e) => setDraft(e.target.value)}
-            placeholder={placeholder}
-            aria-label={placeholder}
-          />
-          <button type="submit" className="tag-add-confirm">
-            Add
-          </button>
-          <button
-            type="button"
-            className="tag-add-cancel"
-            onClick={() => {
-              setAdding(false);
-              setDraft("");
-            }}
-          >
-            Cancel
-          </button>
-        </form>
-      ) : (
+      {hideAdd || adding ? null : (
         <button
           type="button"
           className="tag-plus"

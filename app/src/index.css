@@ -92,7 +92,7 @@ input {
   position: relative;
   flex: 1;
   overflow: auto;
-  padding: 22px 18px calc(var(--nav-h) + 18px);
+  padding: 22px 18px calc(var(--nav-h) + 72px);
   scrollbar-width: thin;
 }
 
@@ -580,74 +580,51 @@ input {
   animation: rise 560ms ease both;
 }
 
-.lang-topics__stack {
+.lang-topics__folder {
   display: flex;
   flex-direction: column;
-  gap: 10px;
 }
 
-.lang-topics__sheet {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 42px;
-  border-radius: var(--radius);
-  border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: blur(8px);
-  overflow: hidden;
-}
-
-.lang-topics__sheet.is-open {
-  border-color: rgba(15, 118, 110, 0.45);
-  box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.12);
-}
-
-.lang-topics__body {
-  padding: 14px;
-  min-height: 72px;
-}
-
-.lang-topics__summary {
-  margin: 0;
-  color: var(--ink-soft);
-  font-size: 0.86rem;
-}
-
-.lang-topics__rail {
+.lang-topics__tabs {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  border: 0;
-  border-left: 1px solid var(--line);
-  background: rgba(15, 118, 110, 0.08);
-  color: var(--accent);
-  cursor: pointer;
-  padding: 10px 0;
+  align-items: flex-end;
+  gap: 6px;
+  padding: 0 10px;
 }
 
-.lang-topics__sheet.is-open .lang-topics__rail {
-  background: var(--ink);
-  color: #f3f7f4;
-}
-
-.lang-topics__rail span,
-.lang-topics__rail small {
-  writing-mode: vertical-rl;
-  text-orientation: mixed;
-  font-weight: 700;
-}
-
-.lang-topics__rail span {
+.lang-topics__tab {
+  min-width: 72px;
+  border: 1.5px solid var(--ink);
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(16, 35, 31, 0.08),
+    rgba(16, 35, 31, 0.08) 4px,
+    rgba(16, 35, 31, 0.16) 4px,
+    rgba(16, 35, 31, 0.16) 8px
+  );
+  color: var(--ink);
   font-family: var(--font-display);
-  font-size: 0.95rem;
-  letter-spacing: 0.04em;
+  font-size: 0.92rem;
+  font-weight: 700;
+  padding: 8px 14px 7px;
+  cursor: pointer;
 }
 
-.lang-topics__rail small {
-  font-size: 0.68rem;
-  font-weight: 600;
-  opacity: 0.8;
+.lang-topics__tab.is-open {
+  background: #fff;
+  padding-top: 12px;
+  margin-bottom: -1.5px;
+  position: relative;
+  z-index: 1;
+}
+
+.lang-topics__panel {
+  padding: 14px;
+  border: 1.5px solid var(--ink);
+  border-radius: 12px;
+  background: #fff;
 }
 
 .lang-topics__badge {
@@ -709,6 +686,7 @@ input {
   gap: 6px;
   align-items: center;
   width: 100%;
+  scroll-margin-bottom: calc(var(--nav-h) + 24px);
 }
 
 .tag-add-form input {
