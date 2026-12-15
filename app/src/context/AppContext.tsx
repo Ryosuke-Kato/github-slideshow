@@ -38,8 +38,9 @@ interface AppContextValue {
   toggleTopic: (topic: string) => void;
   toggleLanguageTopic: (topic: string) => void;
   addTopic: (topic: string) => void;
+  addLanguageTopic: (topic: string) => void;
   setReaction: (id: string, reaction: Reaction) => void;
-  toggleSaved: (id: string) => void;
+  toggleSaved: (id: string, item?: FeedItem) => void;
   markRead: (id: string) => void;
   getReaction: (id: string) => Reaction;
   isSaved: (id: string) => boolean;
@@ -258,6 +259,26 @@ export function AppProvider({ children }: { children: ReactNode }) {
     }));
   };
 
+  const addLanguageTopic = (topic: string) => {
+    const trimmed = topic.trim();
+    if (!trimmed) return;
+    setSettings((prev) => {
+      const lang = prev.focusedLanguage;
+      if (!lang) return prev;
+      const customTopics = prev.customTopics.includes(trimmed)
+        ? prev.customTopics
+        : [...prev.customTopics, trimmed];
+      if (prev.commonTopics.includes(trimmed)) return { ...prev, customTopics };
+      const current = prev.topicsByLanguage[lang] ?? [];
+      const next = current.includes(trimmed) ? current : [...current, trimmed];
+      return {
+        ...prev,
+        customTopics,
+        topicsByLanguage: { ...prev.topicsByLanguage, [lang]: next },
+      };
+    });
+  };
+
   const setReaction = (id: string, reaction: Reaction) => {
     setReactions((prev) => {
       const current = prev[id] ?? { reaction: "none" as Reaction, saved: false };
@@ -270,8 +291,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
     if (next === "dislike") refreshFeed();
   };
 
-  const toggleSaved = (id: string) => {
-    const item = feed.find((entry) => entry.id === id);
+  const toggleSaved = (id: string, known?: FeedItem) => {
+    const item = known ?? feed.find((entry) => entry.id === id) ?? savedStore.find((entry) => entry.id === id);
     setReactions((prev) => {
       const current = prev[id] ?? { reaction: "none" as Reaction, saved: false };
       return { ...prev, [id]: { ...current, saved: !current.saved } };
@@ -309,6 +330,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     toggleTopic,
     toggleLanguageTopic,
     addTopic,
+    addLanguageTopic,
     setReaction,
     toggleSaved,
     markRead,

@@ -13,6 +13,7 @@ export function SettingsPage() {
     toggleTopic,
     toggleLanguageTopic,
     addTopic,
+    addLanguageTopic,
     refreshFeed,
     feedLoading,
   } = useApp();
@@ -20,7 +21,6 @@ export function SettingsPage() {
   const [pickerOpen, setPickerOpen] = useState(false);
   const [draftLanguages, setDraftLanguages] = useState<string[]>(settings.languages);
   const focused = settings.focusedLanguage;
-  const languageTopics = focused ? (settings.topicsByLanguage[focused] ?? []) : [];
   const perLanguageOptions = topicOptions.filter((topic) => !settings.commonTopics.includes(topic));
 
   const openPicker = () => {
@@ -78,39 +78,49 @@ export function SettingsPage() {
       <section className="lang-topics">
         <div className="tag-section__head">
           <h2>Topics for each language</h2>
-          <p>Choose a language, then pick topics that apply only to that language.</p>
+          <p>The name on the side is the language. Tap it to open that language’s topics. Use + to type a topic for that language only.</p>
         </div>
         {settings.languages.length === 0 ? (
           <div className="empty-state empty-state--compact">
             <p>Select a language first.</p>
           </div>
         ) : (
-          <div className="lang-topics__panel">
-            <div className="tag-cloud" role="tablist" aria-label="Languages">
-              {settings.languages.map((lang) => (
-                <button
-                  key={lang}
-                  type="button"
-                  role="tab"
-                  aria-selected={focused === lang}
-                  className={`tag ${focused === lang ? "tag--active" : ""}`}
-                  onClick={() => focusLanguage(lang)}
-                >
-                  {lang}
-                </button>
-              ))}
-            </div>
-            {focused ? (
-              <TagPicker
-                embedded
-                label={`${focused} topics`}
-                options={perLanguageOptions}
-                selected={languageTopics}
-                onToggle={toggleLanguageTopic}
-                onAdd={() => undefined}
-                hideAdd
-              />
-            ) : null}
+          <div className="lang-topics__stack">
+            {settings.languages.map((lang) => {
+              const open = focused === lang;
+              const selected = settings.topicsByLanguage[lang] ?? [];
+              return (
+                <section key={lang} className={`lang-topics__sheet ${open ? "is-open" : ""}`}>
+                  <div className="lang-topics__body">
+                    {open ? (
+                      <TagPicker
+                        embedded
+                        label={`${lang} topics`}
+                        options={perLanguageOptions}
+                        selected={selected}
+                        onToggle={toggleLanguageTopic}
+                        onAdd={addLanguageTopic}
+                        placeholder={`Topic for ${lang}`}
+                      />
+                    ) : (
+                      <p className="lang-topics__summary">
+                        {selected.length ? selected.join(", ") : "No topics for this language yet"}
+                      </p>
+                    )}
+                  </div>
+                  <button
+                    type="button"
+                    className="lang-topics__rail"
+                    aria-pressed={open}
+                    aria-label={`${lang} topics`}
+                    onClick={() => focusLanguage(lang)}
+                  >
+                    <span>{lang}</span>
+                    <small>topics</small>
+                  </button>
+                </section>
+              );
+            })}
           </div>
         )}
       </section>

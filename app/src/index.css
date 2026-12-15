@@ -364,18 +364,22 @@ input {
 
 .reactions {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 6px;
   margin-top: 6px;
 }
 
 .reaction {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   border: 1px solid var(--line);
   background: rgba(255, 255, 255, 0.65);
   color: var(--ink-soft);
   border-radius: 999px;
-  padding: 4px 9px;
-  font-size: 0.72rem;
+  padding: 4px 7px;
+  font-size: 0.7rem;
+  white-space: nowrap;
   font-weight: 600;
   cursor: pointer;
   transition: background 160ms ease, color 160ms ease, border-color 160ms ease,
@@ -402,6 +406,16 @@ input {
   background: rgba(16, 35, 31, 0.08);
   border-color: rgba(16, 35, 31, 0.2);
   color: var(--ink);
+}
+
+.reaction svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+.reader-article .reactions {
+  margin: 0 0 12px;
 }
 
 .choice-backdrop {
@@ -566,12 +580,74 @@ input {
   animation: rise 560ms ease both;
 }
 
-.lang-topics__panel {
-  padding: 14px;
+.lang-topics__stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lang-topics__sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 42px;
   border-radius: var(--radius);
   border: 1px solid var(--line);
   background: rgba(255, 255, 255, 0.78);
   backdrop-filter: blur(8px);
+  overflow: hidden;
+}
+
+.lang-topics__sheet.is-open {
+  border-color: rgba(15, 118, 110, 0.45);
+  box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.12);
+}
+
+.lang-topics__body {
+  padding: 14px;
+  min-height: 72px;
+}
+
+.lang-topics__summary {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.86rem;
+}
+
+.lang-topics__rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-left: 1px solid var(--line);
+  background: rgba(15, 118, 110, 0.08);
+  color: var(--accent);
+  cursor: pointer;
+  padding: 10px 0;
+}
+
+.lang-topics__sheet.is-open .lang-topics__rail {
+  background: var(--ink);
+  color: #f3f7f4;
+}
+
+.lang-topics__rail span,
+.lang-topics__rail small {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-weight: 700;
+}
+
+.lang-topics__rail span {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+}
+
+.lang-topics__rail small {
+  font-size: 0.68rem;
+  font-weight: 600;
+  opacity: 0.8;
 }
 
 .lang-topics__badge {

@@ -3,7 +3,11 @@ import { useApp } from "../context/AppContext";
 
 export function FeedPage() {
   const { feed, settings, feedLoading, feedError } = useApp();
-  const topicPreview = settings.commonTopics.slice(0, 2).join(", ");
+  const languageTopics = settings.languages.flatMap((lang) => settings.topicsByLanguage[lang] ?? []);
+  const topicPreview = [...settings.commonTopics, ...languageTopics]
+    .filter((topic, index, all) => all.indexOf(topic) === index)
+    .slice(0, 4)
+    .join(", ");
 
   return (
     <div className="page page--feed">
