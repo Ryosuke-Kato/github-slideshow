@@ -13,6 +13,7 @@ export function SettingsPage() {
     toggleTopic,
     toggleLanguageTopic,
     addTopic,
+    addLanguageTopic,
     refreshFeed,
     feedLoading,
   } = useApp();
@@ -20,7 +21,6 @@ export function SettingsPage() {
   const [pickerOpen, setPickerOpen] = useState(false);
   const [draftLanguages, setDraftLanguages] = useState<string[]>(settings.languages);
   const focused = settings.focusedLanguage;
-  const languageTopics = focused ? (settings.topicsByLanguage[focused] ?? []) : [];
   const perLanguageOptions = topicOptions.filter((topic) => !settings.commonTopics.includes(topic));
 
   const openPicker = () => {
@@ -78,38 +78,43 @@ export function SettingsPage() {
       <section className="lang-topics">
         <div className="tag-section__head">
           <h2>Topics for each language</h2>
-          <p>Choose a language, then pick topics that apply only to that language.</p>
+          <p>Each tab is a language. The open tab shows that language’s topics. Use + to type a topic for that language only.</p>
         </div>
         {settings.languages.length === 0 ? (
           <div className="empty-state empty-state--compact">
             <p>Select a language first.</p>
           </div>
         ) : (
-          <div className="lang-topics__panel">
-            <div className="tag-cloud" role="tablist" aria-label="Languages">
-              {settings.languages.map((lang) => (
-                <button
-                  key={lang}
-                  type="button"
-                  role="tab"
-                  aria-selected={focused === lang}
-                  className={`tag ${focused === lang ? "tag--active" : ""}`}
-                  onClick={() => focusLanguage(lang)}
-                >
-                  {lang}
-                </button>
-              ))}
+          <div className="lang-topics__folder">
+            <div className="lang-topics__tabs" role="tablist" aria-label="Language topics">
+              {settings.languages.map((lang) => {
+                const open = focused === lang;
+                return (
+                  <button
+                    key={lang}
+                    type="button"
+                    role="tab"
+                    aria-selected={open}
+                    className={`lang-topics__tab ${open ? "is-open" : ""}`}
+                    onClick={() => focusLanguage(lang)}
+                  >
+                    {lang}
+                  </button>
+                );
+              })}
             </div>
             {focused ? (
-              <TagPicker
-                embedded
-                label={`${focused} topics`}
-                options={perLanguageOptions}
-                selected={languageTopics}
-                onToggle={toggleLanguageTopic}
-                onAdd={() => undefined}
-                hideAdd
-              />
+              <div className="lang-topics__panel" role="tabpanel" aria-label={`${focused} topics`}>
+                <TagPicker
+                  embedded
+                  label={`${focused} topics`}
+                  options={perLanguageOptions}
+                  selected={settings.topicsByLanguage[focused] ?? []}
+                  onToggle={toggleLanguageTopic}
+                  onAdd={addLanguageTopic}
+                  placeholder={`Topic for ${focused}`}
+                />
+              </div>
             ) : null}
           </div>
         )}

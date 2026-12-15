@@ -92,7 +92,7 @@ input {
   position: relative;
   flex: 1;
   overflow: auto;
-  padding: 22px 18px calc(var(--nav-h) + 18px);
+  padding: 22px 18px calc(var(--nav-h) + 72px);
   scrollbar-width: thin;
 }
 
@@ -364,18 +364,22 @@ input {
 
 .reactions {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 6px;
   margin-top: 6px;
 }
 
 .reaction {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   border: 1px solid var(--line);
   background: rgba(255, 255, 255, 0.65);
   color: var(--ink-soft);
   border-radius: 999px;
-  padding: 4px 9px;
-  font-size: 0.72rem;
+  padding: 4px 7px;
+  font-size: 0.7rem;
+  white-space: nowrap;
   font-weight: 600;
   cursor: pointer;
   transition: background 160ms ease, color 160ms ease, border-color 160ms ease,
@@ -402,6 +406,16 @@ input {
   background: rgba(16, 35, 31, 0.08);
   border-color: rgba(16, 35, 31, 0.2);
   color: var(--ink);
+}
+
+.reaction svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+.reader-article .reactions {
+  margin: 0 0 12px;
 }
 
 .choice-backdrop {
@@ -566,12 +580,51 @@ input {
   animation: rise 560ms ease both;
 }
 
+.lang-topics__folder {
+  display: flex;
+  flex-direction: column;
+}
+
+.lang-topics__tabs {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  padding: 0 10px;
+}
+
+.lang-topics__tab {
+  min-width: 72px;
+  border: 1.5px solid var(--ink);
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(16, 35, 31, 0.08),
+    rgba(16, 35, 31, 0.08) 4px,
+    rgba(16, 35, 31, 0.16) 4px,
+    rgba(16, 35, 31, 0.16) 8px
+  );
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  padding: 8px 14px 7px;
+  cursor: pointer;
+}
+
+.lang-topics__tab.is-open {
+  background: #fff;
+  padding-top: 12px;
+  margin-bottom: -1.5px;
+  position: relative;
+  z-index: 1;
+}
+
 .lang-topics__panel {
   padding: 14px;
-  border-radius: var(--radius);
-  border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: blur(8px);
+  border: 1.5px solid var(--ink);
+  border-radius: 12px;
+  background: #fff;
 }
 
 .lang-topics__badge {
@@ -633,6 +686,7 @@ input {
   gap: 6px;
   align-items: center;
   width: 100%;
+  scroll-margin-bottom: calc(var(--nav-h) + 24px);
 }
 
 .tag-add-form input {

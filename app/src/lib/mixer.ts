@@ -33,11 +33,28 @@ export function mixFeed(
   return mixed;
 }
 
-function shownTopic(item: FeedItem, topics: string[]): string {
-  if (topics.length === 0) return item.topic;
-  if (topics.includes(item.topic)) return item.topic;
-  const extra = item.topics ?? [];
-  return topics.find((topic) => extra.includes(topic)) ?? "";
+function matchedTopics(item: FeedItem, topics: string[]): string[] {
+  const tags = new Set([item.topic, ...(item.topics ?? [])]);
+  return topics.filter((topic) => tags.has(topic));
+}
+
+/** 0 = common and language topic, 1 = language topic, 2 = common topic only. */
+function languagePick(
+  item: FeedItem,
+  common: string[],
+  specific: string[],
+): { tier: number; topic: string } | null {
+  const commonHits = matchedTopics(item, common);
+  const specificHits = matchedTopics(item, specific);
+  if (specific.length > 0 && commonHits.length > 0 && specificHits.length > 0) {
+    return { tier: 0, topic: specificHits[0] };
+  }
+  if (specificHits.length > 0) return { tier: 1, topic: specificHits[0] };
+  if (specific.length === 0 && (common.length === 0 || commonHits.length > 0)) {
+    return { tier: 0, topic: commonHits[0] || item.topic };
+  }
+  if (commonHits.length > 0) return { tier: 2, topic: commonHits[0] };
+  return null;
 }
 
 export function selectFeed(
@@ -57,11 +74,18 @@ export function selectFeed(
 
   for (const lang of languages.length ? languages : [...new Set(ranked.map((item) => item.language))]) {
     const inLang = ranked.filter((item) => item.language === lang);
-    const wanted = [...topics, ...(topicsByLanguage[lang] ?? [])];
-    // Keep a story only when its shown topic is one the reader selected.
-    byLanguage[lang] = inLang.flatMap((item) => {
-      const topic = shownTopic(item, wanted);
-      return topic ? [{ ...item, topic }] : [];
+    const specific = topicsByLanguage[lang] ?? [];
+    const picked = inLang.flatMap((item) => {
+      const pick = languagePick(item, topics, specific);
+      return pick ? [{ item: { ...item, topic: pick.topic }, tier: pick.tier }] : [];
+    });
+    picked.sort((a, b) => a.tier - b.tier || Date.parse(b.item.publishedAt) - Date.parse(a.item.publishedAt));
+    const seen = new Set<string>();
+    byLanguage[lang] = picked.flatMap((entry) => {
+      const key = entry.item.title.trim().toLowerCase();
+      if (seen.has(key)) return [];
+      seen.add(key);
+      return [entry.item];
     });
   }
   const active = languages.length ? languages : Object.keys(byLanguage);

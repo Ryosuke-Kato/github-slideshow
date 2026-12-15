@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import type { FeedItem } from "../data/content";
 import feedSnapshot from "../data/feedSnapshot.json";
 import { useApp } from "../context/AppContext";
+import { ReactionButtons } from "../components/ReactionButtons";
 
 function safeUrl(raw: string): string {
   try {
@@ -63,6 +64,7 @@ export function ArticlePage() {
               .filter(Boolean)
               .join(" · ")}
           </p>
+          <ReactionButtons item={item} />
           {paragraphs.length > 0 ? (
             paragraphs.map((paragraph) => <p key={paragraph.slice(0, 48)}>{paragraph}</p>)
           ) : (

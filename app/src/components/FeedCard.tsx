@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import type { FeedItem } from "../data/content";
 import { useApp } from "../context/AppContext";
+import { ReactionButtons } from "./ReactionButtons";
 
 interface FeedCardProps {
   item: FeedItem;
@@ -18,9 +19,7 @@ function formatTime(iso: string): string {
 }
 
 export function FeedCard({ item }: FeedCardProps) {
-  const { getReaction, isSaved, setReaction, toggleSaved, markRead } = useApp();
-  const reaction = getReaction(item.id);
-  const saved = isSaved(item.id);
+  const { markRead } = useApp();
   return (
     <article className="feed-card" data-type="news">
       <Link
@@ -47,32 +46,7 @@ export function FeedCard({ item }: FeedCardProps) {
           {item.publishedAt ? ` · ${formatTime(item.publishedAt)}` : ""}
         </div>
 
-        <div className="reactions" role="group" aria-label="Reactions">
-          <button
-            type="button"
-            className={`reaction ${reaction === "like" ? "is-on" : ""}`}
-            aria-pressed={reaction === "like"}
-            onClick={() => setReaction(item.id, "like")}
-          >
-            Like
-          </button>
-          <button
-            type="button"
-            className={`reaction ${saved ? "is-on is-saved" : ""}`}
-            aria-pressed={saved}
-            onClick={() => toggleSaved(item.id)}
-          >
-            Save
-          </button>
-          <button
-            type="button"
-            className={`reaction ${reaction === "dislike" ? "is-on is-dislike" : ""}`}
-            aria-pressed={reaction === "dislike"}
-            onClick={() => setReaction(item.id, "dislike")}
-          >
-            Dislike
-          </button>
-        </div>
+        <ReactionButtons item={item} />
       </div>
     </article>
   );

@@ -66,12 +66,27 @@ app.post("/api/feed", async (req, res) => {
     for (const lang of langs) {
       const inLang = ranked.filter(({ item }) => item.language === lang);
       const extra = Array.isArray(topicsByLanguage[lang]) ? topicsByLanguage[lang].slice(0, 12) : [];
-      const wanted = [...topics, ...extra];
-      const preferred = inLang.filter(({ item }) => {
-        if (wanted.length === 0) return true;
-        return wanted.includes(item.topic) || (item.topics || []).some((topic) => wanted.includes(topic));
+      const preferred = inLang.flatMap(({ item, score }) => {
+        const tags = new Set([item.topic, ...(item.topics || [])]);
+        const commonHits = topics.filter((topic) => tags.has(topic));
+        const specificHits = extra.filter((topic) => tags.has(topic));
+        let tier = 2;
+        let topic = commonHits[0] || item.topic;
+        if (extra.length > 0 && commonHits.length > 0 && specificHits.length > 0) {
+          tier = 0;
+          topic = specificHits[0];
+        } else if (specificHits.length > 0) {
+          tier = 1;
+          topic = specificHits[0];
+        } else if (extra.length === 0 && (topics.length === 0 || commonHits.length > 0)) {
+          tier = 0;
+        } else if (commonHits.length === 0) {
+          return [];
+        }
+        return [{ item: { ...item, topic }, score, tier }];
       });
-      byLanguage[lang] = preferred.map(({ item }) => publicItem(item, topics));
+      preferred.sort((a, b) => a.tier - b.tier || b.score - a.score);
+      byLanguage[lang] = preferred.map(({ item }) => publicItem(item, []));
     }
 
     const activeLangs = languages.length ? languages : Object.keys(byLanguage);
