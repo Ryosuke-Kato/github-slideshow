@@ -1,4 +1,9 @@
+# Jekyll
 _site/
 .sass-cache/
 .jekyll-metadata
 .bundle
+
+# Currents app
+app/node_modules/
+app/dist/
