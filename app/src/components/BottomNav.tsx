@@ -3,20 +3,23 @@ import { NavLink } from "react-router-dom";
 export function BottomNav() {
   return (
     <nav className="bottom-nav" aria-label="Primary">
-      <NavLink to="/" end className={({ isActive }) => (isActive ? "nav-item is-active" : "nav-item")}>
+      <NavLink
+        to="/explore"
+        className={({ isActive }) => (isActive ? "nav-item is-active" : "nav-item")}
+      >
         <span className="nav-icon" aria-hidden="true">
           ▦
         </span>
-        Feed
+        Explore
       </NavLink>
       <NavLink
-        to="/saved"
+        to="/review"
         className={({ isActive }) => (isActive ? "nav-item is-active" : "nav-item")}
       >
         <span className="nav-icon" aria-hidden="true">
           ◇
         </span>
-        Saved
+        Review
       </NavLink>
       <NavLink
         to="/settings"
@@ -25,7 +28,7 @@ export function BottomNav() {
         <span className="nav-icon" aria-hidden="true">
           ✎
         </span>
-        Settings
+        Setting
       </NavLink>
     </nav>
   );

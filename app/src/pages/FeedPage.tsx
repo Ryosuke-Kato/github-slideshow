@@ -1,4 +1,5 @@
 import { FeedCard } from "../components/FeedCard";
+import { SectionTabs } from "../components/SectionTabs";
 import { useApp } from "../context/AppContext";
 
 export function FeedPage() {
@@ -13,12 +14,20 @@ export function FeedPage() {
     <div className="page page--feed">
       <header className="page-header">
         <p className="brand">Currents</p>
-        <h1>Your feed</h1>
+        <h1>Explore</h1>
         <p className="lede">
           {settings.languages.length ? settings.languages.join(", ") : "All languages"}
           {topicPreview ? ` · ${topicPreview}` : ""}
         </p>
       </header>
+
+      <SectionTabs
+        label="Explore"
+        tabs={[
+          { to: "/explore/read", label: "Read", end: true },
+          { to: "/explore/watch", label: "Watch" },
+        ]}
+      />
 
       {feedLoading ? (
         <div className="empty-state">
@@ -33,7 +42,7 @@ export function FeedPage() {
       ) : feed.length === 0 ? (
         <div className="empty-state">
           <h2>Nothing matches yet</h2>
-          <p>Pick languages and topics in Settings, or clear a few dislikes.</p>
+          <p>Pick languages and topics in Setting, or clear a few dislikes.</p>
         </div>
       ) : (
         <div className="feed-list">

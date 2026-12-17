@@ -9,6 +9,7 @@ import {
 } from "react";
 import type { FeedItem } from "../data/content";
 import feedSnapshot from "../data/feedSnapshot.json";
+import videoSnapshot from "../data/videoSnapshot.json";
 import { selectFeed } from "../lib/mixer";
 import {
   allLanguageOptions,
@@ -28,12 +29,16 @@ interface AppContextValue {
   languageOptions: string[];
   topicOptions: string[];
   feed: FeedItem[];
+  videoFeed: FeedItem[];
   savedItems: FeedItem[];
   feedLoading: boolean;
+  videoLoading: boolean;
   feedError: string;
+  videoError: string;
   refreshFeed: () => void;
   toggleLanguage: (lang: string) => void;
   setLanguages: (languages: string[]) => void;
+  setFirstLanguage: (language: string) => void;
   focusLanguage: (lang: string) => void;
   toggleTopic: (topic: string) => void;
   toggleLanguageTopic: (topic: string) => void;
@@ -110,6 +115,23 @@ async function loadFeedItems(
   return selectFeed(data.items ?? [], languages, topics, disliked, 40, topicsByLanguage);
 }
 
+function loadVideoItems(
+  languages: string[],
+  topics: string[],
+  topicsByLanguage: Record<string, string[]>,
+  reactions: UserReactions,
+): FeedItem[] {
+  const disliked = new Set(
+    Object.entries(reactions)
+      .filter(([, value]) => value.reaction === "dislike")
+      .map(([id]) => id),
+  );
+  const bundled = ((videoSnapshot as { items?: FeedItem[] }).items ?? []).filter(
+    (item) => item.type === "video",
+  );
+  return selectFeed(bundled, languages, topics, disliked, 24, topicsByLanguage);
+}
+
 async function postFeedback(itemId: string, type: string) {
   try {
     await fetch("/api/feedback", {
@@ -126,8 +148,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [settings, setSettings] = useState<UserSettings>(() => loadSettings());
   const [reactions, setReactions] = useState<UserReactions>(() => loadReactions());
   const [feed, setFeed] = useState<FeedItem[]>([]);
+  const [videoFeed, setVideoFeed] = useState<FeedItem[]>([]);
   const [feedLoading, setFeedLoading] = useState(true);
+  const [videoLoading, setVideoLoading] = useState(true);
   const [feedError, setFeedError] = useState("");
+  const [videoError, setVideoError] = useState("");
   const [refreshNonce, setRefreshNonce] = useState(0);
 
   useEffect(() => {
@@ -142,7 +167,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
     let cancelled = false;
     const run = async () => {
       setFeedLoading(true);
+      setVideoLoading(true);
       setFeedError("");
+      setVideoError("");
       try {
         const items = await loadFeedItems(
           settings.languages,
@@ -158,6 +185,23 @@ export function AppProvider({ children }: { children: ReactNode }) {
         }
       } finally {
         if (!cancelled) setFeedLoading(false);
+      }
+
+      try {
+        const videos = loadVideoItems(
+          settings.languages,
+          settings.commonTopics,
+          settings.topicsByLanguage,
+          reactions,
+        );
+        if (!cancelled) setVideoFeed(videos);
+      } catch (error) {
+        if (!cancelled) {
+          setVideoError(error instanceof Error ? error.message : "Watch unavailable");
+          setVideoFeed([]);
+        }
+      } finally {
+        if (!cancelled) setVideoLoading(false);
       }
     };
     void run();
@@ -179,11 +223,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const savedItems = useMemo(() => {
     const byId = new Map(savedStore.map((item) => [item.id, item]));
-    for (const item of feed) {
+    for (const item of [...feed, ...videoFeed]) {
       if (reactions[item.id]?.saved) byId.set(item.id, item);
     }
     return [...byId.values()].filter((item) => reactions[item.id]?.saved);
-  }, [feed, reactions, savedStore]);
+  }, [feed, reactions, savedStore, videoFeed]);
 
   useEffect(() => {
     localStorage.setItem("currents.savedItems.v1", JSON.stringify(savedItems));
@@ -216,6 +260,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const focusLanguage = (lang: string) => {
     setSettings((prev) => ({ ...prev, focusedLanguage: lang }));
+  };
+
+  const setFirstLanguage = (language: string) => {
+    setSettings((prev) => ({ ...prev, firstLanguage: language }));
   };
 
   const toggleLanguageTopic = (topic: string) => {
@@ -292,7 +340,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
   };
 
   const toggleSaved = (id: string, known?: FeedItem) => {
-    const item = known ?? feed.find((entry) => entry.id === id) ?? savedStore.find((entry) => entry.id === id);
+    const item =
+      known ??
+      feed.find((entry) => entry.id === id) ??
+      videoFeed.find((entry) => entry.id === id) ??
+      savedStore.find((entry) => entry.id === id);
     setReactions((prev) => {
       const current = prev[id] ?? { reaction: "none" as Reaction, saved: false };
       return { ...prev, [id]: { ...current, saved: !current.saved } };
@@ -320,12 +372,16 @@ export function AppProvider({ children }: { children: ReactNode }) {
     languageOptions,
     topicOptions,
     feed,
+    videoFeed,
     savedItems,
     feedLoading,
+    videoLoading,
     feedError,
+    videoError,
     refreshFeed,
     toggleLanguage,
     setLanguages,
+    setFirstLanguage,
     focusLanguage,
     toggleTopic,
     toggleLanguageTopic,

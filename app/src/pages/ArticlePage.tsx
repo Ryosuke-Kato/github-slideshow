@@ -1,9 +1,10 @@
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import type { FeedItem } from "../data/content";
 import feedSnapshot from "../data/feedSnapshot.json";
 import { useApp } from "../context/AppContext";
 import { ReactionButtons } from "../components/ReactionButtons";
+import { TranslatePopup } from "../components/TranslatePopup";
 
 function safeUrl(raw: string): string {
   try {
@@ -29,17 +30,46 @@ function formatTime(iso: string): string {
 
 export function ArticlePage() {
   const { id = "" } = useParams();
-  const { feed, savedItems, markRead } = useApp();
+  const { feed, savedItems, markRead, settings } = useApp();
   const catalog = (feedSnapshot as { items?: FeedItem[] }).items ?? [];
   const item = useMemo(() => {
     return (
       [...feed, ...savedItems, ...catalog].find((entry) => entry.id === id) ?? null
     );
   }, [catalog, feed, id, savedItems]);
+  const [selection, setSelection] = useState<{
+    text: string;
+    top: number;
+    left: number;
+  } | null>(null);
 
   useEffect(() => {
     markRead(id);
   }, [id, markRead]);
+
+  useEffect(() => {
+    const onSelection = () => {
+      const current = window.getSelection();
+      const text = current?.toString().trim() || "";
+      if (!text || text.length < 2 || !current || current.rangeCount === 0) {
+        return;
+      }
+      const range = current.getRangeAt(0);
+      const rect = range.getBoundingClientRect();
+      const screen = document.querySelector(".phone__screen")?.getBoundingClientRect();
+      setSelection({
+        text: text.slice(0, 280),
+        top: rect.bottom - (screen?.top || 0) + 8,
+        left: Math.max(12, rect.left - (screen?.left || 0)),
+      });
+    };
+    document.addEventListener("mouseup", onSelection);
+    document.addEventListener("touchend", onSelection);
+    return () => {
+      document.removeEventListener("mouseup", onSelection);
+      document.removeEventListener("touchend", onSelection);
+    };
+  }, []);
 
   const url = item ? safeUrl(item.url) : "";
   const image = item ? safeUrl(item.imageUrl) : "";
@@ -48,7 +78,7 @@ export function ArticlePage() {
   return (
     <div className="page page--reader">
       <header className="reader-bar">
-        <Link to="/">Back</Link>
+        <Link to="/explore/read">Back</Link>
         {url ? (
           <a href={url} target="_blank" rel="noreferrer">
             Open in Browser
@@ -65,6 +95,7 @@ export function ArticlePage() {
               .join(" · ")}
           </p>
           <ReactionButtons item={item} />
+          <p className="reader-hint">Select any sentence to translate it into your first language.</p>
           {paragraphs.length > 0 ? (
             paragraphs.map((paragraph) => <p key={paragraph.slice(0, 48)}>{paragraph}</p>)
           ) : (
@@ -72,6 +103,13 @@ export function ArticlePage() {
               The publisher did not provide readable paragraphs. Use Open in Browser for the full article.
             </p>
           )}
+          <TranslatePopup
+            selectedText={selection?.text || ""}
+            sourceLanguage={item.language}
+            firstLanguage={settings.firstLanguage}
+            anchor={selection ? { top: selection.top, left: selection.left } : null}
+            onClose={() => setSelection(null)}
+          />
         </article>
       ) : (
         <div className="empty-state">

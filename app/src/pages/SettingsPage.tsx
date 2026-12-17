@@ -14,6 +14,7 @@ export function SettingsPage() {
     toggleLanguageTopic,
     addTopic,
     addLanguageTopic,
+    setFirstLanguage,
     refreshFeed,
     feedLoading,
   } = useApp();
@@ -51,6 +52,26 @@ export function SettingsPage() {
         onAdd={addTopic}
         placeholder="Custom topic"
       />
+
+      <section className="tag-section">
+        <div className="tag-section__head">
+          <h2>First language</h2>
+          <p>Translations and audio for selected article text use this language.</p>
+        </div>
+        <div className="tag-cloud" role="group" aria-label="First language">
+          {languageOptions.map((lang) => (
+            <button
+              key={lang}
+              type="button"
+              className={`tag ${settings.firstLanguage === lang ? "tag--active" : ""}`}
+              aria-pressed={settings.firstLanguage === lang}
+              onClick={() => setFirstLanguage(lang)}
+            >
+              {lang}
+            </button>
+          ))}
+        </div>
+      </section>
 
       <section className="tag-section">
         <div className="tag-section__head">
@@ -119,6 +140,11 @@ export function SettingsPage() {
           </div>
         )}
       </section>
+
+      <p className="settings-note">
+        Watch uses free YouTube Shorts channel feeds ranked like Read. Instagram is not included because Meta
+        has no free commercial open API for Reels.
+      </p>
 
       <button type="button" className="tag-add-confirm" onClick={() => refreshFeed()} disabled={feedLoading}>
         {feedLoading ? "Loading…" : "Refresh feed"}
