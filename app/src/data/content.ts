@@ -1,6 +1,6 @@
 export type LanguageCode = string;
 export type Topic = string;
-export type ContentType = "news";
+export type ContentType = "news" | "video";
 
 export interface FeedItem {
   id: string;
@@ -14,9 +14,12 @@ export interface FeedItem {
   imageUrl: string;
   source: string;
   author?: string;
+  accountIcon?: string;
   publishedAt: string;
   url: string;
   paragraphs?: string[];
+  videoId?: string;
+  platform?: "youtube" | "instagram";
 }
 
 export const DEFAULT_LANGUAGES = [

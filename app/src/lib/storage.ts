@@ -10,6 +10,8 @@ export interface UserSettings {
   topicsByLanguage: Record<string, string[]>;
   /** Language whose per-language topics panel is open. */
   focusedLanguage: string | null;
+  /** Native language used for the learning translator. */
+  firstLanguage: string;
   customLanguages: string[];
   customTopics: string[];
 }
@@ -32,6 +34,7 @@ export const defaultSettings = (): UserSettings => ({
   commonTopics: ["Politics", "Technology"],
   topicsByLanguage: {},
   focusedLanguage: "English",
+  firstLanguage: "English",
   customLanguages: [],
   customTopics: [],
 });
@@ -64,11 +67,16 @@ function normalizeSettings(raw: Partial<UserSettings> & { topics?: string[] }): 
   if (focusedLanguage && !languages.includes(focusedLanguage)) {
     focusedLanguage = languages[0] ?? null;
   }
+  const firstLanguage =
+    raw.firstLanguage && [...DEFAULT_LANGUAGES, ...(raw.customLanguages ?? [])].includes(raw.firstLanguage)
+      ? raw.firstLanguage
+      : defaults.firstLanguage;
   return {
     languages,
     commonTopics,
     topicsByLanguage,
     focusedLanguage,
+    firstLanguage,
     customLanguages: raw.customLanguages ?? [],
     customTopics: raw.customTopics ?? [],
   };
