@@ -1,10 +1,12 @@
+import { Link } from "react-router-dom";
 import { FeedCard } from "../components/FeedCard";
 import { SectionTabs } from "../components/SectionTabs";
 import { useApp } from "../context/AppContext";
-import { Link } from "react-router-dom";
+import { uiCopyFor } from "../lib/uiCopy";
 
 export function SavedPage() {
-  const { savedItems } = useApp();
+  const { savedItems, settings } = useApp();
+  const copy = uiCopyFor(settings.firstLanguage);
   const articles = savedItems.filter((item) => item.type !== "video");
   const videos = savedItems.filter((item) => item.type === "video");
 
@@ -12,28 +14,28 @@ export function SavedPage() {
     <div className="page page--saved">
       <header className="page-header">
         <p className="brand">Currents</p>
-        <h1>Review</h1>
-        <p className="lede">Articles and shorts you tucked away.</p>
+        <h1>{copy.review}</h1>
+        <p className="lede">{copy.articlesVideosSaved}</p>
       </header>
 
       <SectionTabs
-        label="Review"
+        label={copy.reviewTabs}
         tabs={[
-          { to: "/review/quiz", label: "Quiz" },
-          { to: "/review/saved", label: "Saved" },
+          { to: "/review/quiz", label: copy.quiz },
+          { to: "/review/saved", label: copy.saved },
         ]}
       />
 
       {savedItems.length === 0 ? (
         <div className="empty-state">
-          <h2>No saves yet</h2>
-          <p>Tap Save on a story or short to keep it here.</p>
+          <h2>{copy.noSaves}</h2>
+          <p>{copy.noSavesHint}</p>
         </div>
       ) : (
         <>
           {articles.length > 0 ? (
             <section className="saved-section">
-              <h2>Articles</h2>
+              <h2>{copy.articles}</h2>
               <div className="feed-list">
                 {articles.map((item, index) => (
                   <div
@@ -49,7 +51,7 @@ export function SavedPage() {
           ) : null}
           {videos.length > 0 ? (
             <section className="saved-section">
-              <h2>Videos</h2>
+              <h2>{copy.videos}</h2>
               <div className="watch-grid">
                 {videos.map((item) => (
                   <Link

@@ -1,44 +1,46 @@
 import { Link } from "react-router-dom";
 import { SectionTabs } from "../components/SectionTabs";
 import { useApp } from "../context/AppContext";
+import { uiCopyFor } from "../lib/uiCopy";
 
 export function WatchPage() {
   const { videoFeed, settings, videoLoading, videoError } = useApp();
+  const copy = uiCopyFor(settings.firstLanguage);
   const topicPreview = settings.commonTopics.slice(0, 2).join(", ");
 
   return (
     <div className="page page--watch">
       <header className="page-header">
         <p className="brand">Currents</p>
-        <h1>Explore</h1>
+        <h1>{copy.explore}</h1>
         <p className="lede">
-          Short videos · {settings.languages.length ? settings.languages.join(", ") : "All languages"}
+          {copy.shortVideos} · {settings.languages.length ? settings.languages.join(", ") : ""}
           {topicPreview ? ` · ${topicPreview}` : ""}
         </p>
       </header>
 
       <SectionTabs
-        label="Explore"
+        label={copy.exploreTabs}
         tabs={[
-          { to: "/explore/read", label: "Read", end: true },
-          { to: "/explore/watch", label: "Watch" },
+          { to: "/explore/read", label: copy.read, end: true },
+          { to: "/explore/watch", label: copy.watch },
         ]}
       />
 
       {videoLoading ? (
         <div className="empty-state">
-          <h2>Loading shorts…</h2>
-          <p>Pulling YouTube Shorts for your languages and topics.</p>
+          <h2>{copy.loadingShorts}</h2>
+          <p>{copy.loadingShortsHint}</p>
         </div>
       ) : videoError ? (
         <div className="empty-state">
-          <h2>Watch unavailable</h2>
+          <h2>{copy.watchUnavailable}</h2>
           <p>{videoError}</p>
         </div>
       ) : videoFeed.length === 0 ? (
         <div className="empty-state">
-          <h2>No shorts yet</h2>
-          <p>Pick languages and topics in Setting, or try again after Refresh feed.</p>
+          <h2>{copy.noShorts}</h2>
+          <p>{copy.noShortsHint}</p>
         </div>
       ) : (
         <div className="watch-grid">

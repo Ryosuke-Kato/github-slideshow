@@ -1,9 +1,11 @@
 import { FeedCard } from "../components/FeedCard";
 import { SectionTabs } from "../components/SectionTabs";
 import { useApp } from "../context/AppContext";
+import { uiCopyFor } from "../lib/uiCopy";
 
 export function FeedPage() {
   const { feed, settings, feedLoading, feedError } = useApp();
+  const copy = uiCopyFor(settings.firstLanguage);
   const languageTopics = settings.languages.flatMap((lang) => settings.topicsByLanguage[lang] ?? []);
   const topicPreview = [...settings.commonTopics, ...languageTopics]
     .filter((topic, index, all) => all.indexOf(topic) === index)
@@ -14,35 +16,35 @@ export function FeedPage() {
     <div className="page page--feed">
       <header className="page-header">
         <p className="brand">Currents</p>
-        <h1>Explore</h1>
+        <h1>{copy.explore}</h1>
         <p className="lede">
-          {settings.languages.length ? settings.languages.join(", ") : "All languages"}
+          {settings.languages.length ? settings.languages.join(", ") : copy.yourFeedLede}
           {topicPreview ? ` · ${topicPreview}` : ""}
         </p>
       </header>
 
       <SectionTabs
-        label="Explore"
+        label={copy.exploreTabs}
         tabs={[
-          { to: "/explore/read", label: "Read", end: true },
-          { to: "/explore/watch", label: "Watch" },
+          { to: "/explore/read", label: copy.read, end: true },
+          { to: "/explore/watch", label: copy.watch },
         ]}
       />
 
       {feedLoading ? (
         <div className="empty-state">
-          <h2>Loading articles…</h2>
-          <p>Pulling RSS feeds for your languages and topics.</p>
+          <h2>{copy.loadingArticles}</h2>
+          <p>{copy.loadingArticlesHint}</p>
         </div>
       ) : feedError ? (
         <div className="empty-state">
-          <h2>Feed unavailable</h2>
+          <h2>{copy.feedUnavailable}</h2>
           <p>{feedError}</p>
         </div>
       ) : feed.length === 0 ? (
         <div className="empty-state">
-          <h2>Nothing matches yet</h2>
-          <p>Pick languages and topics in Setting, or clear a few dislikes.</p>
+          <h2>{copy.nothingMatches}</h2>
+          <p>{copy.nothingMatchesHint}</p>
         </div>
       ) : (
         <div className="feed-list">
