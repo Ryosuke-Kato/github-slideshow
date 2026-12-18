@@ -22,6 +22,7 @@ import {
   type UserReactions,
   type UserSettings,
 } from "../lib/storage";
+import { filterVideosByLanguage } from "../lib/videoLanguage";
 
 interface AppContextValue {
   settings: UserSettings;
@@ -128,8 +129,8 @@ function loadVideoItems(
       .filter(([, value]) => value.reaction === "dislike")
       .map(([id]) => id),
   );
-  const bundled = ((videoSnapshot as { items?: FeedItem[] }).items ?? []).filter(
-    (item) => item.type === "video",
+  const bundled = filterVideosByLanguage(
+    ((videoSnapshot as { items?: FeedItem[] }).items ?? []).filter((item) => item.type === "video"),
   );
   return selectFeed(bundled, languages, topics, disliked, 24, topicsByLanguage);
 }

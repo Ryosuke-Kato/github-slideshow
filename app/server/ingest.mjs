@@ -9,13 +9,13 @@ import {
   classifyTopics,
   cleanHeadline,
   decodeEntities,
-  detectLanguage,
+  extractKeywordsFallback,
   isSafeHttpUrl,
+  matchesExpectedLanguage,
+  cosine,
 } from "./text.mjs";
 import { embedItem, extractKeywords } from "./keywords.mjs";
-import { extractKeywordsFallback } from "./text.mjs";
 import { paragraphsFromHtml } from "./extract.mjs";
-import { cosine } from "./text.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const parser = new Parser({
@@ -130,15 +130,9 @@ async function mapItem(feed, item) {
   const title = cleanHeadline(item.title || "");
   if (!title) return null;
   const lead = leadFrom(item);
-  const detected = detectLanguage(`${title} ${lead}`, feed.lang);
-  if (detected !== feed.lang) return null;
-  if (feed.lang === "zh" && !/[\u4e00-\u9fff]/.test(`${title} ${lead}`)) return null;
-  if (feed.lang === "ja" && !/[\u3040-\u30ff\u4e00-\u9fff]/.test(`${title} ${lead}`)) return null;
-  if (["en", "fr", "es", "de", "it", "pt"].includes(feed.lang)) {
-    const guessed = franc(`${title} ${lead}`, { minLength: 20 });
-    const expected = { en: "eng", fr: "fra", es: "spa", de: "deu", it: "ita", pt: "por" }[feed.lang];
-    if (guessed !== "und" && guessed !== expected) return null;
-  }
+  const sample = `${title} ${lead}`;
+  const guessed = franc(sample, { minLength: 20 });
+  if (!matchesExpectedLanguage(sample, feed.lang, guessed)) return null;
   const categories = (item.categories || []).map((c) => String(c));
   const topics = classifyTopics(title, lead, categories, feed.defaultTopic);
   let imageUrl = rssImage(item);
