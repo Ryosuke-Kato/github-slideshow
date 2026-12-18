@@ -1,4 +1,5 @@
-import type { FeedItem } from "../data/content";
+import { itemCanonicalTopics, type FeedItem } from "../data/content";
+import { itemMatchesSelectedTopics } from "./topics";
 import { effectiveTopicsForLanguage, type UserReactions, type UserSettings } from "./storage";
 
 function daysSince(iso: string): number {
@@ -8,8 +9,7 @@ function daysSince(iso: string): number {
 
 function itemMatchesTopics(item: FeedItem, settings: UserSettings): boolean {
   const topics = effectiveTopicsForLanguage(settings, item.language);
-  if (topics.length === 0) return true;
-  return topics.includes(item.topic);
+  return itemMatchesSelectedTopics(item, topics);
 }
 
 /**
@@ -60,12 +60,15 @@ export function rankFeed(
       let score = 0;
       const topics = effectiveTopicsForLanguage(settings, item.language);
 
-      if (settings.commonTopics.includes(item.topic)) score += 40;
-      else if (topics.includes(item.topic)) score += 32;
+      const itemTopics = itemCanonicalTopics(item);
+      const commonHit = itemTopics.some((topic) => settings.commonTopics.includes(topic));
+      const topicHit = itemTopics.some((topic) => topics.includes(topic));
+      if (commonHit) score += 40;
+      else if (topicHit) score += 32;
       if (settings.languages.includes(item.language)) score += 20;
-      if (likedTopics.has(item.topic)) score += 18;
+      if (itemTopics.some((topic) => likedTopics.has(topic))) score += 18;
       if (likedLanguages.has(item.language)) score += 8;
-      if (dislikedTopics.has(item.topic) && !topics.includes(item.topic)) {
+      if (itemTopics.some((topic) => dislikedTopics.has(topic)) && !topicHit) {
         score -= 12;
       }
       if (reactions[item.id]?.reaction === "like") score += 6;

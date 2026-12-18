@@ -8,7 +8,7 @@ interface TagPickerProps {
   /** Visually mark the language (or tag) currently being edited. */
   focused?: string | null;
   onToggle: (value: string) => void;
-  onAdd: (value: string) => void;
+  onAdd?: (value: string) => void;
   placeholder?: string;
   /** Render without outer section chrome (for nested panels). */
   embedded?: boolean;
@@ -37,11 +37,12 @@ export function TagPicker({
   }, [adding]);
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    if (!draft.trim()) return;
+    if (!draft.trim() || !onAdd) return;
     onAdd(draft);
     setDraft("");
     setAdding(false);
   };
+  const allowAdd = Boolean(onAdd) && !hideAdd;
 
   const addForm = adding ? (
     <form className="tag-add-form" onSubmit={submit}>
@@ -87,7 +88,7 @@ export function TagPicker({
           </button>
         );
       })}
-      {hideAdd || adding ? null : (
+      {!allowAdd || adding ? null : (
         <button
           type="button"
           className="tag-plus"

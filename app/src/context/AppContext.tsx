@@ -7,7 +7,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import type { FeedItem } from "../data/content";
+import { canonicalizeTopic, type FeedItem } from "../data/content";
 import feedSnapshot from "../data/feedSnapshot.json";
 import videoSnapshot from "../data/videoSnapshot.json";
 import { selectFeed } from "../lib/mixer";
@@ -267,13 +267,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
   };
 
   const toggleLanguageTopic = (topic: string) => {
+    const canonical = canonicalizeTopic(topic);
+    if (!canonical) return;
     setSettings((prev) => {
       const lang = prev.focusedLanguage;
-      if (!lang || prev.commonTopics.includes(topic)) return prev;
+      if (!lang || prev.commonTopics.includes(canonical)) return prev;
       const current = prev.topicsByLanguage[lang] ?? [];
-      const next = current.includes(topic)
-        ? current.filter((item) => item !== topic)
-        : [...current, topic];
+      const next = current.includes(canonical)
+        ? current.filter((item) => item !== canonical)
+        : [...current, canonical];
       const topicsByLanguage = { ...prev.topicsByLanguage };
       if (next.length === 0) delete topicsByLanguage[lang];
       else topicsByLanguage[lang] = next;
@@ -282,50 +284,22 @@ export function AppProvider({ children }: { children: ReactNode }) {
   };
 
   const toggleTopic = (topic: string) => {
+    const canonical = canonicalizeTopic(topic);
+    if (!canonical) return;
     setSettings((prev) => {
-      const has = prev.commonTopics.includes(topic);
+      const has = prev.commonTopics.includes(canonical);
       return {
         ...prev,
         commonTopics: has
-          ? prev.commonTopics.filter((t) => t !== topic)
-          : [...prev.commonTopics, topic],
+          ? prev.commonTopics.filter((t) => t !== canonical)
+          : [...prev.commonTopics, canonical],
       };
     });
   };
 
-  const addTopic = (topic: string) => {
-    const trimmed = topic.trim();
-    if (!trimmed) return;
-    setSettings((prev) => ({
-      ...prev,
-      customTopics: prev.customTopics.includes(trimmed)
-        ? prev.customTopics
-        : [...prev.customTopics, trimmed],
-      commonTopics: prev.commonTopics.includes(trimmed)
-        ? prev.commonTopics
-        : [...prev.commonTopics, trimmed],
-    }));
-  };
-
-  const addLanguageTopic = (topic: string) => {
-    const trimmed = topic.trim();
-    if (!trimmed) return;
-    setSettings((prev) => {
-      const lang = prev.focusedLanguage;
-      if (!lang) return prev;
-      const customTopics = prev.customTopics.includes(trimmed)
-        ? prev.customTopics
-        : [...prev.customTopics, trimmed];
-      if (prev.commonTopics.includes(trimmed)) return { ...prev, customTopics };
-      const current = prev.topicsByLanguage[lang] ?? [];
-      const next = current.includes(trimmed) ? current : [...current, trimmed];
-      return {
-        ...prev,
-        customTopics,
-        topicsByLanguage: { ...prev.topicsByLanguage, [lang]: next },
-      };
-    });
-  };
+  // Free-text topics are disabled; keep no-op handlers for older callers.
+  const addTopic = (_topic: string) => {};
+  const addLanguageTopic = (_topic: string) => {};
 
   const setReaction = (id: string, reaction: Reaction) => {
     setReactions((prev) => {

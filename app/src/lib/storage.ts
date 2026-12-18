@@ -1,4 +1,4 @@
-import { DEFAULT_LANGUAGES, DEFAULT_TOPICS } from "../data/content";
+import { canonicalizeTopics, DEFAULT_LANGUAGES, DEFAULT_TOPICS } from "../data/content";
 
 export type Reaction = "like" | "dislike" | "none";
 
@@ -31,7 +31,7 @@ const LEGACY_NEWS_API_KEY = "currents.newsapi.key.v1";
 
 export const defaultSettings = (): UserSettings => ({
   languages: ["English", "Français", "中文"],
-  commonTopics: ["Politics", "Technology"],
+  commonTopics: ["Politics & Government", "Technology - IT - AI"],
   topicsByLanguage: {},
   focusedLanguage: "English",
   firstLanguage: "English",
@@ -46,7 +46,7 @@ function stripCommonFromLanguageMap(
   const common = new Set(commonTopics);
   const next: Record<string, string[]> = {};
   for (const [lang, topics] of Object.entries(topicsByLanguage)) {
-    const filtered = topics.filter((t) => !common.has(t));
+    const filtered = canonicalizeTopics(topics).filter((t) => !common.has(t));
     if (filtered.length > 0) next[lang] = filtered;
   }
   return next;
@@ -55,10 +55,11 @@ function stripCommonFromLanguageMap(
 function normalizeSettings(raw: Partial<UserSettings> & { topics?: string[] }): UserSettings {
   const defaults = defaultSettings();
   const languages = raw.languages ?? defaults.languages;
-  const commonTopics =
+  const commonTopics = canonicalizeTopics(
     raw.commonTopics ??
-    raw.topics ?? // migrate v1 flat topics → common
-    defaults.commonTopics;
+      raw.topics ?? // migrate v1 flat topics → common
+      defaults.commonTopics,
+  );
   const topicsByLanguage = stripCommonFromLanguageMap(
     raw.topicsByLanguage ?? {},
     commonTopics,
@@ -78,7 +79,8 @@ function normalizeSettings(raw: Partial<UserSettings> & { topics?: string[] }): 
     focusedLanguage,
     firstLanguage,
     customLanguages: raw.customLanguages ?? [],
-    customTopics: raw.customTopics ?? [],
+    // Custom free-text topics are no longer supported.
+    customTopics: [],
   };
 }
 
@@ -133,8 +135,8 @@ export function allLanguageOptions(settings: UserSettings): string[] {
   return Array.from(new Set([...DEFAULT_LANGUAGES, ...settings.customLanguages]));
 }
 
-export function allTopicOptions(settings: UserSettings): string[] {
-  return Array.from(new Set([...DEFAULT_TOPICS, ...settings.customTopics]));
+export function allTopicOptions(_settings?: UserSettings): string[] {
+  return [...DEFAULT_TOPICS];
 }
 
 /** Topics that apply to a language: common ∪ language-specific. */
