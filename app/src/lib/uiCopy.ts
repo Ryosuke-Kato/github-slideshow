@@ -11,6 +11,7 @@ export type UiCopy = {
   reviewTabs: string;
   firstLanguage: string;
   firstLanguageHint: string;
+  firstBadge: string;
   commonTopics: string;
   commonTopicsHint: string;
   language: string;
@@ -61,10 +62,12 @@ const EN: UiCopy = {
   reviewTabs: "Review",
   firstLanguage: "Your first language",
   firstLanguageHint: "Navigation labels and article translations use this language.",
+  firstBadge: "1st",
   commonTopics: "Common Topics",
   commonTopicsHint: "These topics apply to every selected language. Tap + to choose.",
   language: "Language",
-  languageHint: "Tap a selected language to remove it. Use + to choose favorite languages.",
+  languageHint:
+    "Slide languages to reorder. The leftmost one is your first language for navigation and translation. Tap to remove; use + to add.",
   topicsPerLanguage: "Topics for each language",
   topicsPerLanguageHint: "Tap + to choose topics for each language from the fixed list.",
   selectLanguageFirst: "Select a language first.",
@@ -111,10 +114,12 @@ const FR: UiCopy = {
   primaryNav: "Navigation principale",
   firstLanguage: "Votre première langue",
   firstLanguageHint: "Les libellés de navigation et les traductions d’articles utilisent cette langue.",
+  firstBadge: "1re",
   commonTopics: "Sujets communs",
   commonTopicsHint: "Ces sujets s’appliquent à chaque langue sélectionnée. Touchez + pour choisir.",
   language: "Langue",
-  languageHint: "Touchez une langue pour la retirer. Utilisez + pour choisir vos langues favorites.",
+  languageHint:
+    "Faites glisser les langues pour les réordonner. Celle de gauche est votre première langue pour la navigation et la traduction. Touchez pour retirer ; utilisez + pour ajouter.",
   topicsPerLanguage: "Sujets par langue",
   topicsPerLanguageHint: "Touchez + pour choisir les sujets de chaque langue dans la liste fixe.",
   selectLanguageFirst: "Sélectionnez d’abord une langue.",
@@ -161,10 +166,11 @@ const ZH: UiCopy = {
   primaryNav: "主导航",
   firstLanguage: "你的第一语言",
   firstLanguageHint: "导航文字和文章翻译都使用这个语言。",
+  firstBadge: "第一",
   commonTopics: "通用主题",
   commonTopicsHint: "这些主题适用于所有已选语言。点 + 选择。",
   language: "语言",
-  languageHint: "点选已选语言可移除。用 + 选择常用语言。",
+  languageHint: "左右滑动可调整语言顺序。最左边的是第一语言，用于导航和翻译。点按可移除，用 + 添加。",
   topicsPerLanguage: "各语言主题",
   topicsPerLanguageHint: "点 + 从固定列表为每种语言选择主题。",
   selectLanguageFirst: "请先选择一种语言。",
@@ -211,10 +217,12 @@ const ES: UiCopy = {
   primaryNav: "Navegación principal",
   firstLanguage: "Tu primera lengua",
   firstLanguageHint: "Las etiquetas de navegación y las traducciones de artículos usan esta lengua.",
+  firstBadge: "1.ª",
   commonTopics: "Temas comunes",
   commonTopicsHint: "Estos temas se aplican a cada lengua seleccionada. Toca + para elegir.",
   language: "Lengua",
-  languageHint: "Toca una lengua seleccionada para quitarla. Usa + para elegir tus lenguas favoritas.",
+  languageHint:
+    "Desliza las lenguas para reordenarlas. La de la izquierda es tu primera lengua para la navegación y la traducción. Toca para quitar; usa + para añadir.",
   topicsPerLanguage: "Temas por lengua",
   topicsPerLanguageHint: "Toca + para elegir temas de cada lengua en la lista fija.",
   selectLanguageFirst: "Selecciona primero una lengua.",
@@ -261,10 +269,12 @@ const JA: UiCopy = {
   primaryNav: "メインナビ",
   firstLanguage: "あなたの第一言語",
   firstLanguageHint: "ナビの文言と記事の翻訳に使います。",
+  firstBadge: "第一",
   commonTopics: "共通トピック",
   commonTopicsHint: "これらのトピックは選択したすべての言語に適用されます。+ で選びます。",
   language: "言語",
-  languageHint: "選択中の言語をタップすると削除できます。+ でお気に入り言語を選びます。",
+  languageHint:
+    "言語をスライドして並べ替えます。左端がナビと翻訳に使う第一言語です。タップで削除、+ で追加します。",
   topicsPerLanguage: "言語ごとのトピック",
   topicsPerLanguageHint: "+ で固定リストから言語ごとのトピックを選びます。",
   selectLanguageFirst: "先に言語を選んでください。",
@@ -311,10 +321,12 @@ const DE: UiCopy = {
   primaryNav: "Hauptnavigation",
   firstLanguage: "Ihre Erstsprache",
   firstLanguageHint: "Navigationsbeschriftungen und Artikelübersetzungen nutzen diese Sprache.",
+  firstBadge: "1.",
   commonTopics: "Gemeinsame Themen",
   commonTopicsHint: "Diese Themen gelten für jede ausgewählte Sprache. Tippen Sie +, um zu wählen.",
   language: "Sprache",
-  languageHint: "Tippen Sie eine ausgewählte Sprache, um sie zu entfernen. Mit + wählen Sie Lieblingssprachen.",
+  languageHint:
+    "Schieben Sie Sprachen, um sie neu zu ordnen. Die linke ist Ihre Erstsprache für Navigation und Übersetzung. Tippen zum Entfernen; + zum Hinzufügen.",
   topicsPerLanguage: "Themen pro Sprache",
   topicsPerLanguageHint: "Tippen Sie +, um Themen pro Sprache aus der festen Liste zu wählen.",
   selectLanguageFirst: "Wählen Sie zuerst eine Sprache.",
@@ -361,10 +373,12 @@ const IT: UiCopy = {
   primaryNav: "Navigazione principale",
   firstLanguage: "La tua prima lingua",
   firstLanguageHint: "Le etichette di navigazione e le traduzioni degli articoli usano questa lingua.",
+  firstBadge: "1ª",
   commonTopics: "Argomenti comuni",
   commonTopicsHint: "Questi argomenti valgono per ogni lingua selezionata. Tocca + per scegliere.",
   language: "Lingua",
-  languageHint: "Tocca una lingua selezionata per rimuoverla. Usa + per scegliere le lingue preferite.",
+  languageHint:
+    "Scorri le lingue per riordinarle. Quella a sinistra è la tua prima lingua per navigazione e traduzione. Tocca per rimuovere; usa + per aggiungere.",
   topicsPerLanguage: "Argomenti per lingua",
   topicsPerLanguageHint: "Tocca + per scegliere gli argomenti di ogni lingua dall’elenco fisso.",
   selectLanguageFirst: "Seleziona prima una lingua.",
@@ -411,10 +425,12 @@ const PT: UiCopy = {
   primaryNav: "Navegação principal",
   firstLanguage: "A sua primeira língua",
   firstLanguageHint: "Os rótulos de navegação e as traduções de artigos usam esta língua.",
+  firstBadge: "1.ª",
   commonTopics: "Tópicos comuns",
   commonTopicsHint: "Estes tópicos aplicam-se a cada língua selecionada. Toque em + para escolher.",
   language: "Língua",
-  languageHint: "Toque numa língua selecionada para a remover. Use + para escolher as línguas favoritas.",
+  languageHint:
+    "Deslize as línguas para as reordenar. A da esquerda é a sua primeira língua para navegação e tradução. Toque para remover; use + para adicionar.",
   topicsPerLanguage: "Tópicos por língua",
   topicsPerLanguageHint: "Toque em + para escolher tópicos de cada língua na lista fixa.",
   selectLanguageFirst: "Selecione primeiro uma língua.",

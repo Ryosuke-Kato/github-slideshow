@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { SortableLanguageCloud } from "../components/SortableLanguageCloud";
 import { topicLabel } from "../data/content";
 import { useApp } from "../context/AppContext";
 import { uiCopyFor } from "../lib/uiCopy";
@@ -15,7 +16,6 @@ export function SettingsPage() {
     setCommonTopics,
     setLanguageTopics,
     focusLanguage,
-    setFirstLanguage,
     refreshFeed,
     feedLoading,
   } = useApp();
@@ -27,7 +27,6 @@ export function SettingsPage() {
   const [draftTopicLanguage, setDraftTopicLanguage] = useState<string | null>(
     settings.focusedLanguage,
   );
-  const focused = settings.focusedLanguage;
   const copy = uiCopyFor(settings.firstLanguage);
   const draftLanguageTopics = draftTopicLanguage
     ? (draftTopicsByLanguage[draftTopicLanguage] ?? [])
@@ -90,30 +89,6 @@ export function SettingsPage() {
       </header>
 
       <section className="tag-section">
-        <div className="tag-section__head">
-          <h2>{copy.firstLanguage}</h2>
-          <p>{copy.firstLanguageHint}</p>
-        </div>
-        <div className="tag-cloud" role="radiogroup" aria-label={copy.firstLanguage}>
-          {languageOptions.map((lang) => {
-            const selected = settings.firstLanguage === lang;
-            return (
-              <button
-                key={lang}
-                type="button"
-                role="radio"
-                className={`tag ${selected ? "tag--active" : ""}`}
-                aria-checked={selected}
-                onClick={() => setFirstLanguage(lang)}
-              >
-                {lang}
-              </button>
-            );
-          })}
-        </div>
-      </section>
-
-      <section className="tag-section">
         <div className="settings-row">
           <div className="tag-section__head">
             <h2>{copy.commonTopics}</h2>
@@ -135,22 +110,15 @@ export function SettingsPage() {
           <h2>{copy.language}</h2>
           <p>{copy.languageHint}</p>
         </div>
-        <div className="tag-cloud" role="group" aria-label={copy.language}>
-          {settings.languages.map((lang) => (
-            <button
-              key={lang}
-              type="button"
-              className={`tag tag--active ${focused === lang ? "tag--focused" : ""}`}
-              aria-pressed="true"
-              onClick={() => toggleLanguage(lang)}
-            >
-              {lang}
-            </button>
-          ))}
-          <button type="button" className="tag-plus" aria-label={copy.favoriteLanguages} onClick={openLanguagePicker}>
-            +
-          </button>
-        </div>
+        <SortableLanguageCloud
+          languages={settings.languages}
+          ariaLabel={copy.language}
+          firstBadge={copy.firstBadge}
+          onReorder={setLanguages}
+          onRemove={toggleLanguage}
+          onAdd={openLanguagePicker}
+          addLabel={copy.favoriteLanguages}
+        />
       </section>
 
       <section className="tag-section">

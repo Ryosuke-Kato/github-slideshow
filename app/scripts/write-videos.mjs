@@ -55,8 +55,8 @@ function detectItemLanguage(title, description, channel) {
   const preferred =
     channel.lang || LANGUAGE_TO_CODE[channel.language] || String(channel.language || "").toLowerCase();
   const guessed = franc(sample, { minLength: 12 });
-  // Prefer content detection so multilingual Shorts playlists are labeled correctly.
-  // Fall back to the channel language only when franc is unsure and the script fits.
+  // Label from the video text. Unsupported scripts (Arabic, etc.) are dropped.
+  // When franc is unsure, fall back to the channel language.
   const code = resolveLanguageCode(sample, guessed, preferred);
   return languageNameFromCode(code);
 }
