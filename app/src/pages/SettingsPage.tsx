@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { TagPicker } from "../components/TagPicker";
 import { useApp } from "../context/AppContext";
+import { uiCopyFor } from "../lib/uiCopy";
 
 export function SettingsPage() {
   const {
@@ -23,6 +24,7 @@ export function SettingsPage() {
   const [draftLanguages, setDraftLanguages] = useState<string[]>(settings.languages);
   const focused = settings.focusedLanguage;
   const perLanguageOptions = topicOptions.filter((topic) => !settings.commonTopics.includes(topic));
+  const copy = uiCopyFor(settings.firstLanguage);
 
   const openPicker = () => {
     setDraftLanguages(settings.languages);
@@ -39,46 +41,50 @@ export function SettingsPage() {
     <div className="page page--settings">
       <header className="page-header page-header--center">
         <p className="brand">Currents</p>
-        <h1>Setting</h1>
-        <p className="lede">Common topics apply to every language. Each language can also have its own topics.</p>
+        <h1>{copy.setting}</h1>
+        <p className="lede">{copy.firstLanguageHint}</p>
       </header>
 
+      <section className="tag-section">
+        <div className="tag-section__head">
+          <h2>{copy.firstLanguage}</h2>
+          <p>{copy.firstLanguageHint}</p>
+        </div>
+        <div className="tag-cloud" role="radiogroup" aria-label={copy.firstLanguage}>
+          {languageOptions.map((lang) => {
+            const selected = settings.firstLanguage === lang;
+            return (
+              <button
+                key={lang}
+                type="button"
+                role="radio"
+                className={`tag ${selected ? "tag--active" : ""}`}
+                aria-checked={selected}
+                onClick={() => setFirstLanguage(lang)}
+              >
+                {lang}
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
       <TagPicker
-        label="Common Topics"
-        hint="These topics apply to every selected language."
+        label={copy.commonTopics}
+        hint={copy.commonTopicsHint}
         options={topicOptions}
         selected={settings.commonTopics}
         onToggle={toggleTopic}
         onAdd={addTopic}
-        placeholder="Custom topic"
+        placeholder={copy.commonTopics}
       />
 
       <section className="tag-section">
         <div className="tag-section__head">
-          <h2>First language</h2>
-          <p>Translations and audio for selected article text use this language.</p>
+          <h2>{copy.language}</h2>
+          <p>{copy.languageHint}</p>
         </div>
-        <div className="tag-cloud" role="group" aria-label="First language">
-          {languageOptions.map((lang) => (
-            <button
-              key={lang}
-              type="button"
-              className={`tag ${settings.firstLanguage === lang ? "tag--active" : ""}`}
-              aria-pressed={settings.firstLanguage === lang}
-              onClick={() => setFirstLanguage(lang)}
-            >
-              {lang}
-            </button>
-          ))}
-        </div>
-      </section>
-
-      <section className="tag-section">
-        <div className="tag-section__head">
-          <h2>Language</h2>
-          <p>Tap a selected language to remove it. Use + to choose favorite languages.</p>
-        </div>
-        <div className="tag-cloud" role="group" aria-label="Language">
+        <div className="tag-cloud" role="group" aria-label={copy.language}>
           {settings.languages.map((lang) => (
             <button
               key={lang}
@@ -90,7 +96,7 @@ export function SettingsPage() {
               {lang}
             </button>
           ))}
-          <button type="button" className="tag-plus" aria-label="Choose languages" onClick={openPicker}>
+          <button type="button" className="tag-plus" aria-label={copy.favoriteLanguages} onClick={openPicker}>
             +
           </button>
         </div>
@@ -98,16 +104,16 @@ export function SettingsPage() {
 
       <section className="lang-topics">
         <div className="tag-section__head">
-          <h2>Topics for each language</h2>
-          <p>Each tab is a language. The open tab shows that language’s topics. Use + to type a topic for that language only.</p>
+          <h2>{copy.topicsPerLanguage}</h2>
+          <p>{copy.topicsPerLanguageHint}</p>
         </div>
         {settings.languages.length === 0 ? (
           <div className="empty-state empty-state--compact">
-            <p>Select a language first.</p>
+            <p>{copy.selectLanguageFirst}</p>
           </div>
         ) : (
           <div className="lang-topics__folder">
-            <div className="lang-topics__tabs" role="tablist" aria-label="Language topics">
+            <div className="lang-topics__tabs" role="tablist" aria-label={copy.topicsPerLanguage}>
               {settings.languages.map((lang) => {
                 const open = focused === lang;
                 return (
@@ -125,15 +131,15 @@ export function SettingsPage() {
               })}
             </div>
             {focused ? (
-              <div className="lang-topics__panel" role="tabpanel" aria-label={`${focused} topics`}>
+              <div className="lang-topics__panel" role="tabpanel" aria-label={focused}>
                 <TagPicker
                   embedded
-                  label={`${focused} topics`}
+                  label={focused}
                   options={perLanguageOptions}
                   selected={settings.topicsByLanguage[focused] ?? []}
                   onToggle={toggleLanguageTopic}
                   onAdd={addLanguageTopic}
-                  placeholder={`Topic for ${focused}`}
+                  placeholder={focused}
                 />
               </div>
             ) : null}
@@ -141,13 +147,10 @@ export function SettingsPage() {
         )}
       </section>
 
-      <p className="settings-note">
-        Watch uses free YouTube Shorts channel feeds ranked like Read. Instagram is not included because Meta
-        has no free commercial open API for Reels.
-      </p>
+      <p className="settings-note">{copy.settingsNote}</p>
 
       <button type="button" className="tag-add-confirm" onClick={() => refreshFeed()} disabled={feedLoading}>
-        {feedLoading ? "Loading…" : "Refresh feed"}
+        {feedLoading ? copy.loading : copy.refreshFeed}
       </button>
 
       {pickerOpen ? (
@@ -159,8 +162,8 @@ export function SettingsPage() {
             aria-labelledby="language-picker-title"
             onClick={(event) => event.stopPropagation()}
           >
-            <h2 id="language-picker-title">Favorite languages</h2>
-            <p>Select one or more languages.</p>
+            <h2 id="language-picker-title">{copy.favoriteLanguages}</h2>
+            <p>{copy.favoriteLanguagesHint}</p>
             <div className="choice-list">
               {languageOptions.map((lang) => {
                 const checked = draftLanguages.includes(lang);
@@ -178,7 +181,7 @@ export function SettingsPage() {
             </div>
             <div className="choice-actions">
               <button type="button" className="tag-add-cancel" onClick={() => setPickerOpen(false)}>
-                Cancel
+                {copy.cancel}
               </button>
               <button
                 type="button"
@@ -188,7 +191,7 @@ export function SettingsPage() {
                   setPickerOpen(false);
                 }}
               >
-                Done
+                {copy.done}
               </button>
             </div>
           </div>

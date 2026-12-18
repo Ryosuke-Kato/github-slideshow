@@ -5,6 +5,7 @@ import feedSnapshot from "../data/feedSnapshot.json";
 import { useApp } from "../context/AppContext";
 import { ReactionButtons } from "../components/ReactionButtons";
 import { TranslatePopup } from "../components/TranslatePopup";
+import { uiCopyFor } from "../lib/uiCopy";
 
 function safeUrl(raw: string): string {
   try {
@@ -31,6 +32,7 @@ function formatTime(iso: string): string {
 export function ArticlePage() {
   const { id = "" } = useParams();
   const { feed, savedItems, markRead, settings } = useApp();
+  const copy = uiCopyFor(settings.firstLanguage);
   const catalog = (feedSnapshot as { items?: FeedItem[] }).items ?? [];
   const item = useMemo(() => {
     return (
@@ -95,7 +97,7 @@ export function ArticlePage() {
               .join(" · ")}
           </p>
           <ReactionButtons item={item} />
-          <p className="reader-hint">Select any sentence to translate it into your first language.</p>
+          <p className="reader-hint">{copy.selectToTranslate}</p>
           {paragraphs.length > 0 ? (
             paragraphs.map((paragraph) => <p key={paragraph.slice(0, 48)}>{paragraph}</p>)
           ) : (
