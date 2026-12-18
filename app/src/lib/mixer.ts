@@ -1,6 +1,10 @@
 import type { FeedItem } from "../data/content";
 import { matchedSelectedTopics } from "./topics";
 
+/**
+ * Stratified language mixer.
+ * Each language gets an equal share of the page; remainder rotates from the start.
+ */
 export function mixFeed(
   itemsByLanguage: Record<string, FeedItem[]>,
   languages: string[],
@@ -31,7 +35,89 @@ export function mixFeed(
     }
   }
 
-  return mixed;
+  return diversifyPublishers(mixed);
+}
+
+/** Avoid consecutive cards from the same publisher when another option exists. */
+export function diversifyPublishers(items: FeedItem[]): FeedItem[] {
+  const next = [...items];
+  for (let i = 1; i < next.length; i += 1) {
+    if (next[i].source !== next[i - 1].source) continue;
+    const swapAt = next.findIndex(
+      (item, index) => index > i && item.source !== next[i - 1].source,
+    );
+    if (swapAt > i) {
+      const tmp = next[i];
+      next[i] = next[swapAt];
+      next[swapAt] = tmp;
+    }
+  }
+  return next;
+}
+
+/**
+ * Round-robin across publishers (and topics) so one account cannot fill a language share.
+ */
+export function diversifyWithinLanguage(items: FeedItem[]): FeedItem[] {
+  if (items.length <= 1) return items;
+  const bySource = new Map<string, FeedItem[]>();
+  for (const item of items) {
+    const key = item.source || "unknown";
+    const list = bySource.get(key) ?? [];
+    list.push(item);
+    bySource.set(key, list);
+  }
+  const queues = [...bySource.values()];
+  const mixed: FeedItem[] = [];
+  let progressed = true;
+  while (mixed.length < items.length && progressed) {
+    progressed = false;
+    for (const queue of queues) {
+      if (queue.length === 0) continue;
+      mixed.push(queue.shift()!);
+      progressed = true;
+    }
+  }
+  return diversifyByTopic(mixed);
+}
+
+function diversifyByTopic(items: FeedItem[]): FeedItem[] {
+  const next = [...items];
+  for (let i = 1; i < next.length; i += 1) {
+    if (next[i].topic !== next[i - 1].topic) continue;
+    const swapAt = next.findIndex(
+      (item, index) =>
+        index > i &&
+        item.topic !== next[i - 1].topic &&
+        item.source !== next[i - 1].source,
+    );
+    if (swapAt > i) {
+      const tmp = next[i];
+      next[i] = next[swapAt];
+      next[swapAt] = tmp;
+    }
+  }
+  return next;
+}
+
+/** Cap how many cards one publisher can take in a page. */
+export function capPerSource(items: FeedItem[], maxPerSource: number): FeedItem[] {
+  if (maxPerSource <= 0) return items;
+  const counts = new Map<string, number>();
+  const kept: FeedItem[] = [];
+  const deferred: FeedItem[] = [];
+  for (const item of items) {
+    const key = item.source || "unknown";
+    const used = counts.get(key) ?? 0;
+    if (used < maxPerSource) {
+      kept.push(item);
+      counts.set(key, used + 1);
+    } else {
+      deferred.push(item);
+    }
+  }
+  // Fill remaining slots from deferred only if the page would otherwise shrink too far.
+  return kept.length >= Math.min(items.length, maxPerSource) ? kept : [...kept, ...deferred];
 }
 
 /** 0 = common and language topic, 1 = language topic, 2 = common topic only. */
@@ -68,7 +154,11 @@ export function selectFeed(
     .filter((item) => !disliked.has(item.id))
     .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
 
-  for (const lang of languages.length ? languages : [...new Set(ranked.map((item) => item.language))]) {
+  const activeLangs =
+    languages.length > 0 ? languages : [...new Set(ranked.map((item) => item.language))];
+  const perLangQuota = Math.max(1, Math.ceil(pageSize / Math.max(1, activeLangs.length)));
+
+  for (const lang of activeLangs) {
     const inLang = ranked.filter((item) => item.language === lang);
     const specific = topicsByLanguage[lang] ?? [];
     const picked = inLang.flatMap((item) => {
@@ -77,13 +167,24 @@ export function selectFeed(
     });
     picked.sort((a, b) => a.tier - b.tier || Date.parse(b.item.publishedAt) - Date.parse(a.item.publishedAt));
     const seen = new Set<string>();
-    byLanguage[lang] = picked.flatMap((entry) => {
+    const unique = picked.flatMap((entry) => {
       const key = entry.item.title.trim().toLowerCase();
       if (seen.has(key)) return [];
       seen.add(key);
       return [entry.item];
     });
+    // Cap only when multiple publishers compete; a sole channel may fill its language share.
+    const sourceCount = new Set(unique.map((item) => item.source || "unknown")).size;
+    const maxPerSource =
+      sourceCount <= 1
+        ? perLangQuota
+        : Math.max(2, Math.ceil(perLangQuota / Math.min(3, sourceCount)));
+    byLanguage[lang] = diversifyWithinLanguage(capPerSource(unique, maxPerSource));
   }
-  const active = languages.length ? languages : Object.keys(byLanguage);
-  return mixFeed(byLanguage, active, pageSize);
+
+  const mixed = mixFeed(byLanguage, activeLangs, pageSize);
+  // Global publisher cap so one account cannot dominate the visible page,
+  // but never below a language's equal share when that language has only one source.
+  const globalCap = Math.max(perLangQuota, Math.ceil(pageSize / Math.max(4, activeLangs.length + 1)));
+  return diversifyPublishers(capPerSource(mixed, globalCap));
 }

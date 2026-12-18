@@ -2,7 +2,7 @@ import express from "express";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { getCatalog, ingestAgeMs, ingestAll } from "./server/ingest.mjs";
-import { mixFeed } from "./server/mixer.mjs";
+import { mixFeed, diversifyWithinLanguage, diversifyPublishers, capPerSource } from "./server/mixer.mjs";
 import { isSafeHttpUrl } from "./server/text.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -86,11 +86,21 @@ app.post("/api/feed", async (req, res) => {
         return [{ item: { ...item, topic }, score, tier }];
       });
       preferred.sort((a, b) => a.tier - b.tier || b.score - a.score);
-      byLanguage[lang] = preferred.map(({ item }) => publicItem(item, []));
+      const unique = preferred.map(({ item }) => publicItem(item, []));
+      const perLangQuota = Math.max(1, Math.ceil(pageSize / Math.max(1, langs.length)));
+      const sourceCount = new Set(unique.map((item) => item.source || "unknown")).size;
+      const maxPerSource =
+        sourceCount <= 1
+          ? perLangQuota
+          : Math.max(2, Math.ceil(perLangQuota / Math.min(3, sourceCount)));
+      byLanguage[lang] = diversifyWithinLanguage(capPerSource(unique, maxPerSource));
     }
 
     const activeLangs = languages.length ? languages : Object.keys(byLanguage);
-    const items = mixFeed(byLanguage, activeLangs, pageSize, 0);
+    const mixed = mixFeed(byLanguage, activeLangs, pageSize, 0);
+    const perLangQuota = Math.max(1, Math.ceil(pageSize / Math.max(1, activeLangs.length)));
+    const globalCap = Math.max(perLangQuota, Math.ceil(pageSize / Math.max(4, activeLangs.length + 1)));
+    const items = diversifyPublishers(capPerSource(mixed, globalCap));
     res.json({ items, total: catalog.length });
   } catch (error) {
     res.status(500).json({ error: error instanceof Error ? error.message : "feed failed" });

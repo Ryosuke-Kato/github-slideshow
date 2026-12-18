@@ -31,10 +31,10 @@ export function mixFeed(itemsByLanguage, languages, pageSize, page = 0) {
     }
   }
 
-  // Do not let one language take another language's share.
   return diversifyPublishers(mixed);
 }
 
+/** Avoid consecutive cards from the same publisher when another option exists. */
 export function diversifyPublishers(items) {
   const next = [...items];
   for (let i = 1; i < next.length; i += 1) {
@@ -49,6 +49,70 @@ export function diversifyPublishers(items) {
     }
   }
   return next;
+}
+
+/**
+ * Round-robin across publishers (and topics) so one account cannot fill a language share.
+ */
+export function diversifyWithinLanguage(items) {
+  if (items.length <= 1) return items;
+  const bySource = new Map();
+  for (const item of items) {
+    const key = item.source || "unknown";
+    const list = bySource.get(key) ?? [];
+    list.push(item);
+    bySource.set(key, list);
+  }
+  const queues = [...bySource.values()];
+  const mixed = [];
+  let progressed = true;
+  while (mixed.length < items.length && progressed) {
+    progressed = false;
+    for (const queue of queues) {
+      if (queue.length === 0) continue;
+      mixed.push(queue.shift());
+      progressed = true;
+    }
+  }
+  return diversifyByTopic(mixed);
+}
+
+function diversifyByTopic(items) {
+  const next = [...items];
+  for (let i = 1; i < next.length; i += 1) {
+    if (next[i].topic !== next[i - 1].topic) continue;
+    const swapAt = next.findIndex(
+      (item, index) =>
+        index > i &&
+        item.topic !== next[i - 1].topic &&
+        item.source !== next[i - 1].source,
+    );
+    if (swapAt > i) {
+      const tmp = next[i];
+      next[i] = next[swapAt];
+      next[swapAt] = tmp;
+    }
+  }
+  return next;
+}
+
+/** Cap how many cards one publisher can take in a page. */
+export function capPerSource(items, maxPerSource) {
+  if (maxPerSource <= 0) return items;
+  const counts = new Map();
+  const kept = [];
+  const deferred = [];
+  for (const item of items) {
+    const key = item.source || "unknown";
+    const used = counts.get(key) ?? 0;
+    if (used < maxPerSource) {
+      kept.push(item);
+      counts.set(key, used + 1);
+    } else {
+      deferred.push(item);
+    }
+  }
+  return kept.length >= Math.min(items.length, maxPerSource) ? kept : [...kept, ...deferred];
 }
 
 export function countByLanguage(items) {
