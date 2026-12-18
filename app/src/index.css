@@ -478,6 +478,23 @@ input {
   margin-top: 12px;
 }
 
+.settings-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.settings-row .tag-section__head {
+  flex: 1;
+  min-width: 0;
+}
+
+.settings-row .tag-plus {
+  flex: 0 0 auto;
+  margin-top: 2px;
+}
+
 .tag-section {
   margin-bottom: 28px;
   animation: rise 520ms ease both;

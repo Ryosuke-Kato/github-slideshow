@@ -7,7 +7,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { canonicalizeTopic, type FeedItem } from "../data/content";
+import { canonicalizeTopic, canonicalizeTopics, type FeedItem } from "../data/content";
 import feedSnapshot from "../data/feedSnapshot.json";
 import videoSnapshot from "../data/videoSnapshot.json";
 import { selectFeed } from "../lib/mixer";
@@ -38,6 +38,8 @@ interface AppContextValue {
   refreshFeed: () => void;
   toggleLanguage: (lang: string) => void;
   setLanguages: (languages: string[]) => void;
+  setCommonTopics: (topics: string[]) => void;
+  setLanguageTopics: (language: string, topics: string[]) => void;
   setFirstLanguage: (language: string) => void;
   focusLanguage: (lang: string) => void;
   toggleTopic: (topic: string) => void;
@@ -258,6 +260,31 @@ export function AppProvider({ children }: { children: ReactNode }) {
     }));
   };
 
+  const setCommonTopics = (topics: string[]) => {
+    const commonTopics = canonicalizeTopics(topics);
+    const common = new Set<string>(commonTopics);
+    setSettings((prev) => ({
+      ...prev,
+      commonTopics,
+      topicsByLanguage: Object.fromEntries(
+        Object.entries(prev.topicsByLanguage)
+          .map(([lang, list]) => [lang, list.filter((topic) => !common.has(topic))] as const)
+          .filter(([, list]) => list.length > 0),
+      ),
+    }));
+  };
+
+  const setLanguageTopics = (language: string, topics: string[]) => {
+    const next = canonicalizeTopics(topics);
+    setSettings((prev) => {
+      const filtered = next.filter((topic) => !prev.commonTopics.includes(topic));
+      const topicsByLanguage = { ...prev.topicsByLanguage };
+      if (filtered.length === 0) delete topicsByLanguage[language];
+      else topicsByLanguage[language] = filtered;
+      return { ...prev, topicsByLanguage };
+    });
+  };
+
   const focusLanguage = (lang: string) => {
     setSettings((prev) => ({ ...prev, focusedLanguage: lang }));
   };
@@ -355,6 +382,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
     refreshFeed,
     toggleLanguage,
     setLanguages,
+    setCommonTopics,
+    setLanguageTopics,
     setFirstLanguage,
     focusLanguage,
     toggleTopic,
