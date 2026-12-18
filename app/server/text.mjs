@@ -100,9 +100,78 @@ export function languageFromCode(code) {
 
 export function detectLanguage(text, fallbackLang) {
   const sample = String(text || "");
+  // Arabic / Persian / Urdu script is never one of Currents' learning languages.
+  if (/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/.test(sample)) {
+    return "ar";
+  }
   if (/[\u3040-\u30ff]/.test(sample)) return "ja";
   if (/[\u4e00-\u9fff]/.test(sample) && !/[\u3040-\u30ff]/.test(sample)) return "zh";
+  if (/[\u0400-\u04FF]/.test(sample)) return "ru";
+  if (/[\u0E00-\u0E7F]/.test(sample)) return "th";
+  if (/[\u0900-\u097F]/.test(sample)) return "hi";
+  if (/[\uAC00-\uD7AF]/.test(sample)) return "ko";
   return fallbackLang;
+}
+
+const FRANC_TO_LANG = {
+  eng: "en",
+  fra: "fr",
+  spa: "es",
+  deu: "de",
+  ita: "it",
+  por: "pt",
+  cmn: "zh",
+  jpn: "ja",
+  arb: "ar",
+  ara: "ar",
+};
+
+/**
+ * Returns true when title/description text matches the channel/feed language code.
+ * Drops Arabic and other unsupported scripts, and uses franc for Latin languages.
+ */
+export function matchesExpectedLanguage(text, expectedLang, francGuess) {
+  const sample = String(text || "").trim();
+  if (!sample) return false;
+  const expected = String(expectedLang || "").toLowerCase().split("-")[0];
+  const resolved = resolveLanguageCode(sample, francGuess);
+  if (!resolved) return false;
+  return resolved === expected;
+}
+
+/**
+ * Detect a Currents-supported ISO language code from text, or "" when unsupported
+ * (Arabic, etc.). Prefer clear script signals, then franc, then optional fallback.
+ */
+export function resolveLanguageCode(text, francGuess, fallbackLang = "") {
+  const sample = String(text || "").trim();
+  if (!sample) return "";
+  const script = detectLanguage(sample, "");
+  if (script === "ar" || script === "ru" || script === "th" || script === "hi" || script === "ko") {
+    return "";
+  }
+  if (script === "ja" || script === "zh") return script;
+
+  const guess = francGuess && francGuess !== "und" ? FRANC_TO_LANG[francGuess] || "" : "";
+  if (guess === "ar") return "";
+  if (["en", "fr", "es", "de", "it", "pt", "zh", "ja"].includes(guess)) return guess;
+
+  const fallback = String(fallbackLang || "").toLowerCase().split("-")[0];
+  if (["en", "fr", "es", "de", "it", "pt", "zh", "ja"].includes(fallback)) {
+    // Only trust Latin fallbacks when the text is mostly Latin letters.
+    if (["zh", "ja"].includes(fallback)) return "";
+    const letters = sample.replace(/[^\p{L}]/gu, "");
+    if (letters.length >= 8) {
+      const latin = (letters.match(/\p{Script=Latin}/gu) || []).length;
+      if (latin / letters.length < 0.7) return "";
+    }
+    return fallback;
+  }
+  return "";
+}
+
+export function languageNameFromCode(code) {
+  return languageFromCode(code) || "";
 }
 
 function hintHit(hay, hint) {
