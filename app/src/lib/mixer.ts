@@ -1,4 +1,5 @@
 import type { FeedItem } from "../data/content";
+import { matchedSelectedTopics } from "./topics";
 
 export function mixFeed(
   itemsByLanguage: Record<string, FeedItem[]>,
@@ -33,19 +34,14 @@ export function mixFeed(
   return mixed;
 }
 
-function matchedTopics(item: FeedItem, topics: string[]): string[] {
-  const tags = new Set([item.topic, ...(item.topics ?? [])]);
-  return topics.filter((topic) => tags.has(topic));
-}
-
 /** 0 = common and language topic, 1 = language topic, 2 = common topic only. */
 function languagePick(
   item: FeedItem,
   common: string[],
   specific: string[],
 ): { tier: number; topic: string } | null {
-  const commonHits = matchedTopics(item, common);
-  const specificHits = matchedTopics(item, specific);
+  const commonHits = matchedSelectedTopics(item, common);
+  const specificHits = matchedSelectedTopics(item, specific);
   if (specific.length > 0 && commonHits.length > 0 && specificHits.length > 0) {
     return { tier: 0, topic: specificHits[0] };
   }

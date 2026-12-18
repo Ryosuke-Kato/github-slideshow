@@ -13,8 +13,6 @@ export function SettingsPage() {
     focusLanguage,
     toggleTopic,
     toggleLanguageTopic,
-    addTopic,
-    addLanguageTopic,
     setFirstLanguage,
     refreshFeed,
     feedLoading,
@@ -75,8 +73,7 @@ export function SettingsPage() {
         options={topicOptions}
         selected={settings.commonTopics}
         onToggle={toggleTopic}
-        onAdd={addTopic}
-        placeholder={copy.commonTopics}
+        hideAdd
       />
 
       <section className="tag-section">
@@ -138,8 +135,7 @@ export function SettingsPage() {
                   options={perLanguageOptions}
                   selected={settings.topicsByLanguage[focused] ?? []}
                   onToggle={toggleLanguageTopic}
-                  onAdd={addLanguageTopic}
-                  placeholder={focused}
+                  hideAdd
                 />
               </div>
             ) : null}

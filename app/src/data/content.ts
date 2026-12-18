@@ -32,15 +32,89 @@ export const DEFAULT_LANGUAGES = [
   "Italiano",
   "Português",
 ];
+
+/** Fixed topic list shown in Setting. Free-text topics are not allowed. */
 export const DEFAULT_TOPICS = [
-  "Politics",
-  "Technology",
-  "Food",
-  "History",
-  "Science",
-  "Business",
-  "Culture",
-  "Sports",
-  "Health",
+  "Politics & Government",
+  "Law - Crime & Justice",
+  "Business - Economy",
+  "Finance",
+  "Real Estate",
+  "International Trade",
+  "Startups",
+  "Technology - IT - AI",
+  "Science - Space",
   "Environment",
-];
+  "Weather",
+  "Automotive",
+  "Sports",
+  "Entertainment - Celebrity",
+  "Gaming",
+  "Health",
+  "Culture -Fashion",
+  "Food",
+  "Travel",
+  "Education",
+  "Art - Design - Architecture",
+  "Human Rights",
+] as const;
+
+export type DefaultTopic = (typeof DEFAULT_TOPICS)[number];
+
+/** Map legacy short topic labels onto the fixed list. */
+export const LEGACY_TOPIC_MAP: Record<string, DefaultTopic> = {
+  Politics: "Politics & Government",
+  Government: "Politics & Government",
+  Law: "Law - Crime & Justice",
+  Crime: "Law - Crime & Justice",
+  Justice: "Law - Crime & Justice",
+  Business: "Business - Economy",
+  Economy: "Business - Economy",
+  Finance: "Finance",
+  Technology: "Technology - IT - AI",
+  IT: "Technology - IT - AI",
+  AI: "Technology - IT - AI",
+  Science: "Science - Space",
+  Space: "Science - Space",
+  Environment: "Environment",
+  Weather: "Weather",
+  Automotive: "Automotive",
+  Sports: "Sports",
+  Entertainment: "Entertainment - Celebrity",
+  Celebrity: "Entertainment - Celebrity",
+  Gaming: "Gaming",
+  Health: "Health",
+  Culture: "Culture -Fashion",
+  Fashion: "Culture -Fashion",
+  Food: "Food",
+  Travel: "Travel",
+  Education: "Education",
+  History: "Education",
+  Art: "Art - Design - Architecture",
+  Design: "Art - Design - Architecture",
+  Architecture: "Art - Design - Architecture",
+  "Human Rights": "Human Rights",
+  Startups: "Startups",
+  "Real Estate": "Real Estate",
+  "International Trade": "International Trade",
+};
+
+export function canonicalizeTopic(topic: string): DefaultTopic | null {
+  if ((DEFAULT_TOPICS as readonly string[]).includes(topic)) {
+    return topic as DefaultTopic;
+  }
+  return LEGACY_TOPIC_MAP[topic] ?? null;
+}
+
+export function canonicalizeTopics(topics: string[]): DefaultTopic[] {
+  const next: DefaultTopic[] = [];
+  for (const topic of topics) {
+    const canonical = canonicalizeTopic(topic);
+    if (canonical && !next.includes(canonical)) next.push(canonical);
+  }
+  return next;
+}
+
+export function itemCanonicalTopics(item: FeedItem): DefaultTopic[] {
+  return canonicalizeTopics([item.topic, ...(item.topics ?? [])]);
+}
