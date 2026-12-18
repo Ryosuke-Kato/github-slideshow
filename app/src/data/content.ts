@@ -61,6 +61,31 @@ export const DEFAULT_TOPICS = [
 
 export type DefaultTopic = (typeof DEFAULT_TOPICS)[number];
 
+export const TOPIC_EMOJI: Record<DefaultTopic, string> = {
+  "Politics & Government": "🏛",
+  "Law - Crime & Justice": "⚖️",
+  "Business - Economy": "📈",
+  Finance: "💰",
+  "Real Estate": "🏠",
+  "International Trade": "🌐",
+  Startups: "🚀",
+  "Technology - IT - AI": "💻",
+  "Science - Space": "🔬",
+  Environment: "🌿",
+  Weather: "⛅",
+  Automotive: "🚗",
+  Sports: "⚽",
+  "Entertainment - Celebrity": "🎬",
+  Gaming: "🎮",
+  Health: "🩺",
+  "Culture -Fashion": "👗",
+  Food: "🍽",
+  Travel: "✈️",
+  Education: "📚",
+  "Art - Design - Architecture": "🎨",
+  "Human Rights": "✊",
+};
+
 /** Map legacy short topic labels onto the fixed list. */
 export const LEGACY_TOPIC_MAP: Record<string, DefaultTopic> = {
   Politics: "Politics & Government",
@@ -104,6 +129,12 @@ export function canonicalizeTopic(topic: string): DefaultTopic | null {
     return topic as DefaultTopic;
   }
   return LEGACY_TOPIC_MAP[topic] ?? null;
+}
+
+export function topicLabel(topic: string): string {
+  const canonical = canonicalizeTopic(topic);
+  if (!canonical) return topic;
+  return `${TOPIC_EMOJI[canonical]} ${canonical}`;
 }
 
 export function canonicalizeTopics(topics: string[]): DefaultTopic[] {

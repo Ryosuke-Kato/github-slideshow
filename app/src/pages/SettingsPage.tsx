@@ -1,7 +1,9 @@
 import { useState } from "react";
-import { TagPicker } from "../components/TagPicker";
+import { topicLabel } from "../data/content";
 import { useApp } from "../context/AppContext";
 import { uiCopyFor } from "../lib/uiCopy";
+
+type PickerKind = "languages" | "commonTopics" | "languageTopics" | null;
 
 export function SettingsPage() {
   const {
@@ -10,30 +12,74 @@ export function SettingsPage() {
     topicOptions,
     toggleLanguage,
     setLanguages,
+    setCommonTopics,
+    setLanguageTopics,
     focusLanguage,
-    toggleTopic,
-    toggleLanguageTopic,
     setFirstLanguage,
     refreshFeed,
     feedLoading,
   } = useApp();
 
-  const [pickerOpen, setPickerOpen] = useState(false);
+  const [picker, setPicker] = useState<PickerKind>(null);
   const [draftLanguages, setDraftLanguages] = useState<string[]>(settings.languages);
+  const [draftCommonTopics, setDraftCommonTopics] = useState<string[]>(settings.commonTopics);
+  const [draftTopicsByLanguage, setDraftTopicsByLanguage] = useState<Record<string, string[]>>({});
+  const [draftTopicLanguage, setDraftTopicLanguage] = useState<string | null>(
+    settings.focusedLanguage,
+  );
   const focused = settings.focusedLanguage;
-  const perLanguageOptions = topicOptions.filter((topic) => !settings.commonTopics.includes(topic));
   const copy = uiCopyFor(settings.firstLanguage);
+  const draftLanguageTopics = draftTopicLanguage
+    ? (draftTopicsByLanguage[draftTopicLanguage] ?? [])
+    : [];
 
-  const openPicker = () => {
+  const openLanguagePicker = () => {
     setDraftLanguages(settings.languages);
-    setPickerOpen(true);
+    setPicker("languages");
   };
 
-  const toggleDraft = (lang: string) => {
+  const openCommonTopicsPicker = () => {
+    setDraftCommonTopics(settings.commonTopics);
+    setPicker("commonTopics");
+  };
+
+  const openLanguageTopicsPicker = () => {
+    const lang = settings.focusedLanguage ?? settings.languages[0] ?? null;
+    setDraftTopicLanguage(lang);
+    setDraftTopicsByLanguage(
+      Object.fromEntries(
+        settings.languages.map((item) => [item, settings.topicsByLanguage[item] ?? []]),
+      ),
+    );
+    setPicker("languageTopics");
+  };
+
+  const toggleDraftLanguage = (lang: string) => {
     setDraftLanguages((prev) =>
       prev.includes(lang) ? prev.filter((item) => item !== lang) : [...prev, lang],
     );
   };
+
+  const toggleDraftCommonTopic = (topic: string) => {
+    setDraftCommonTopics((prev) =>
+      prev.includes(topic) ? prev.filter((item) => item !== topic) : [...prev, topic],
+    );
+  };
+
+  const toggleDraftLanguageTopic = (topic: string) => {
+    if (!draftTopicLanguage) return;
+    setDraftTopicsByLanguage((prev) => {
+      const current = prev[draftTopicLanguage] ?? [];
+      const next = current.includes(topic)
+        ? current.filter((item) => item !== topic)
+        : [...current, topic];
+      return { ...prev, [draftTopicLanguage]: next };
+    });
+  };
+
+  const languageTopicChoices = topicOptions.filter(
+    (topic) => !settings.commonTopics.includes(topic),
+  );
 
   return (
     <div className="page page--settings">
@@ -67,14 +113,22 @@ export function SettingsPage() {
         </div>
       </section>
 
-      <TagPicker
-        label={copy.commonTopics}
-        hint={copy.commonTopicsHint}
-        options={topicOptions}
-        selected={settings.commonTopics}
-        onToggle={toggleTopic}
-        hideAdd
-      />
+      <section className="tag-section">
+        <div className="settings-row">
+          <div className="tag-section__head">
+            <h2>{copy.commonTopics}</h2>
+            <p>{copy.commonTopicsHint}</p>
+          </div>
+          <button
+            type="button"
+            className="tag-plus"
+            aria-label={copy.commonTopics}
+            onClick={openCommonTopicsPicker}
+          >
+            +
+          </button>
+        </div>
+      </section>
 
       <section className="tag-section">
         <div className="tag-section__head">
@@ -93,54 +147,33 @@ export function SettingsPage() {
               {lang}
             </button>
           ))}
-          <button type="button" className="tag-plus" aria-label={copy.favoriteLanguages} onClick={openPicker}>
+          <button type="button" className="tag-plus" aria-label={copy.favoriteLanguages} onClick={openLanguagePicker}>
             +
           </button>
         </div>
       </section>
 
-      <section className="lang-topics">
-        <div className="tag-section__head">
-          <h2>{copy.topicsPerLanguage}</h2>
-          <p>{copy.topicsPerLanguageHint}</p>
+      <section className="tag-section">
+        <div className="settings-row">
+          <div className="tag-section__head">
+            <h2>{copy.topicsPerLanguage}</h2>
+            <p>{copy.topicsPerLanguageHint}</p>
+          </div>
+          <button
+            type="button"
+            className="tag-plus"
+            aria-label={copy.topicsPerLanguage}
+            onClick={openLanguageTopicsPicker}
+            disabled={settings.languages.length === 0}
+          >
+            +
+          </button>
         </div>
         {settings.languages.length === 0 ? (
           <div className="empty-state empty-state--compact">
             <p>{copy.selectLanguageFirst}</p>
           </div>
-        ) : (
-          <div className="lang-topics__folder">
-            <div className="lang-topics__tabs" role="tablist" aria-label={copy.topicsPerLanguage}>
-              {settings.languages.map((lang) => {
-                const open = focused === lang;
-                return (
-                  <button
-                    key={lang}
-                    type="button"
-                    role="tab"
-                    aria-selected={open}
-                    className={`lang-topics__tab ${open ? "is-open" : ""}`}
-                    onClick={() => focusLanguage(lang)}
-                  >
-                    {lang}
-                  </button>
-                );
-              })}
-            </div>
-            {focused ? (
-              <div className="lang-topics__panel" role="tabpanel" aria-label={focused}>
-                <TagPicker
-                  embedded
-                  label={focused}
-                  options={perLanguageOptions}
-                  selected={settings.topicsByLanguage[focused] ?? []}
-                  onToggle={toggleLanguageTopic}
-                  hideAdd
-                />
-              </div>
-            ) : null}
-          </div>
-        )}
+        ) : null}
       </section>
 
       <p className="settings-note">{copy.settingsNote}</p>
@@ -149,8 +182,8 @@ export function SettingsPage() {
         {feedLoading ? copy.loading : copy.refreshFeed}
       </button>
 
-      {pickerOpen ? (
-        <div className="choice-backdrop" role="presentation" onClick={() => setPickerOpen(false)}>
+      {picker === "languages" ? (
+        <div className="choice-backdrop" role="presentation" onClick={() => setPicker(null)}>
           <div
             className="choice-dialog"
             role="dialog"
@@ -165,18 +198,14 @@ export function SettingsPage() {
                 const checked = draftLanguages.includes(lang);
                 return (
                   <label key={lang} className={`choice-row ${checked ? "is-on" : ""}`}>
-                    <input
-                      type="checkbox"
-                      checked={checked}
-                      onChange={() => toggleDraft(lang)}
-                    />
+                    <input type="checkbox" checked={checked} onChange={() => toggleDraftLanguage(lang)} />
                     {lang}
                   </label>
                 );
               })}
             </div>
             <div className="choice-actions">
-              <button type="button" className="tag-add-cancel" onClick={() => setPickerOpen(false)}>
+              <button type="button" className="tag-add-cancel" onClick={() => setPicker(null)}>
                 {copy.cancel}
               </button>
               <button
@@ -184,7 +213,119 @@ export function SettingsPage() {
                 className="tag-add-confirm"
                 onClick={() => {
                   setLanguages(draftLanguages);
-                  setPickerOpen(false);
+                  setPicker(null);
+                }}
+              >
+                {copy.done}
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
+
+      {picker === "commonTopics" ? (
+        <div className="choice-backdrop" role="presentation" onClick={() => setPicker(null)}>
+          <div
+            className="choice-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="common-topics-picker-title"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <h2 id="common-topics-picker-title">{copy.commonTopics}</h2>
+            <p>{copy.commonTopicsHint}</p>
+            <div className="choice-list">
+              {topicOptions.map((topic) => {
+                const checked = draftCommonTopics.includes(topic);
+                return (
+                  <label key={topic} className={`choice-row ${checked ? "is-on" : ""}`}>
+                    <input
+                      type="checkbox"
+                      checked={checked}
+                      onChange={() => toggleDraftCommonTopic(topic)}
+                    />
+                    <span>{topicLabel(topic)}</span>
+                  </label>
+                );
+              })}
+            </div>
+            <div className="choice-actions">
+              <button type="button" className="tag-add-cancel" onClick={() => setPicker(null)}>
+                {copy.cancel}
+              </button>
+              <button
+                type="button"
+                className="tag-add-confirm"
+                onClick={() => {
+                  setCommonTopics(draftCommonTopics);
+                  setPicker(null);
+                }}
+              >
+                {copy.done}
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
+
+      {picker === "languageTopics" ? (
+        <div className="choice-backdrop" role="presentation" onClick={() => setPicker(null)}>
+          <div
+            className="choice-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="language-topics-picker-title"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <h2 id="language-topics-picker-title">{copy.topicsPerLanguage}</h2>
+            <p>{copy.topicsPerLanguageHint}</p>
+            <div className="lang-topics__tabs" role="tablist" aria-label={copy.topicsPerLanguage}>
+              {settings.languages.map((lang) => {
+                const open = draftTopicLanguage === lang;
+                return (
+                  <button
+                    key={lang}
+                    type="button"
+                    role="tab"
+                    aria-selected={open}
+                    className={`lang-topics__tab ${open ? "is-open" : ""}`}
+                    onClick={() => {
+                      setDraftTopicLanguage(lang);
+                      focusLanguage(lang);
+                    }}
+                  >
+                    {lang}
+                  </button>
+                );
+              })}
+            </div>
+            <div className="choice-list">
+              {languageTopicChoices.map((topic) => {
+                const checked = draftLanguageTopics.includes(topic);
+                return (
+                  <label key={topic} className={`choice-row ${checked ? "is-on" : ""}`}>
+                    <input
+                      type="checkbox"
+                      checked={checked}
+                      onChange={() => toggleDraftLanguageTopic(topic)}
+                    />
+                    <span>{topicLabel(topic)}</span>
+                  </label>
+                );
+              })}
+            </div>
+            <div className="choice-actions">
+              <button type="button" className="tag-add-cancel" onClick={() => setPicker(null)}>
+                {copy.cancel}
+              </button>
+              <button
+                type="button"
+                className="tag-add-confirm"
+                onClick={() => {
+                  for (const lang of settings.languages) {
+                    setLanguageTopics(lang, draftTopicsByLanguage[lang] ?? []);
+                  }
+                  setPicker(null);
                 }}
               >
                 {copy.done}
