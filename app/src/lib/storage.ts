@@ -31,7 +31,7 @@ const LEGACY_NEWS_API_KEY = "currents.newsapi.key.v1";
 
 export const defaultSettings = (): UserSettings => ({
   languages: ["English", "Français", "中文"],
-  commonTopics: ["Politics & Government", "Technology - IT - AI"],
+  commonTopics: ["Politics", "Engineering - IT"],
   topicsByLanguage: {},
   focusedLanguage: "English",
   firstLanguage: "English",
@@ -54,7 +54,7 @@ function stripCommonFromLanguageMap(
 
 function normalizeSettings(raw: Partial<UserSettings> & { topics?: string[] }): UserSettings {
   const defaults = defaultSettings();
-  const languages = raw.languages ?? defaults.languages;
+  let languages = [...(raw.languages ?? defaults.languages)];
   const commonTopics = canonicalizeTopics(
     raw.commonTopics ??
       raw.topics ?? // migrate v1 flat topics → common
@@ -68,10 +68,19 @@ function normalizeSettings(raw: Partial<UserSettings> & { topics?: string[] }): 
   if (focusedLanguage && !languages.includes(focusedLanguage)) {
     focusedLanguage = languages[0] ?? null;
   }
-  const firstLanguage =
-    raw.firstLanguage && [...DEFAULT_LANGUAGES, ...(raw.customLanguages ?? [])].includes(raw.firstLanguage)
+  const allowed = new Set([...DEFAULT_LANGUAGES, ...(raw.customLanguages ?? [])]);
+  let firstLanguage =
+    raw.firstLanguage && allowed.has(raw.firstLanguage)
       ? raw.firstLanguage
       : defaults.firstLanguage;
+  // Leftmost selected language is first language (UI + translator).
+  if (languages.length > 0) {
+    if (languages.includes(firstLanguage) && languages[0] !== firstLanguage) {
+      languages = [firstLanguage, ...languages.filter((lang) => lang !== firstLanguage)];
+    } else {
+      firstLanguage = languages[0];
+    }
+  }
   return {
     languages,
     commonTopics,

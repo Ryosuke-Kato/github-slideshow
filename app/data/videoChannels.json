@@ -1,14 +1,15 @@
 [
-  {"id": "cnn", "channelId": "UCupvZG-5ko_eiXAupbDfxWw", "publisher": "CNN", "language": "English", "lang": "en", "defaultTopic": "Politics & Government"},
-  {"id": "sky", "channelId": "UCkFclpi8U9VJjfxLYoms7Aw", "publisher": "Sky News", "language": "English", "lang": "en", "defaultTopic": "Politics & Government"},
-  {"id": "cbs", "channelId": "UC-SJ6nODDmufqBzPBwCvYvQ", "publisher": "CBS News", "language": "English", "lang": "en", "defaultTopic": "Politics & Government"},
-  {"id": "ted", "channelId": "UCsT0YIqwnpJCM-mx7-gSA4Q", "publisher": "TED", "language": "English", "lang": "en", "defaultTopic": "Culture -Fashion"},
+  {"id": "cnn", "channelId": "UCupvZG-5ko_eiXAupbDfxWw", "publisher": "CNN", "language": "English", "lang": "en", "defaultTopic": "Politics"},
+  {"id": "sky", "channelId": "UCkFclpi8U9VJjfxLYoms7Aw", "publisher": "Sky News", "language": "English", "lang": "en", "defaultTopic": "Politics"},
+  {"id": "cbs", "channelId": "UC-SJ6nODDmufqBzPBwCvYvQ", "publisher": "CBS News", "language": "English", "lang": "en", "defaultTopic": "Politics"},
+  {"id": "ted", "channelId": "UCsT0YIqwnpJCM-mx7-gSA4Q", "publisher": "TED", "language": "English", "lang": "en", "defaultTopic": "Culture - Fashion"},
   {"id": "bbc-earth", "channelId": "UCdsOTr6SmDrxuWE7sJFrkhQ", "publisher": "BBC Earth", "language": "English", "lang": "en", "defaultTopic": "Science - Space"},
-  {"id": "google-dev", "channelId": "UC_x5XG1OV2P6uZZ5FSM9Ttw", "publisher": "Google Developers", "language": "English", "lang": "en", "defaultTopic": "Technology - IT - AI"},
-  {"id": "dw", "channelId": "UCbbS1GE942k3UVqpLklyhIA", "publisher": "DW News", "language": "English", "lang": "en", "defaultTopic": "Politics & Government"},
-  {"id": "france24", "channelId": "UCQfwfsi5VrQ8yKZ-UWmAEFg", "publisher": "France 24", "language": "Français", "lang": "fr", "defaultTopic": "Politics & Government"},
-  {"id": "france24-es", "channelId": "UCCCPCZNChQdGa9EkATeye4g", "publisher": "France 24 Español", "language": "Español", "lang": "es", "defaultTopic": "Politics & Government"},
-  {"id": "elpais", "channelId": "UCnsvJeZO4RigQ898WdDNoBw", "publisher": "EL PAÍS", "language": "Español", "lang": "es", "defaultTopic": "Culture -Fashion"},
-  {"id": "zdf", "channelId": "UCDw0K7K658-ztRuCn2mn0Kw", "publisher": "ZDFheute", "language": "Deutsch", "lang": "de", "defaultTopic": "Politics & Government"},
-  {"id": "rtp", "channelId": "UC4fG5nWciEoORzJ9M-piWxA", "publisher": "RTP", "language": "Português", "lang": "pt", "defaultTopic": "Culture -Fashion"}
+  {"id": "google-dev", "channelId": "UC_x5XG1OV2P6uZZ5FSM9Ttw", "publisher": "Google Developers", "language": "English", "lang": "en", "defaultTopic": "Engineering - IT"},
+  {"id": "dw", "channelId": "UCbbS1GE942k3UVqpLklyhIA", "publisher": "DW News", "language": "English", "lang": "en", "defaultTopic": "Politics"},
+  {"id": "france24", "channelId": "UCCCPCZNChQdGa9EkATeye4g", "publisher": "France 24", "language": "Français", "lang": "fr", "defaultTopic": "Politics"},
+  {"id": "elpais", "channelId": "UCnsvJeZO4RigQ898WdDNoBw", "publisher": "EL PAÍS", "language": "Español", "lang": "es", "defaultTopic": "Culture - Fashion"},
+  {"id": "lasexta", "channelId": "UCCJs5mITIqxqJGeFjt9N1Mg", "publisher": "laSexta Noticias", "language": "Español", "lang": "es", "defaultTopic": "Politics"},
+  {"id": "bbc-mundo", "channelId": "UCUBIrDsIVzRpKsClMlSlTpQ", "publisher": "BBC News Mundo", "language": "Español", "lang": "es", "defaultTopic": "Politics"},
+  {"id": "zdf", "channelId": "UCDw0K7K658-ztRuCn2mn0Kw", "publisher": "ZDFheute", "language": "Deutsch", "lang": "de", "defaultTopic": "Politics"},
+  {"id": "rtp", "channelId": "UC4fG5nWciEoORzJ9M-piWxA", "publisher": "RTP", "language": "Português", "lang": "pt", "defaultTopic": "Culture - Fashion"}
 ]

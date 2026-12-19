@@ -9,23 +9,23 @@ const STOP = new Set([
 ]);
 
 const TOPIC_HINTS = {
-  "Politics & Government": ["politic", "election", "government", "parliament", "vote", "ministre", "élection", "政府", "选举", "選挙"],
-  "Law - Crime & Justice": ["crime", "court", "justice", "police", "lawsuit", "tribunal", "犯罪", "司法"],
+  Politics: ["politic", "election", "government", "parliament", "vote", "ministre", "élection", "政府", "选举", "選挙"],
+  Law: ["crime", "court", "justice", "police", "lawsuit", "tribunal", "犯罪", "司法"],
   "Business - Economy": ["business", "market", "economy", "entreprise", "économie", "经济", "経済"],
   Finance: ["finance", "bank", "stock", "invest", "bourse", "金融"],
   "Real Estate": ["real estate", "housing", "property", "immobilier", "不動産", "房产"],
   "International Trade": ["trade", "tariff", "export", "import", "commerce extérieur", "贸易"],
   Startups: ["startup", "venture", "founder", "incubator", "スタートアップ"],
-  "Technology - IT - AI": ["tech", "ai", "software", "chip", "cyber", "numérique", "科技", "技術", "人工智能"],
+  "Engineering - IT": ["tech", "engineering", "software", "chip", "cyber", "numérique", "科技", "技術", "工程"],
   "Science - Space": ["science", "research", "space", "nasa", "科学", "宇宙"],
   Environment: ["climate", "environment", "carbon", "wildlife", "climat", "气候", "環境"],
   Weather: ["weather", "storm", "forecast", "météo", "天気", "天气"],
   Automotive: ["auto", "car", "vehicle", "ev", "自動車", "汽车"],
   Sports: ["sport", "football", "match", "olympic", "足球", "スポーツ"],
-  "Entertainment - Celebrity": ["celebrity", "hollywood", "movie star", "entertainment", "célébrité", "娱乐"],
+  Entertainment: ["celebrity", "hollywood", "movie", "entertainment", "célébrité", "娱乐"],
   Gaming: ["gaming", "video game", "esport", "ゲーム", "电竞"],
   Health: ["health", "hospital", "vaccine", "disease", "santé", "健康"],
-  "Culture -Fashion": ["culture", "fashion", "music", "festival", "mode", "文化", "时尚"],
+  "Culture - Fashion": ["culture", "fashion", "music", "festival", "mode", "文化", "时尚"],
   Food: ["food", "restaurant", "recipe", "cuisine", "食品", "美食"],
   Travel: ["travel", "tourism", "voyage", "旅行", "旅游"],
   Education: ["education", "school", "university", "étudiant", "教育", "学校"],
@@ -196,7 +196,7 @@ export function classifyTopics(title, lead, categories, defaultTopic) {
     hits.splice(hits.indexOf(defaultTopic), 1);
     hits.unshift(defaultTopic);
   }
-  return hits.length ? hits.slice(0, 3) : [defaultTopic || "Politics & Government"];
+  return hits.length ? hits.slice(0, 3) : [defaultTopic || "Politics"];
 }
 
 function tokenize(text) {

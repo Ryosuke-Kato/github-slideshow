@@ -554,6 +554,50 @@ input {
   align-items: center;
 }
 
+.lang-rail__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+  transition: background 160ms ease, color 160ms ease, border-color 160ms ease,
+    transform 160ms ease, box-shadow 160ms ease, opacity 160ms ease;
+}
+
+.lang-rail__chip:active,
+.lang-rail__chip.is-dragging {
+  cursor: grabbing;
+}
+
+.lang-rail__chip.is-dragging {
+  opacity: 0.72;
+  transform: scale(1.04);
+  box-shadow: 0 8px 18px rgba(16, 35, 31, 0.18);
+  z-index: 2;
+}
+
+.tag--active.tag--first {
+  background: #0f766e;
+  border-color: #0f766e;
+  color: #f3f7f4;
+  box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.28);
+}
+
+.lang-rail__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.5rem;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+
 .tag {
   border: 1px solid var(--line);
   background: rgba(255, 255, 255, 0.7);

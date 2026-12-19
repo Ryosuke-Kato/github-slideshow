@@ -96,6 +96,7 @@ async function loadFeedItems(
         topicsByLanguage,
         pageSize: 40,
       }),
+      signal: AbortSignal.timeout(8000),
     });
     const type = res.headers.get("content-type") || "";
     if (res.ok && type.includes("application/json")) {
@@ -246,7 +247,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
         prev.focusedLanguage && languages.includes(prev.focusedLanguage)
           ? prev.focusedLanguage
           : (languages[0] ?? null);
-      return { ...prev, languages, focusedLanguage };
+      const firstLanguage = languages[0] ?? prev.firstLanguage;
+      return { ...prev, languages, focusedLanguage, firstLanguage };
     });
   };
 
@@ -258,6 +260,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         prev.focusedLanguage && languages.includes(prev.focusedLanguage)
           ? prev.focusedLanguage
           : (languages[0] ?? null),
+      firstLanguage: languages[0] ?? prev.firstLanguage,
     }));
   };
 
@@ -291,7 +294,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
   };
 
   const setFirstLanguage = (language: string) => {
-    setSettings((prev) => ({ ...prev, firstLanguage: language }));
+    setSettings((prev) => {
+      const without = prev.languages.filter((lang) => lang !== language);
+      const languages = [language, ...without];
+      const focusedLanguage =
+        prev.focusedLanguage && languages.includes(prev.focusedLanguage)
+          ? prev.focusedLanguage
+          : language;
+      return { ...prev, languages, focusedLanguage, firstLanguage: language };
+    });
   };
 
   const toggleLanguageTopic = (topic: string) => {
