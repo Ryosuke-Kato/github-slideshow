@@ -1,14 +1,19 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { FeedCard } from "../components/FeedCard";
 import { SectionTabs } from "../components/SectionTabs";
 import { useApp } from "../context/AppContext";
+import { groupSavedByLanguage } from "../lib/flashcards";
 import { uiCopyFor } from "../lib/uiCopy";
 
 export function SavedPage() {
   const { savedItems, settings } = useApp();
   const copy = uiCopyFor(settings.firstLanguage);
-  const articles = savedItems.filter((item) => item.type !== "video");
-  const videos = savedItems.filter((item) => item.type === "video");
+  const groups = groupSavedByLanguage(savedItems);
+  const [openLanguage, setOpenLanguage] = useState<string | null>(null);
+  const openGroup = groups.find((group) => group.language === openLanguage) ?? null;
+  const articles = openGroup?.items.filter((item) => item.type !== "video") ?? [];
+  const videos = openGroup?.items.filter((item) => item.type === "video") ?? [];
 
   return (
     <div className="page page--saved">
@@ -21,7 +26,7 @@ export function SavedPage() {
       <SectionTabs
         label={copy.reviewTabs}
         tabs={[
-          { to: "/review/quiz", label: copy.quiz },
+          { to: "/review/flashcards", label: copy.flashcard },
           { to: "/review/saved", label: copy.saved },
         ]}
       />
@@ -31,11 +36,21 @@ export function SavedPage() {
           <h2>{copy.noSaves}</h2>
           <p>{copy.noSavesHint}</p>
         </div>
-      ) : (
-        <>
+      ) : openGroup ? (
+        <div className="saved-detail">
+          <button
+            type="button"
+            className="saved-detail__back"
+            onClick={() => setOpenLanguage(null)}
+          >
+            ← {copy.flashBack}
+          </button>
+          <h2 className="saved-detail__title">{openGroup.language}</h2>
+          <p className="saved-detail__count">{openGroup.items.length}</p>
+
           {articles.length > 0 ? (
             <section className="saved-section">
-              <h2>{copy.articles}</h2>
+              <h3>{copy.articles}</h3>
               <div className="feed-list">
                 {articles.map((item, index) => (
                   <div
@@ -49,9 +64,10 @@ export function SavedPage() {
               </div>
             </section>
           ) : null}
+
           {videos.length > 0 ? (
             <section className="saved-section">
-              <h2>{copy.videos}</h2>
+              <h3>{copy.videos}</h3>
               <div className="watch-grid">
                 {videos.map((item) => (
                   <Link
@@ -79,7 +95,27 @@ export function SavedPage() {
               </div>
             </section>
           ) : null}
-        </>
+        </div>
+      ) : (
+        <div className="lang-stat-list" role="list" aria-label={copy.saved}>
+          {groups.map((group) => (
+            <button
+              key={group.language}
+              type="button"
+              className="lang-stat lang-stat--button"
+              role="listitem"
+              onClick={() => setOpenLanguage(group.language)}
+            >
+              <div className="lang-stat__text">
+                <h2>{group.language}</h2>
+                <p>{group.items.length}</p>
+              </div>
+              <span className="lang-stat__chevron" aria-hidden="true">
+                ›
+              </span>
+            </button>
+          ))}
+        </div>
       )}
     </div>
   );
