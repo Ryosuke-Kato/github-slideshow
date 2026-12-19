@@ -1105,10 +1105,243 @@ input {
   margin-bottom: 22px;
 }
 
-.saved-section h2 {
+.saved-section h2,
+.saved-section h3 {
   margin: 0 0 10px;
   font-family: var(--font-display);
   font-size: 1rem;
+}
+
+.lang-stat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lang-stat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.72);
+  text-align: left;
+}
+
+.lang-stat--button {
+  cursor: pointer;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.lang-stat--button:hover {
+  border-color: rgba(15, 118, 110, 0.35);
+  background: rgba(15, 118, 110, 0.06);
+}
+
+.lang-stat__text h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+}
+
+.lang-stat__text p {
+  margin: 4px 0 0;
+  color: var(--ink-soft);
+  font-size: 0.84rem;
+}
+
+.lang-stat__chevron {
+  color: var(--accent);
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.saved-detail__back {
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font-weight: 700;
+  padding: 0;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+.saved-detail__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+}
+
+.saved-detail__count {
+  margin: 4px 0 16px;
+  color: var(--ink-soft);
+  font-size: 0.86rem;
+}
+
+.flash-session {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.flash-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(16, 35, 31, 0.1);
+  overflow: hidden;
+}
+
+.flash-progress__bar {
+  height: 100%;
+  background: var(--accent);
+  transition: width 220ms ease;
+}
+
+.flash-progress__label {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.flash-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  min-height: 220px;
+  padding: 18px 16px 16px;
+  border: 1.5px solid var(--ink);
+  border-radius: 18px;
+  background: #fff;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.flash-card.is-flipped {
+  border-color: var(--accent);
+  box-shadow: 0 10px 24px rgba(15, 118, 110, 0.12);
+}
+
+.flash-card__chip {
+  align-self: flex-start;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(15, 118, 110, 0.1);
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.flash-card__mastery {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.flash-card__phrase {
+  margin: 8px 0 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+
+.flash-card__hint {
+  margin-top: auto;
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+}
+
+.flash-card__back {
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+}
+
+.flash-card__translation {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.flash-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.flash-actions__speak {
+  align-self: flex-start;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.86rem;
+  padding: 0;
+  cursor: pointer;
+}
+
+.flash-actions__grade {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.flash-no,
+.flash-yes {
+  border: 0;
+  border-radius: 14px;
+  padding: 14px 12px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.flash-no {
+  background: rgba(185, 28, 28, 0.12);
+  color: #991b1b;
+}
+
+.flash-yes {
+  background: rgba(15, 118, 110, 0.16);
+  color: #0f766e;
+}
+
+.flash-done {
+  margin-top: 12px;
+  padding: 20px 16px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.75);
+  text-align: center;
+}
+
+.flash-done h2 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+}
+
+.flash-done p {
+  margin: 0 0 6px;
+  color: var(--ink-soft);
+}
+
+.flash-done__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
 }
 
 .settings-note {

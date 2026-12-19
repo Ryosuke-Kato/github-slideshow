@@ -3,7 +3,7 @@ import { BottomNav } from "./components/BottomNav";
 import { AppProvider } from "./context/AppContext";
 import { ArticlePage } from "./pages/ArticlePage";
 import { FeedPage } from "./pages/FeedPage";
-import { QuizPage } from "./pages/QuizPage";
+import { FlashcardPage } from "./pages/FlashcardPage";
 import { SavedPage } from "./pages/SavedPage";
 import { SettingsPage } from "./pages/SettingsPage";
 import { VideoPage } from "./pages/VideoPage";
@@ -21,8 +21,9 @@ export default function App() {
               <Route path="/explore" element={<Navigate to="/explore/read" replace />} />
               <Route path="/explore/read" element={<FeedPage />} />
               <Route path="/explore/watch" element={<WatchPage />} />
-              <Route path="/review" element={<Navigate to="/review/saved" replace />} />
-              <Route path="/review/quiz" element={<QuizPage />} />
+              <Route path="/review" element={<Navigate to="/review/flashcards" replace />} />
+              <Route path="/review/flashcards" element={<FlashcardPage />} />
+              <Route path="/review/quiz" element={<Navigate to="/review/flashcards" replace />} />
               <Route path="/review/saved" element={<SavedPage />} />
               <Route path="/saved" element={<Navigate to="/review/saved" replace />} />
               <Route path="/settings" element={<SettingsPage />} />

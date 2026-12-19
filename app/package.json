@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "dev:api": "node server.mjs",
-    "test:balance": "node scripts/test-language-balance.mjs && node scripts/test-mixer-balance.mjs",
+    "test:balance": "node scripts/test-language-balance.mjs && node scripts/test-mixer-balance.mjs && node --experimental-strip-types scripts/test-flashcards.mjs",
     "build": "tsc -b && node scripts/write-feed.mjs && node scripts/write-videos.mjs && vite build",
     "start": "node server.mjs",
     "lint": "oxlint",
