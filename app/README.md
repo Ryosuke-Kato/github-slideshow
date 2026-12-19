@@ -38,7 +38,7 @@ npm install
 adb install -r demo/currents-debug.apk
 ```
 
-The checked-in APK is an older build. Rebuild after this pipeline change before installing on a phone.
+The demo APK is built locally and is not committed. Rebuild before installing on a phone.
 
 ### Notes
 

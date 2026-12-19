@@ -14,13 +14,56 @@ const app = express();
 app.use(express.json({ limit: "32kb" }));
 
 const feedback = new Map();
+const MAX_FEEDBACK_USERS = 200;
+const MAX_IDS_PER_SET = 200;
+const MAX_SCORE_ENTRIES = 100;
+const MAX_ID_LEN = 128;
+
+function sanitizeId(value, max = MAX_ID_LEN) {
+  return String(value || "")
+    .trim()
+    .slice(0, max);
+}
+
+function trimSet(set, max) {
+  while (set.size > max) {
+    const oldest = set.values().next().value;
+    set.delete(oldest);
+  }
+}
+
+function trimMap(map, max) {
+  while (map.size > max) {
+    const oldest = map.keys().next().value;
+    map.delete(oldest);
+  }
+}
+
+function touchUser(key, state) {
+  // Re-insert so Map iteration order acts as a simple LRU.
+  feedback.delete(key);
+  feedback.set(key, state);
+  while (feedback.size > MAX_FEEDBACK_USERS) {
+    const oldest = feedback.keys().next().value;
+    feedback.delete(oldest);
+  }
+}
 
 function userState(userId) {
-  const key = String(userId || "anon").slice(0, 80);
-  if (!feedback.has(key)) {
-    feedback.set(key, { disliked: new Set(), read: new Set(), likedTopics: new Map(), keywordScore: new Map() });
+  const key = sanitizeId(userId || "anon", 80) || "anon";
+  const existing = feedback.get(key);
+  if (existing) {
+    touchUser(key, existing);
+    return existing;
   }
-  return feedback.get(key);
+  const created = {
+    disliked: new Set(),
+    read: new Set(),
+    likedTopics: new Map(),
+    keywordScore: new Map(),
+  };
+  touchUser(key, created);
+  return created;
 }
 
 async function ensureCatalog() {
@@ -119,21 +162,31 @@ app.get("/api/item/:id", async (req, res) => {
 
 app.post("/api/feedback", (req, res) => {
   const type = String(req.body?.type || "");
-  const itemId = String(req.body?.itemId || "");
+  const itemId = sanitizeId(req.body?.itemId);
   if (!itemId || !["save", "like", "click", "dislike", "read"].includes(type)) {
     res.status(400).json({ error: "invalid feedback" });
     return;
   }
   const state = userState(req.body?.userId);
   const item = getCatalog().find((entry) => entry.id === itemId);
-  if (type === "dislike") state.disliked.add(itemId);
-  if (type === "read" || type === "click") state.read.add(itemId);
+  if (type === "dislike") {
+    state.disliked.add(itemId);
+    trimSet(state.disliked, MAX_IDS_PER_SET);
+  }
+  if (type === "read" || type === "click") {
+    state.read.add(itemId);
+    trimSet(state.read, MAX_IDS_PER_SET);
+  }
   if ((type === "like" || type === "save" || type === "click") && item) {
     const weight = type === "save" ? 3 : type === "like" ? 2 : 1;
     state.likedTopics.set(item.topic, (state.likedTopics.get(item.topic) || 0) + weight);
-    for (const keyword of item.keywords || []) {
-      state.keywordScore.set(keyword, (state.keywordScore.get(keyword) || 0) + weight);
+    trimMap(state.likedTopics, MAX_SCORE_ENTRIES);
+    for (const keyword of (item.keywords || []).slice(0, 12)) {
+      const key = sanitizeId(keyword, 64);
+      if (!key) continue;
+      state.keywordScore.set(key, (state.keywordScore.get(key) || 0) + weight);
     }
+    trimMap(state.keywordScore, MAX_SCORE_ENTRIES);
   }
   res.json({ ok: true });
 });
