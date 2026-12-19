@@ -12,9 +12,8 @@ dist
 dist-ssr
 *.local
 
-# Keep the sideload demo APK in-repo for easy sharing
-!demo/
-!demo/currents-debug.apk
+# Build sideload APKs locally; do not ship binaries with the web app
+demo/*.apk
 
 # Editor directories and files
 .vscode/*

@@ -1,16 +1,11 @@
 # Currents Android demo APK
 
-`currents-debug.apk` is a **debug** build of Currents (`com.currents.news`) for sideloading onto Android devices or emulators.
-
-```bash
-adb install -r currents-debug.apk
-```
-
-Rebuild after UI changes:
+Build a **debug** APK locally for sideloading onto Android devices or emulators. The binary is not committed (it goes stale quickly and should not ship with the web app).
 
 ```bash
 cd ..
 ./scripts/build-android-demo.sh
+adb install -r demo/currents-debug.apk
 ```
 
-Not signed for Play Store distribution.
+Package id: `com.currents.news`. Not signed for Play Store distribution.
