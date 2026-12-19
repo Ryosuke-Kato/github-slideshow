@@ -89,6 +89,22 @@ export function SettingsPage() {
       </header>
 
       <section className="tag-section">
+        <div className="tag-section__head">
+          <h2>{copy.language}</h2>
+          <p>{copy.languageHint}</p>
+        </div>
+        <SortableLanguageCloud
+          languages={settings.languages}
+          ariaLabel={copy.language}
+          firstBadge={copy.firstBadge}
+          onReorder={setLanguages}
+          onRemove={toggleLanguage}
+          onAdd={openLanguagePicker}
+          addLabel={copy.favoriteLanguages}
+        />
+      </section>
+
+      <section className="tag-section">
         <div className="settings-row">
           <div className="tag-section__head">
             <h2>{copy.commonTopics}</h2>
@@ -103,22 +119,6 @@ export function SettingsPage() {
             +
           </button>
         </div>
-      </section>
-
-      <section className="tag-section">
-        <div className="tag-section__head">
-          <h2>{copy.language}</h2>
-          <p>{copy.languageHint}</p>
-        </div>
-        <SortableLanguageCloud
-          languages={settings.languages}
-          ariaLabel={copy.language}
-          firstBadge={copy.firstBadge}
-          onReorder={setLanguages}
-          onRemove={toggleLanguage}
-          onAdd={openLanguagePicker}
-          addLabel={copy.favoriteLanguages}
-        />
       </section>
 
       <section className="tag-section">
@@ -239,7 +239,7 @@ export function SettingsPage() {
       {picker === "languageTopics" ? (
         <div className="choice-backdrop" role="presentation" onClick={() => setPicker(null)}>
           <div
-            className="choice-dialog"
+            className="choice-dialog choice-dialog--split"
             role="dialog"
             aria-modal="true"
             aria-labelledby="language-topics-picker-title"
@@ -247,40 +247,55 @@ export function SettingsPage() {
           >
             <h2 id="language-topics-picker-title">{copy.topicsPerLanguage}</h2>
             <p>{copy.topicsPerLanguageHint}</p>
-            <div className="lang-topics__tabs" role="tablist" aria-label={copy.topicsPerLanguage}>
-              {settings.languages.map((lang) => {
-                const open = draftTopicLanguage === lang;
-                return (
-                  <button
-                    key={lang}
-                    type="button"
-                    role="tab"
-                    aria-selected={open}
-                    className={`lang-topics__tab ${open ? "is-open" : ""}`}
-                    onClick={() => {
-                      setDraftTopicLanguage(lang);
-                      focusLanguage(lang);
-                    }}
-                  >
-                    {lang}
-                  </button>
-                );
-              })}
-            </div>
-            <div className="choice-list">
-              {languageTopicChoices.map((topic) => {
-                const checked = draftLanguageTopics.includes(topic);
-                return (
-                  <label key={topic} className={`choice-row ${checked ? "is-on" : ""}`}>
-                    <input
-                      type="checkbox"
-                      checked={checked}
-                      onChange={() => toggleDraftLanguageTopic(topic)}
-                    />
-                    <span>{topicLabel(topic)}</span>
-                  </label>
-                );
-              })}
+            <div className="lang-topics-split">
+              <div
+                className="lang-topics-split__tabs"
+                role="tablist"
+                aria-label={copy.topicsPerLanguage}
+                aria-orientation="vertical"
+              >
+                {settings.languages.map((lang) => {
+                  const open = draftTopicLanguage === lang;
+                  return (
+                    <button
+                      key={lang}
+                      type="button"
+                      role="tab"
+                      aria-selected={open}
+                      className={`lang-topics-split__tab ${open ? "is-open" : ""}`}
+                      onClick={() => {
+                        setDraftTopicLanguage(lang);
+                        focusLanguage(lang);
+                      }}
+                    >
+                      <span className="lang-topics-split__tab-label">{lang}</span>
+                    </button>
+                  );
+                })}
+              </div>
+              <div
+                key={draftTopicLanguage ?? "none"}
+                className="lang-topics-split__panel choice-list"
+                role="tabpanel"
+                aria-label={draftTopicLanguage ?? copy.topicsPerLanguage}
+              >
+                {languageTopicChoices.map((topic) => {
+                  const checked = draftLanguageTopics.includes(topic);
+                  return (
+                    <label
+                      key={topic}
+                      className={`choice-row choice-row--check-end ${checked ? "is-on" : ""}`}
+                    >
+                      <span>{topicLabel(topic)}</span>
+                      <input
+                        type="checkbox"
+                        checked={checked}
+                        onChange={() => toggleDraftLanguageTopic(topic)}
+                      />
+                    </label>
+                  );
+                })}
+              </div>
             </div>
             <div className="choice-actions">
               <button type="button" className="tag-add-cancel" onClick={() => setPicker(null)}>
