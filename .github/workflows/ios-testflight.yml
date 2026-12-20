@@ -1,0 +1,65 @@
+# Manual TestFlight upload. Requires a macOS runner and Apple secrets.
+# Secrets (repo Settings → Secrets and variables → Actions):
+#   APPLE_TEAM_ID
+#   APP_STORE_CONNECT_API_KEY_ID
+#   APP_STORE_CONNECT_ISSUER_ID
+#   APP_STORE_CONNECT_API_KEY_CONTENT  (contents of the .p8 key, or base64 + set APP_STORE_CONNECT_API_KEY_BASE64=true)
+#   MATCH_PASSWORD / certificate secrets if you use match (optional — otherwise configure Xcode automatic signing via ASC)
+#
+# This workflow will not succeed until those secrets and signing are configured.
+
+name: iOS TestFlight
+
+on:
+  workflow_dispatch:
+    inputs:
+      changelog:
+        description: TestFlight what-to-test notes
+        required: false
+        default: Currents TestFlight build
+
+jobs:
+  testflight:
+    runs-on: macos-14
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - name: Prepare web + Capacitor iOS
+        run: bash scripts/prepare-ios-testflight.sh
+
+      - name: Select Xcode
+        run: sudo xcode-select -s /Applications/Xcode.app
+
+      - name: Install Fastlane
+        working-directory: app/ios/App
+        run: |
+          gem install bundler --no-document
+          bundle init
+          bundle add fastlane --skip-install || true
+          bundle install
+
+      - name: Build & upload to TestFlight
+        working-directory: app/ios/App
+        env:
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          APP_STORE_CONNECT_API_KEY_ID: ${{ secrets.APP_STORE_CONNECT_API_KEY_ID }}
+          APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          APP_STORE_CONNECT_API_KEY_CONTENT: ${{ secrets.APP_STORE_CONNECT_API_KEY_CONTENT }}
+          APP_STORE_CONNECT_API_KEY_BASE64: ${{ secrets.APP_STORE_CONNECT_API_KEY_BASE64 }}
+          TESTFLIGHT_CHANGELOG: ${{ github.event.inputs.changelog }}
+          CI: "true"
+        run: |
+          if [ -z "${APPLE_TEAM_ID:-}" ] || [ -z "${APP_STORE_CONNECT_API_KEY_ID:-}" ]; then
+            echo "Missing Apple secrets. Add APPLE_TEAM_ID and App Store Connect API key secrets, then re-run."
+            exit 1
+          fi
+          bundle exec fastlane beta
