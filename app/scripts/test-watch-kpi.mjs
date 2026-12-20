@@ -14,17 +14,17 @@ const items = (snapshot.items ?? []).filter((item) => item.type === "video");
 const LANGUAGES = [
   "English",
   "Français",
-  "Simplified Chinese",
-  "Traditional Chinese",
+  "简体中文",
+  "繁體中文",
   "Español",
   "日本語",
   "Deutsch",
   "Italiano",
   "Português",
-  "Turkish",
-  "Vietnamese",
-  "Russian",
-  "Korean",
+  "Türkçe",
+  "Tiếng Việt",
+  "Русский",
+  "한국어",
 ];
 
 const TOPICS = [

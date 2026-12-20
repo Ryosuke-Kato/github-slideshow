@@ -138,7 +138,7 @@
   {
     "id": "bbc-zh",
     "url": "https://feeds.bbci.co.uk/zhongwen/simp/rss.xml",
-    "language": "Simplified Chinese",
+    "language": "简体中文",
     "lang": "zh-CN",
     "defaultTopic": "Politics",
     "publisher": "BBC 中文"
@@ -146,7 +146,7 @@
   {
     "id": "bbc-zh-trad",
     "url": "https://feeds.bbci.co.uk/zhongwen/trad/rss.xml",
-    "language": "Traditional Chinese",
+    "language": "繁體中文",
     "lang": "zh-TW",
     "defaultTopic": "Politics",
     "publisher": "BBC 中文"
@@ -154,7 +154,7 @@
   {
     "id": "rfi-zh",
     "url": "https://www.rfi.fr/cn/rss",
-    "language": "Simplified Chinese",
+    "language": "简体中文",
     "lang": "zh-CN",
     "defaultTopic": "Politics",
     "publisher": "RFI 中文"
@@ -354,7 +354,7 @@
   {
     "id": "dw-zh-culture",
     "url": "https://rss.dw.com/xml/rss-chi-cul",
-    "language": "Simplified Chinese",
+    "language": "简体中文",
     "lang": "zh-CN",
     "defaultTopic": "Culture",
     "publisher": "DW"
@@ -498,7 +498,7 @@
   {
     "id": "medium-zh-food",
     "url": "https://medium.com/feed/tag/%E7%BE%8E%E9%A3%9F",
-    "language": "Simplified Chinese",
+    "language": "简体中文",
     "lang": "zh-CN",
     "defaultTopic": "Food",
     "publisher": "Medium"
@@ -506,7 +506,7 @@
   {
     "id": "medium-zh-culture",
     "url": "https://medium.com/feed/tag/%E6%96%87%E5%8C%96",
-    "language": "Simplified Chinese",
+    "language": "简体中文",
     "lang": "zh-CN",
     "defaultTopic": "Culture",
     "publisher": "Medium"
@@ -570,7 +570,7 @@
   {
     "id": "bbc-turkish",
     "url": "https://feeds.bbci.co.uk/turkce/rss.xml",
-    "language": "Turkish",
+    "language": "Türkçe",
     "lang": "tr",
     "defaultTopic": "Politics",
     "publisher": "BBC Türkçe"
@@ -578,7 +578,7 @@
   {
     "id": "dw-turkish",
     "url": "https://rss.dw.com/rdf/rss-tur-all",
-    "language": "Turkish",
+    "language": "Türkçe",
     "lang": "tr",
     "defaultTopic": "Politics",
     "publisher": "DW Türkçe"
@@ -586,7 +586,7 @@
   {
     "id": "bbc-vietnamese",
     "url": "https://feeds.bbci.co.uk/vietnamese/rss.xml",
-    "language": "Vietnamese",
+    "language": "Tiếng Việt",
     "lang": "vi",
     "defaultTopic": "Politics",
     "publisher": "BBC Tiếng Việt"
@@ -594,7 +594,7 @@
   {
     "id": "rfi-vietnamese",
     "url": "https://www.rfi.fr/vi/rss",
-    "language": "Vietnamese",
+    "language": "Tiếng Việt",
     "lang": "vi",
     "defaultTopic": "Politics",
     "publisher": "RFI Tiếng Việt"
@@ -602,7 +602,7 @@
   {
     "id": "bbc-russian",
     "url": "https://feeds.bbci.co.uk/russian/rss.xml",
-    "language": "Russian",
+    "language": "Русский",
     "lang": "ru",
     "defaultTopic": "Politics",
     "publisher": "BBC Russian"
@@ -610,7 +610,7 @@
   {
     "id": "dw-russian",
     "url": "https://rss.dw.com/rdf/rss-rus-all",
-    "language": "Russian",
+    "language": "Русский",
     "lang": "ru",
     "defaultTopic": "Politics",
     "publisher": "DW Russian"
@@ -618,7 +618,7 @@
   {
     "id": "bbc-korean",
     "url": "https://feeds.bbci.co.uk/korean/rss.xml",
-    "language": "Korean",
+    "language": "한국어",
     "lang": "ko",
     "defaultTopic": "Politics",
     "publisher": "BBC 코리아"
@@ -626,7 +626,7 @@
   {
     "id": "voa-korean",
     "url": "https://www.voakorea.com/api/zmgqoeovrm",
-    "language": "Korean",
+    "language": "한국어",
     "lang": "ko",
     "defaultTopic": "Politics",
     "publisher": "VOA Korea"
@@ -634,7 +634,7 @@
   {
     "id": "rti-tw",
     "url": "https://www.rti.org.tw/rss",
-    "language": "Traditional Chinese",
+    "language": "繁體中文",
     "lang": "zh-TW",
     "defaultTopic": "Politics",
     "publisher": "中央廣播電臺"
@@ -642,7 +642,7 @@
   {
     "id": "cna-tw",
     "url": "https://www.cna.com.tw/rss/aall.xml",
-    "language": "Traditional Chinese",
+    "language": "繁體中文",
     "lang": "zh-TW",
     "defaultTopic": "Politics",
     "publisher": "中央社"

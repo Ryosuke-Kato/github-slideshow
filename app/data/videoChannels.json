@@ -1547,7 +1547,7 @@
     "id": "1thek-ko",
     "channelId": "UCjO4StI9jjPI9xSIIixsYdw",
     "publisher": "1theK",
-    "language": "Korean",
+    "language": "한국어",
     "lang": "ko",
     "defaultTopic": "Entertainment"
   },
@@ -1555,14 +1555,14 @@
     "id": "arirang",
     "channelId": "UCzznO4xSV8BKnUBPyswtCUw",
     "publisher": "Arirang News",
-    "language": "Korean",
+    "language": "한국어",
     "lang": "ko",
     "defaultTopic": "International Trade"
   },
   {
     "id": "art-ko",
     "publisher": "국립중앙박물관",
-    "language": "Korean",
+    "language": "한국어",
     "lang": "ko",
     "defaultTopic": "Art",
     "channelId": "UC7Pc7sflxGNdgh-ep_jlbEg"
@@ -1571,7 +1571,7 @@
     "id": "auto-ko",
     "channelId": "UCfcgDLazgMa1L92Kl3r9ZAA",
     "publisher": "오토뷰",
-    "language": "Korean",
+    "language": "한국어",
     "lang": "ko",
     "defaultTopic": "Automotive"
   },
@@ -1579,7 +1579,7 @@
     "id": "bbc-korea",
     "channelId": "UCIDOGTbwTBHZ5YoR9Xjcp-w",
     "publisher": "BBC News 코리아",
-    "language": "Korean",
+    "language": "한국어",
     "lang": "ko",
     "defaultTopic": "Politics"
   },
@@ -1587,7 +1587,7 @@
     "id": "cooking-tree-ko",
     "channelId": "UCtby6rJtBGgUm-2oD_E7bzw",
     "publisher": "Cooking tree 쿠킹트리",
-    "language": "Korean",
+    "language": "한국어",
     "lang": "ko",
     "defaultTopic": "Food"
   },
@@ -1595,7 +1595,7 @@
     "id": "ebs-ko",
     "channelId": "UCFCtZJTuJhE18k8IXwmXTYQ",
     "publisher": "EBS Documentary",
-    "language": "Korean",
+    "language": "한국어",
     "lang": "ko",
     "defaultTopic": "Education"
   },
@@ -1603,14 +1603,14 @@
     "id": "health-food-ko",
     "channelId": "UCDhZQmWLm5wrzQf8L62bkwA",
     "publisher": "건강이맛있다",
-    "language": "Korean",
+    "language": "한국어",
     "lang": "ko",
     "defaultTopic": "Health"
   },
   {
     "id": "hr-ko",
     "publisher": "국제앰네스티",
-    "language": "Korean",
+    "language": "한국어",
     "lang": "ko",
     "defaultTopic": "Human Rights",
     "channelId": "UC1QbQ1Fhe_jL7mUgHjsrHPw"
@@ -1619,14 +1619,14 @@
     "id": "jtbc",
     "channelId": "UCsU-I-vHLiaMfV_ceaYz5rQ",
     "publisher": "JTBC News",
-    "language": "Korean",
+    "language": "한국어",
     "lang": "ko",
     "defaultTopic": "Politics"
   },
   {
     "id": "kari-ko",
     "publisher": "KARI",
-    "language": "Korean",
+    "language": "한국어",
     "lang": "ko",
     "defaultTopic": "Space",
     "channelId": "UCTuXKEw5R3Qz0b53_Ushm9Q"
@@ -1634,7 +1634,7 @@
   {
     "id": "ko-design",
     "publisher": "리빙센스",
-    "language": "Korean",
+    "language": "한국어",
     "lang": "ko",
     "defaultTopic": "Design",
     "channelId": "UCC4QI3FIGJV55eSDncjCm4w"
@@ -1643,7 +1643,7 @@
     "id": "korean-englishman-ko",
     "channelId": "UCOgGAfSUy5LvEyVS_LF5kdw",
     "publisher": "Korean Englishman",
-    "language": "Korean",
+    "language": "한국어",
     "lang": "ko",
     "defaultTopic": "Culture"
   },
@@ -1651,7 +1651,7 @@
     "id": "mbc",
     "channelId": "UCF4Wxdo3inmxP-Y59wXDsFw",
     "publisher": "MBCNEWS",
-    "language": "Korean",
+    "language": "한국어",
     "lang": "ko",
     "defaultTopic": "Politics"
   },
@@ -1659,7 +1659,7 @@
     "id": "mbc-ko",
     "channelId": "UCokgtRLAWKNPdfFMaSfLLbA",
     "publisher": "MBC NEWS",
-    "language": "Korean",
+    "language": "한국어",
     "lang": "ko",
     "defaultTopic": "Science"
   },
@@ -1667,7 +1667,7 @@
     "id": "mbc-sports-ko",
     "channelId": "UCy2CIDKYZqqbeJ0NHNcJ9sQ",
     "publisher": "MBC 스포츠",
-    "language": "Korean",
+    "language": "한국어",
     "lang": "ko",
     "defaultTopic": "Sports"
   },
@@ -1675,7 +1675,7 @@
     "id": "ruli-ko2",
     "channelId": "UCI_M__ZG4M2hfdAGg2IYHpA",
     "publisher": "루리웹",
-    "language": "Korean",
+    "language": "한국어",
     "lang": "ko",
     "defaultTopic": "Gaming"
   },
@@ -1683,7 +1683,7 @@
     "id": "sbs",
     "channelId": "UCkinYTS9IHqOEwR1Sze2JTw",
     "publisher": "SBS 뉴스",
-    "language": "Korean",
+    "language": "한국어",
     "lang": "ko",
     "defaultTopic": "Politics"
   },
@@ -1691,7 +1691,7 @@
     "id": "sbs-ko",
     "channelId": "UCupDOc54HJbIPtgLjhABOZw",
     "publisher": "SBS 뉴스",
-    "language": "Korean",
+    "language": "한국어",
     "lang": "ko",
     "defaultTopic": "Business"
   },
@@ -1699,7 +1699,7 @@
     "id": "space-ko-arch",
     "channelId": "UCWPlj7nCdID0ZBPYunoMovg",
     "publisher": "SPACE Magazine",
-    "language": "Korean",
+    "language": "한국어",
     "lang": "ko",
     "defaultTopic": "Architecture"
   },
@@ -1707,7 +1707,7 @@
     "id": "space-ko2",
     "channelId": "UC1wjdW8A3HSQMoQeu79-yLw",
     "publisher": "KARI TV",
-    "language": "Korean",
+    "language": "한국어",
     "lang": "ko",
     "defaultTopic": "Space"
   },
@@ -1715,7 +1715,7 @@
     "id": "spacegrp-ko",
     "channelId": "UCZ2Z2Mzo7OxtC47g9E2eqZw",
     "publisher": "SPACE Group",
-    "language": "Korean",
+    "language": "한국어",
     "lang": "ko",
     "defaultTopic": "Architecture"
   },
@@ -1723,7 +1723,7 @@
     "id": "spotv-ko",
     "channelId": "UCnXNukjRxXGD8aeZGRV-lYg",
     "publisher": "SPOTV",
-    "language": "Korean",
+    "language": "한국어",
     "lang": "ko",
     "defaultTopic": "Sports"
   },
@@ -1731,14 +1731,14 @@
     "id": "syukaworld-ko",
     "channelId": "UCsJ6RuBiTVWRX156FVbeaGg",
     "publisher": "슈카월드",
-    "language": "Korean",
+    "language": "한국어",
     "lang": "ko",
     "defaultTopic": "Economy"
   },
   {
     "id": "travel-ko",
     "publisher": "한국관광공사",
-    "language": "Korean",
+    "language": "한국어",
     "lang": "ko",
     "defaultTopic": "Travel",
     "channelId": "UChhOtjq-3QyyLmP2jv9amrg"
@@ -1746,7 +1746,7 @@
   {
     "id": "venturesquare-ko",
     "publisher": "벤처스퀘어",
-    "language": "Korean",
+    "language": "한국어",
     "lang": "ko",
     "defaultTopic": "Startups",
     "channelId": "UCcRVAUdvV760fBT6uvHEL1g"
@@ -1754,7 +1754,7 @@
   {
     "id": "vogue-kr",
     "publisher": "Vogue Korea",
-    "language": "Korean",
+    "language": "한국어",
     "lang": "ko",
     "defaultTopic": "Fashion",
     "channelId": "UC2DHU9RPlx9DpY0pMfL7jBg"
@@ -1762,7 +1762,7 @@
   {
     "id": "weather-ko",
     "publisher": "기상청",
-    "language": "Korean",
+    "language": "한국어",
     "lang": "ko",
     "defaultTopic": "Weather",
     "channelId": "UCCH_1SVTb4BaXMAbLf5n1kQ"
@@ -1771,14 +1771,14 @@
     "id": "ytn",
     "channelId": "UChlgI3UHCOnwUGzWzbJ3H5w",
     "publisher": "YTN",
-    "language": "Korean",
+    "language": "한국어",
     "lang": "ko",
     "defaultTopic": "Politics"
   },
   {
     "id": "zigbang-ko",
     "publisher": "직방",
-    "language": "Korean",
+    "language": "한국어",
     "lang": "ko",
     "defaultTopic": "Real Estate",
     "channelId": "UC43WtMQV9PYRLQQJci_99mw"
@@ -1987,14 +1987,14 @@
     "id": "ad-ru-design",
     "channelId": "UC9vQwn_hcJj61YwCvgdeekw",
     "publisher": "AD Россия",
-    "language": "Russian",
+    "language": "Русский",
     "lang": "ru",
     "defaultTopic": "Design"
   },
   {
     "id": "afisha-ru",
     "publisher": "Афиша",
-    "language": "Russian",
+    "language": "Русский",
     "lang": "ru",
     "defaultTopic": "Travel",
     "channelId": "UCUVHBFQPESSckeAQYzvvYrA"
@@ -2002,7 +2002,7 @@
   {
     "id": "auto-ru",
     "publisher": "Автоновости",
-    "language": "Russian",
+    "language": "Русский",
     "lang": "ru",
     "defaultTopic": "Automotive",
     "channelId": "UCxzOuySO6V_EfFilGnlBnDA"
@@ -2011,7 +2011,7 @@
     "id": "bbc-ru",
     "channelId": "UC8zQiuT0m1TELequJ5sp5zw",
     "publisher": "BBC News русская служба",
-    "language": "Russian",
+    "language": "Русский",
     "lang": "ru",
     "defaultTopic": "Politics"
   },
@@ -2019,7 +2019,7 @@
     "id": "cgtn-ru",
     "channelId": "UCA2WHG4EpVqul3TYjAF0k2A",
     "publisher": "CGTN на русском",
-    "language": "Russian",
+    "language": "Русский",
     "lang": "ru",
     "defaultTopic": "Politics"
   },
@@ -2027,14 +2027,14 @@
     "id": "championat-ru",
     "channelId": "UCjPL5vlxJVxWRA_kdZ0BU1A",
     "publisher": "Чемпионат",
-    "language": "Russian",
+    "language": "Русский",
     "lang": "ru",
     "defaultTopic": "Sports"
   },
   {
     "id": "cian-ru",
     "publisher": "ЦИАН",
-    "language": "Russian",
+    "language": "Русский",
     "lang": "ru",
     "defaultTopic": "Real Estate",
     "channelId": "UC2d0Hil2qYI3w32yefwxKwA"
@@ -2043,14 +2043,14 @@
     "id": "dw-ru",
     "channelId": "UCXoAjrdHFa2hEL3Ug8REC1w",
     "publisher": "DW на русском",
-    "language": "Russian",
+    "language": "Русский",
     "lang": "ru",
     "defaultTopic": "Politics"
   },
   {
     "id": "edu-ru",
     "publisher": "Просвещение",
-    "language": "Russian",
+    "language": "Русский",
     "lang": "ru",
     "defaultTopic": "Education",
     "channelId": "UCTzoVdT9UxJeaDLxvQs8NLQ"
@@ -2059,7 +2059,7 @@
     "id": "ent-ru2",
     "channelId": "UC4tlrTXCBw6NPZ9nCA3_s9w",
     "publisher": "Кинопоиск",
-    "language": "Russian",
+    "language": "Русский",
     "lang": "ru",
     "defaultTopic": "Entertainment"
   },
@@ -2067,14 +2067,14 @@
     "id": "env-ru",
     "channelId": "UCJj_ZBq-C3Xnt_w6gdqdrmg",
     "publisher": "Природа ТВ",
-    "language": "Russian",
+    "language": "Русский",
     "lang": "ru",
     "defaultTopic": "Environment"
   },
   {
     "id": "game-ru",
     "publisher": "DTF",
-    "language": "Russian",
+    "language": "Русский",
     "lang": "ru",
     "defaultTopic": "Gaming",
     "channelId": "UC5kALJuMqM1dD2vA3_x8zeg"
@@ -2082,7 +2082,7 @@
   {
     "id": "habr-ru",
     "publisher": "Хабр",
-    "language": "Russian",
+    "language": "Русский",
     "lang": "ru",
     "defaultTopic": "Engineering - IT",
     "channelId": "UCd_sTwKqVrweTt4oAKY5y4w"
@@ -2091,14 +2091,14 @@
     "id": "hermitage-ru2",
     "channelId": "UCEN7KQNE6X44yysQQcY6nhw",
     "publisher": "Эрмитаж",
-    "language": "Russian",
+    "language": "Русский",
     "lang": "ru",
     "defaultTopic": "Art"
   },
   {
     "id": "hr-ru",
     "publisher": "Мемориал",
-    "language": "Russian",
+    "language": "Русский",
     "lang": "ru",
     "defaultTopic": "Human Rights",
     "channelId": "UC6GY386mt-k6GYxfHeI9EBQ"
@@ -2107,7 +2107,7 @@
     "id": "match-tv-ru",
     "channelId": "UCtetJiD_llxdGL4Uh5-Oe2w",
     "publisher": "Матч ТВ",
-    "language": "Russian",
+    "language": "Русский",
     "lang": "ru",
     "defaultTopic": "Sports"
   },
@@ -2115,7 +2115,7 @@
     "id": "nauka-ru2",
     "channelId": "UCb0tdb-p0LXVbTn5VcfhSKQ",
     "publisher": "Наука",
-    "language": "Russian",
+    "language": "Русский",
     "lang": "ru",
     "defaultTopic": "Science"
   },
@@ -2123,14 +2123,14 @@
     "id": "rbc-fin-ru",
     "channelId": "UCD23js7wHnyG_yhimDMpLpg",
     "publisher": "РБК Инвестиции",
-    "language": "Russian",
+    "language": "Русский",
     "lang": "ru",
     "defaultTopic": "Finance"
   },
   {
     "id": "rbc-ru",
     "publisher": "РБК",
-    "language": "Russian",
+    "language": "Русский",
     "lang": "ru",
     "defaultTopic": "Economy",
     "channelId": "UCIw9Uib1jOiXQreQCRqCeHQ"
@@ -2139,7 +2139,7 @@
     "id": "ria-ru",
     "channelId": "UC2SUGBq0th33ieL6bDwOR8A",
     "publisher": "РИА Новости",
-    "language": "Russian",
+    "language": "Русский",
     "lang": "ru",
     "defaultTopic": "Business"
   },
@@ -2147,14 +2147,14 @@
     "id": "roscosmos-ru",
     "channelId": "UCOcpUgXosMCIlOsreUfNFiA",
     "publisher": "Роскосмос",
-    "language": "Russian",
+    "language": "Русский",
     "lang": "ru",
     "defaultTopic": "Space"
   },
   {
     "id": "skolkovo-ru",
     "publisher": "Сколково",
-    "language": "Russian",
+    "language": "Русский",
     "lang": "ru",
     "defaultTopic": "Startups",
     "channelId": "UCQjahkyez5eJYmKm5saeziA"
@@ -2163,14 +2163,14 @@
     "id": "sport-express-ru",
     "channelId": "UCaPUQ2WnmAxqdl8mbgIfzng",
     "publisher": "Sport Express",
-    "language": "Russian",
+    "language": "Русский",
     "lang": "ru",
     "defaultTopic": "Sports"
   },
   {
     "id": "strelka-ru",
     "publisher": "Strelka Institute",
-    "language": "Russian",
+    "language": "Русский",
     "lang": "ru",
     "defaultTopic": "Architecture",
     "channelId": "UCw47SjcXDvaHe_ycuY7gNsw"
@@ -2178,7 +2178,7 @@
   {
     "id": "sts-ru",
     "publisher": "СТС",
-    "language": "Russian",
+    "language": "Русский",
     "lang": "ru",
     "defaultTopic": "Entertainment",
     "channelId": "UC-x1pvj-eknpcWZPjZwMm1Q"
@@ -2187,14 +2187,14 @@
     "id": "tvrain-ru",
     "channelId": "UCdubelOloxR3wzwJG9x8YqQ",
     "publisher": "Дождь",
-    "language": "Russian",
+    "language": "Русский",
     "lang": "ru",
     "defaultTopic": "Culture"
   },
   {
     "id": "vedomosti-ru",
     "publisher": "Ведомости",
-    "language": "Russian",
+    "language": "Русский",
     "lang": "ru",
     "defaultTopic": "International Trade",
     "channelId": "UCQdb0kgNp10fVlHWbkqKO8w"
@@ -2202,7 +2202,7 @@
   {
     "id": "vogue-ru",
     "publisher": "Vogue Russia",
-    "language": "Russian",
+    "language": "Русский",
     "lang": "ru",
     "defaultTopic": "Fashion",
     "channelId": "UCpokfcPMI7hOPnAWvb7irBg"
@@ -2211,7 +2211,7 @@
     "id": "bbc-zh",
     "channelId": "UCb3TZ4SD_Ys3j4z0-8o6auA",
     "publisher": "BBC News 中文",
-    "language": "Simplified Chinese",
+    "language": "简体中文",
     "lang": "zh-CN",
     "defaultTopic": "Politics"
   },
@@ -2219,7 +2219,7 @@
     "id": "cctv-zh",
     "channelId": "UCcLK3j-XWdGBnt5bR9NJHaQ",
     "publisher": "CCTV",
-    "language": "Simplified Chinese",
+    "language": "简体中文",
     "lang": "zh-CN",
     "defaultTopic": "Culture"
   },
@@ -2227,7 +2227,7 @@
     "id": "chinese-news-zh",
     "channelId": "UC-UFD2pRujktkSyAD999mFg",
     "publisher": "Chinese news",
-    "language": "Simplified Chinese",
+    "language": "简体中文",
     "lang": "zh-CN",
     "defaultTopic": "Economy"
   },
@@ -2235,14 +2235,14 @@
     "id": "chineseplus-cn",
     "channelId": "UC9SsyuaWv0FoZSb6seI_dRw",
     "publisher": "Chinese Plus",
-    "language": "Simplified Chinese",
+    "language": "简体中文",
     "lang": "zh-CN",
     "defaultTopic": "Education"
   },
   {
     "id": "dianxi-cn",
     "publisher": "滇西小哥",
-    "language": "Simplified Chinese",
+    "language": "简体中文",
     "lang": "zh-CN",
     "defaultTopic": "Food",
     "channelId": "UCQG_fzADCunBTV1KwjkfAQQ"
@@ -2251,7 +2251,7 @@
     "id": "dianxi-xiaoge",
     "channelId": "UCVE5qJidksT07zPeEkY5xOQ",
     "publisher": "滇西小哥",
-    "language": "Simplified Chinese",
+    "language": "简体中文",
     "lang": "zh-CN",
     "defaultTopic": "Food"
   },
@@ -2259,7 +2259,7 @@
     "id": "dongqiudi-cn",
     "channelId": "UCEUnMDYqeZcxUeSCWlGOWKg",
     "publisher": "懂球帝",
-    "language": "Simplified Chinese",
+    "language": "简体中文",
     "lang": "zh-CN",
     "defaultTopic": "Sports"
   },
@@ -2267,7 +2267,7 @@
     "id": "dongqiudi-official-cn",
     "channelId": "UCjDO5hC5hy2b4CUxudvE-jA",
     "publisher": "懂球帝官方频道",
-    "language": "Simplified Chinese",
+    "language": "简体中文",
     "lang": "zh-CN",
     "defaultTopic": "Sports"
   },
@@ -2275,7 +2275,7 @@
     "id": "dw-zh-yt",
     "channelId": "UC99XkAM3Y82ONvdpwUYmOZg",
     "publisher": "DW 中文",
-    "language": "Simplified Chinese",
+    "language": "简体中文",
     "lang": "zh-CN",
     "defaultTopic": "Politics"
   },
@@ -2283,7 +2283,7 @@
     "id": "game-cn3",
     "channelId": "UCKA-aOcQqOyRLIbkUaW18XQ",
     "publisher": "机核",
-    "language": "Simplified Chinese",
+    "language": "简体中文",
     "lang": "zh-CN",
     "defaultTopic": "Gaming"
   },
@@ -2291,14 +2291,14 @@
     "id": "guancha-net-zh",
     "channelId": "UCJncdiH3BQUBgCroBmhsUhQ",
     "publisher": "观察者网",
-    "language": "Simplified Chinese",
+    "language": "简体中文",
     "lang": "zh-CN",
     "defaultTopic": "Law"
   },
   {
     "id": "hrichina-cn",
     "publisher": "中国人权",
-    "language": "Simplified Chinese",
+    "language": "简体中文",
     "lang": "zh-CN",
     "defaultTopic": "Human Rights",
     "channelId": "UCIkCrc3N2if_1q6hrgKUuBg"
@@ -2307,14 +2307,14 @@
     "id": "kexuejia-zh",
     "channelId": "UCIhvITDKK9AoRHLg1Kn-0Dw",
     "publisher": "氪学家",
-    "language": "Simplified Chinese",
+    "language": "简体中文",
     "lang": "zh-CN",
     "defaultTopic": "Startups"
   },
   {
     "id": "liziqi-cn",
     "publisher": "李子柒",
-    "language": "Simplified Chinese",
+    "language": "简体中文",
     "lang": "zh-CN",
     "defaultTopic": "Food",
     "channelId": "UCoC47do520os_4DBMEFGg4A"
@@ -2323,7 +2323,7 @@
     "id": "pear-video-official-zh",
     "channelId": "UCAB_ktY9UPZriDrcnVohPMg",
     "publisher": "梨视频",
-    "language": "Simplified Chinese",
+    "language": "简体中文",
     "lang": "zh-CN",
     "defaultTopic": "Entertainment"
   },
@@ -2331,7 +2331,7 @@
     "id": "re-cn",
     "channelId": "UClXK6t0YRCD9LG67N9DhMGw",
     "publisher": "第一财经",
-    "language": "Simplified Chinese",
+    "language": "简体中文",
     "lang": "zh-CN",
     "defaultTopic": "Real Estate"
   },
@@ -2339,7 +2339,7 @@
     "id": "rfi-zh-yt",
     "channelId": "UCg0NEYEic019u0gp5UwRFmQ",
     "publisher": "RFI 华语",
-    "language": "Simplified Chinese",
+    "language": "简体中文",
     "lang": "zh-CN",
     "defaultTopic": "Culture"
   },
@@ -2347,7 +2347,7 @@
     "id": "tasty-china",
     "channelId": "UCm9VVJPdCZ629FI4Up6fbKw",
     "publisher": "美食中国 Tasty China",
-    "language": "Simplified Chinese",
+    "language": "简体中文",
     "lang": "zh-CN",
     "defaultTopic": "Food"
   },
@@ -2355,7 +2355,7 @@
     "id": "travel-cn",
     "channelId": "UCPuepZlhRtpwuHdnlxz9xXA",
     "publisher": "8KRAW FILMS",
-    "language": "Simplified Chinese",
+    "language": "简体中文",
     "lang": "zh-CN",
     "defaultTopic": "Travel"
   },
@@ -2363,7 +2363,7 @@
     "id": "voa-zh",
     "channelId": "UCt5zpwa264A0B-gaYtv1IpA",
     "publisher": "美国之音中文网",
-    "language": "Simplified Chinese",
+    "language": "简体中文",
     "lang": "zh-CN",
     "defaultTopic": "Politics"
   },
@@ -2371,7 +2371,7 @@
     "id": "world-china-cn",
     "channelId": "UCLTrDsh-rnmENcJcgHv5_lA",
     "publisher": "世界中国",
-    "language": "Simplified Chinese",
+    "language": "简体中文",
     "lang": "zh-CN",
     "defaultTopic": "Space"
   },
@@ -2379,14 +2379,14 @@
     "id": "yystv-cn",
     "channelId": "UCnq0zNFkSa8YFc3f1-7Q3mg",
     "publisher": "游研社",
-    "language": "Simplified Chinese",
+    "language": "简体中文",
     "lang": "zh-CN",
     "defaultTopic": "Gaming"
   },
   {
     "id": "591-tw",
     "publisher": "591房屋交易",
-    "language": "Traditional Chinese",
+    "language": "繁體中文",
     "lang": "zh-TW",
     "defaultTopic": "Real Estate",
     "channelId": "UCCgLu_AsXgpr2-XPiUCxljg"
@@ -2395,7 +2395,7 @@
     "id": "arch-tw",
     "channelId": "UCtUjaY6LJheZoarCl9rG6EA",
     "publisher": "建築奇談",
-    "language": "Traditional Chinese",
+    "language": "繁體中文",
     "lang": "zh-TW",
     "defaultTopic": "Architecture"
   },
@@ -2403,14 +2403,14 @@
     "id": "cosmo-tw",
     "channelId": "UCNYffi5-HIYcx-t3tL7X_gQ",
     "publisher": "Cosmopolitan Taiwan",
-    "language": "Traditional Chinese",
+    "language": "繁體中文",
     "lang": "zh-TW",
     "defaultTopic": "Fashion"
   },
   {
     "id": "ctee-tw",
     "publisher": "工商時報",
-    "language": "Traditional Chinese",
+    "language": "繁體中文",
     "lang": "zh-TW",
     "defaultTopic": "Economy",
     "channelId": "UC9Ksf9o5OjzZWs2Jo8DC0Aw"
@@ -2419,14 +2419,14 @@
     "id": "ctwant-tw",
     "channelId": "UCZtUbkty-OfR4_AQ4B0GtQA",
     "publisher": "中天新聞",
-    "language": "Traditional Chinese",
+    "language": "繁體中文",
     "lang": "zh-TW",
     "defaultTopic": "Entertainment"
   },
   {
     "id": "edu-tw",
     "publisher": "均一教育",
-    "language": "Traditional Chinese",
+    "language": "繁體中文",
     "lang": "zh-TW",
     "defaultTopic": "Education",
     "channelId": "UCbDEamSXQhxqhovhd2NdEyg"
@@ -2435,7 +2435,7 @@
     "id": "foodiegood-tw",
     "channelId": "UC2nTmhLMMIkbmpEQRyCg_4g",
     "publisher": "食貨誌x食貨集",
-    "language": "Traditional Chinese",
+    "language": "繁體中文",
     "lang": "zh-TW",
     "defaultTopic": "Food"
   },
@@ -2443,7 +2443,7 @@
     "id": "gamer-shorts-tw",
     "channelId": "UCJu5fF_m_HVKA3Y9l-6DQig",
     "publisher": "巴哈姆特GNN Shorts",
-    "language": "Traditional Chinese",
+    "language": "繁體中文",
     "lang": "zh-TW",
     "defaultTopic": "Gaming"
   },
@@ -2451,7 +2451,7 @@
     "id": "gamer-tw",
     "channelId": "UC4c-wTOqEID-_vH4MhNs06w",
     "publisher": "巴哈姆特電玩瘋",
-    "language": "Traditional Chinese",
+    "language": "繁體中文",
     "lang": "zh-TW",
     "defaultTopic": "Gaming"
   },
@@ -2459,7 +2459,7 @@
     "id": "howcook-tw",
     "channelId": "UCkTQDYQyGSx2qBciRv8k20Q",
     "publisher": "好餓廚房",
-    "language": "Traditional Chinese",
+    "language": "繁體中文",
     "lang": "zh-TW",
     "defaultTopic": "Food"
   },
@@ -2467,14 +2467,14 @@
     "id": "hr-tw",
     "channelId": "UCnblR3eJ5XDFYN58qM3hpfA",
     "publisher": "台灣人權促進會",
-    "language": "Traditional Chinese",
+    "language": "繁體中文",
     "lang": "zh-TW",
     "defaultTopic": "Human Rights"
   },
   {
     "id": "icook-tw",
     "publisher": "愛料理",
-    "language": "Traditional Chinese",
+    "language": "繁體中文",
     "lang": "zh-TW",
     "defaultTopic": "Food",
     "channelId": "UCReIdTavsve16EJlilnTPNg"
@@ -2482,7 +2482,7 @@
   {
     "id": "judicial-tw",
     "publisher": "司法院",
-    "language": "Traditional Chinese",
+    "language": "繁體中文",
     "lang": "zh-TW",
     "defaultTopic": "Law",
     "channelId": "UCjpmFMG2uPv2PUhCw-NbMQg"
@@ -2491,7 +2491,7 @@
     "id": "juksy-tw",
     "channelId": "UCVDlbsa0hZqGTmUTPlPRvLw",
     "publisher": "JUKSY 街星",
-    "language": "Traditional Chinese",
+    "language": "繁體中文",
     "lang": "zh-TW",
     "defaultTopic": "Fashion"
   },
@@ -2499,7 +2499,7 @@
     "id": "pansci-tw",
     "channelId": "UCuHHKbwC0TWjeqxbqdO-N_g",
     "publisher": "PanSci",
-    "language": "Traditional Chinese",
+    "language": "繁體中文",
     "lang": "zh-TW",
     "defaultTopic": "Science"
   },
@@ -2507,7 +2507,7 @@
     "id": "pts",
     "channelId": "UCXgIO9jJVsX5_2ideiSkfvA",
     "publisher": "公視 PTS",
-    "language": "Traditional Chinese",
+    "language": "繁體中文",
     "lang": "zh-TW",
     "defaultTopic": "Culture"
   },
@@ -2515,7 +2515,7 @@
     "id": "pts-hist-tw",
     "channelId": "UCH1j-RHPerBi8zOEoJ9K5eQ",
     "publisher": "公視",
-    "language": "Traditional Chinese",
+    "language": "繁體中文",
     "lang": "zh-TW",
     "defaultTopic": "History"
   },
@@ -2523,7 +2523,7 @@
     "id": "renminbao-tw",
     "channelId": "UCpUyBw582Uit49U-zoCQFtA",
     "publisher": "人民報",
-    "language": "Traditional Chinese",
+    "language": "繁體中文",
     "lang": "zh-TW",
     "defaultTopic": "Politics"
   },
@@ -2531,7 +2531,7 @@
     "id": "rthk-news-tw",
     "channelId": "UCwuTCNZqSMfaiP63cGDb8LQ",
     "publisher": "香港電台",
-    "language": "Traditional Chinese",
+    "language": "繁體中文",
     "lang": "zh-TW",
     "defaultTopic": "Politics"
   },
@@ -2539,7 +2539,7 @@
     "id": "setn",
     "channelId": "UCIU8ha-NHmLjtUwU7dFiXUA",
     "publisher": "三立新聞網 SETN",
-    "language": "Traditional Chinese",
+    "language": "繁體中文",
     "lang": "zh-TW",
     "defaultTopic": "Politics"
   },
@@ -2547,14 +2547,14 @@
     "id": "settv-hd-tw",
     "channelId": "UCPARDnYdJQBJID-qyefVKcw",
     "publisher": "三立iNEWS",
-    "language": "Traditional Chinese",
+    "language": "繁體中文",
     "lang": "zh-TW",
     "defaultTopic": "Entertainment"
   },
   {
     "id": "space-tw",
     "publisher": "TASA",
-    "language": "Traditional Chinese",
+    "language": "繁體中文",
     "lang": "zh-TW",
     "defaultTopic": "Space",
     "channelId": "UChiXeQYN_5no3UVi7v1xbQg"
@@ -2563,14 +2563,14 @@
     "id": "startup-tw",
     "channelId": "UCHhxAZlQUHMICAWDZQ4j5sQ",
     "publisher": "數位時代",
-    "language": "Traditional Chinese",
+    "language": "繁體中文",
     "lang": "zh-TW",
     "defaultTopic": "Startups"
   },
   {
     "id": "suantian-tw",
     "publisher": "隋卞做",
-    "language": "Traditional Chinese",
+    "language": "繁體中文",
     "lang": "zh-TW",
     "defaultTopic": "Food",
     "channelId": "UCeCajPZ_3OCCqdfuwJaGPyg"
@@ -2579,7 +2579,7 @@
     "id": "technews-tw",
     "channelId": "UCmRq5PBq7c38aiKRNRVl1ZA",
     "publisher": "科技新報",
-    "language": "Traditional Chinese",
+    "language": "繁體中文",
     "lang": "zh-TW",
     "defaultTopic": "Startups"
   },
@@ -2587,14 +2587,14 @@
     "id": "trade-tw",
     "channelId": "UCdSWvaJ3Wva-A6G5wLD0HRQ",
     "publisher": "外貿協會 TAITRA",
-    "language": "Traditional Chinese",
+    "language": "繁體中文",
     "lang": "zh-TW",
     "defaultTopic": "International Trade"
   },
   {
     "id": "travel-tw",
     "publisher": "WalkerLand",
-    "language": "Traditional Chinese",
+    "language": "繁體中文",
     "lang": "zh-TW",
     "defaultTopic": "Travel",
     "channelId": "UCmNl1_Dra8Kd_VUgqwr7wrg"
@@ -2603,7 +2603,7 @@
     "id": "ttv-news-tw",
     "channelId": "UC8ROUUjHzEQm-ndb69CX8Ww",
     "publisher": "台視新聞",
-    "language": "Traditional Chinese",
+    "language": "繁體中文",
     "lang": "zh-TW",
     "defaultTopic": "Politics"
   },
@@ -2611,7 +2611,7 @@
     "id": "tvbs",
     "channelId": "UC5nwNW4KdC0SzrhF9BXEYOQ",
     "publisher": "TVBS NEWS",
-    "language": "Traditional Chinese",
+    "language": "繁體中文",
     "lang": "zh-TW",
     "defaultTopic": "Politics"
   },
@@ -2619,7 +2619,7 @@
     "id": "ucar-tw",
     "channelId": "UCW92-RPH4xq1YqVbON4D0fg",
     "publisher": "U-CAR",
-    "language": "Traditional Chinese",
+    "language": "繁體中文",
     "lang": "zh-TW",
     "defaultTopic": "Automotive"
   },
@@ -2627,7 +2627,7 @@
     "id": "wuhappy-tw",
     "channelId": "UCOBAQrB03CWE0LHC5w57FzQ",
     "publisher": "吳恩文的快樂廚房",
-    "language": "Traditional Chinese",
+    "language": "繁體中文",
     "lang": "zh-TW",
     "defaultTopic": "Food"
   },
@@ -2635,14 +2635,14 @@
     "id": "yit-design-tw",
     "channelId": "UCulFhrW_YCwkq_BP16C82mA",
     "publisher": "一条Yit",
-    "language": "Traditional Chinese",
+    "language": "繁體中文",
     "lang": "zh-TW",
     "defaultTopic": "Design"
   },
   {
     "id": "amnesty-tr",
     "publisher": "Amnesty Türkiye",
-    "language": "Turkish",
+    "language": "Türkçe",
     "lang": "tr",
     "defaultTopic": "Human Rights",
     "channelId": "UCrECG4wDg1SgGHEfBMrKFPA"
@@ -2650,7 +2650,7 @@
   {
     "id": "art-tr",
     "publisher": "Sakıp Sabancı Müzesi",
-    "language": "Turkish",
+    "language": "Türkçe",
     "lang": "tr",
     "defaultTopic": "Art",
     "channelId": "UCMZl4RY5MYb_m1T1uy5DIZw"
@@ -2659,7 +2659,7 @@
     "id": "bein-tr",
     "channelId": "UCPe9vNjHF1kEExT5kHwc7aw",
     "publisher": "beIN SPORTS Türkiye",
-    "language": "Turkish",
+    "language": "Türkçe",
     "lang": "tr",
     "defaultTopic": "Sports"
   },
@@ -2667,7 +2667,7 @@
     "id": "bloomberg-ht",
     "channelId": "UCApLxl6oYQafxvykuoC2uxQ",
     "publisher": "Bloomberg HT",
-    "language": "Turkish",
+    "language": "Türkçe",
     "lang": "tr",
     "defaultTopic": "Finance"
   },
@@ -2675,7 +2675,7 @@
     "id": "chip-tr",
     "channelId": "UCL8xohR8v7nw3b1ZKrPnWlg",
     "publisher": "CHIP Online Türkiye",
-    "language": "Turkish",
+    "language": "Türkçe",
     "lang": "tr",
     "defaultTopic": "Engineering - IT"
   },
@@ -2683,7 +2683,7 @@
     "id": "cnn-turk",
     "channelId": "UCV6zcRug6Hqp1UX_FdyUeBg",
     "publisher": "CNN TÜRK",
-    "language": "Turkish",
+    "language": "Türkçe",
     "lang": "tr",
     "defaultTopic": "Politics"
   },
@@ -2691,7 +2691,7 @@
     "id": "haberturk-tr",
     "channelId": "UCK3mI2lsk3LSo8PBUc8JTSw",
     "publisher": "Habertürk",
-    "language": "Turkish",
+    "language": "Türkçe",
     "lang": "tr",
     "defaultTopic": "Economy"
   },
@@ -2699,7 +2699,7 @@
     "id": "law-tr",
     "channelId": "UC8TgBPE2RS84oMJ7M4tl_WA",
     "publisher": "İstanbul Barosu",
-    "language": "Turkish",
+    "language": "Türkçe",
     "lang": "tr",
     "defaultTopic": "Law"
   },
@@ -2707,7 +2707,7 @@
     "id": "nefis-tr",
     "channelId": "UCeh3XQszWO6lLdKz_SZmm1Q",
     "publisher": "Nefis Yemek Tarifleri",
-    "language": "Turkish",
+    "language": "Türkçe",
     "lang": "tr",
     "defaultTopic": "Food"
   },
@@ -2715,7 +2715,7 @@
     "id": "ntv-ekonomi-tr",
     "channelId": "UCRFPZHb9xE176G77Z54zCXA",
     "publisher": "NTV",
-    "language": "Turkish",
+    "language": "Türkçe",
     "lang": "tr",
     "defaultTopic": "Economy"
   },
@@ -2723,14 +2723,14 @@
     "id": "ntv-tr",
     "channelId": "UC9TDTjbOjFB9jADmPhSAPsw",
     "publisher": "NTV",
-    "language": "Turkish",
+    "language": "Türkçe",
     "lang": "tr",
     "defaultTopic": "Politics"
   },
   {
     "id": "ntvspor-tr",
     "publisher": "NTV Spor",
-    "language": "Turkish",
+    "language": "Türkçe",
     "lang": "tr",
     "defaultTopic": "Sports",
     "channelId": "UCGMghpDmBAqhz2p7eLHX-eg"
@@ -2739,7 +2739,7 @@
     "id": "shiftdelete-tr",
     "channelId": "UCek3UNSj6gq4FOPIOZkjc1g",
     "publisher": "ShiftDelete.Net",
-    "language": "Turkish",
+    "language": "Türkçe",
     "lang": "tr",
     "defaultTopic": "Science"
   },
@@ -2747,14 +2747,14 @@
     "id": "showtv-tr",
     "channelId": "UCRfLDCtkSwmTdwHrbmC78Xg",
     "publisher": "Show TV",
-    "language": "Turkish",
+    "language": "Türkçe",
     "lang": "tr",
     "defaultTopic": "Entertainment"
   },
   {
     "id": "startup-tr",
     "publisher": "Webrazzi",
-    "language": "Turkish",
+    "language": "Türkçe",
     "lang": "tr",
     "defaultTopic": "Startups",
     "channelId": "UC04cPAH-irfZkF6EtFGrhhQ"
@@ -2762,7 +2762,7 @@
   {
     "id": "tema-tr",
     "publisher": "TEMA",
-    "language": "Turkish",
+    "language": "Türkçe",
     "lang": "tr",
     "defaultTopic": "Environment",
     "channelId": "UCw7Bwuqvv4nciPqEeW9z2Ew"
@@ -2771,7 +2771,7 @@
     "id": "trt-haber",
     "channelId": "UCBgTP2LOFVPmq15W-RH-WXA",
     "publisher": "TRT Haber",
-    "language": "Turkish",
+    "language": "Türkçe",
     "lang": "tr",
     "defaultTopic": "Politics"
   },
@@ -2779,14 +2779,14 @@
     "id": "vogue-tr",
     "channelId": "UCiI8ZSYaOQfoyvmIymF2cFw",
     "publisher": "Vogue Türkiye",
-    "language": "Turkish",
+    "language": "Türkçe",
     "lang": "tr",
     "defaultTopic": "Fashion"
   },
   {
     "id": "webtekno-tr",
     "publisher": "Webtekno",
-    "language": "Turkish",
+    "language": "Türkçe",
     "lang": "tr",
     "defaultTopic": "Gaming",
     "channelId": "UCIw9uiVhJtpzkyQLOOpbjrg"
@@ -2795,7 +2795,7 @@
     "id": "art-vi",
     "channelId": "UC8cGxWZ1yf1TrRakAwaHxvQ",
     "publisher": "Vietnamnet TV",
-    "language": "Vietnamese",
+    "language": "Tiếng Việt",
     "lang": "vi",
     "defaultTopic": "Art"
   },
@@ -2803,7 +2803,7 @@
     "id": "art-vi2",
     "channelId": "UCxJbT2GHad1HSWQWVGrh3MA",
     "publisher": "VietNamNet Official",
-    "language": "Vietnamese",
+    "language": "Tiếng Việt",
     "lang": "vi",
     "defaultTopic": "Art"
   },
@@ -2811,14 +2811,14 @@
     "id": "auto-vi2",
     "channelId": "UCOEvEldWBMOHNdlzcofFa9w",
     "publisher": "VietNamNet",
-    "language": "Vietnamese",
+    "language": "Tiếng Việt",
     "lang": "vi",
     "defaultTopic": "Automotive"
   },
   {
     "id": "batdongsan-vi",
     "publisher": "Batdongsan",
-    "language": "Vietnamese",
+    "language": "Tiếng Việt",
     "lang": "vi",
     "defaultTopic": "Real Estate",
     "channelId": "UCuHtBcuWT9GqVJAjqjc8j3Q"
@@ -2827,14 +2827,14 @@
     "id": "bbc-vi",
     "channelId": "UCpoNfKwZbecrcFpzm0ET4uw",
     "publisher": "BBC News Tiếng Việt",
-    "language": "Vietnamese",
+    "language": "Tiếng Việt",
     "lang": "vi",
     "defaultTopic": "Politics"
   },
   {
     "id": "change-vi",
     "publisher": "CHANGE",
-    "language": "Vietnamese",
+    "language": "Tiếng Việt",
     "lang": "vi",
     "defaultTopic": "Environment",
     "channelId": "UC5GSQ5TZ6mfck3HUZIlzvBg"
@@ -2843,14 +2843,14 @@
     "id": "edu-vi",
     "channelId": "UC5r0xuk4DsjsYiCq8H7AlDg",
     "publisher": "VTV7",
-    "language": "Vietnamese",
+    "language": "Tiếng Việt",
     "lang": "vi",
     "defaultTopic": "Education"
   },
   {
     "id": "elle-vi",
     "publisher": "ELLE Vietnam",
-    "language": "Vietnamese",
+    "language": "Tiếng Việt",
     "lang": "vi",
     "defaultTopic": "Fashion",
     "channelId": "UCC3kcIS1AUvAjUVQ5cBacbA"
@@ -2859,7 +2859,7 @@
     "id": "kenh14-special-vi",
     "channelId": "UCKii76BlEdVwV1Lq-EJX_nw",
     "publisher": "KENH14 SPECIAL",
-    "language": "Vietnamese",
+    "language": "Tiếng Việt",
     "lang": "vi",
     "defaultTopic": "Culture"
   },
@@ -2867,7 +2867,7 @@
     "id": "kenh14-vi",
     "channelId": "UC6v6mGkA7SGds5YAa_5q-ZA",
     "publisher": "KENH14 NEWS",
-    "language": "Vietnamese",
+    "language": "Tiếng Việt",
     "lang": "vi",
     "defaultTopic": "Entertainment"
   },
@@ -2875,14 +2875,14 @@
     "id": "schannel-vi",
     "channelId": "UCLCnaHLXHpHz1atQkyi7ZsQ",
     "publisher": "Schannel",
-    "language": "Vietnamese",
+    "language": "Tiếng Việt",
     "lang": "vi",
     "defaultTopic": "Gaming"
   },
   {
     "id": "travel-vi",
     "publisher": "Klook Vietnam",
-    "language": "Vietnamese",
+    "language": "Tiếng Việt",
     "lang": "vi",
     "defaultTopic": "Travel",
     "channelId": "UCXYY97yETpP7y5u66lirjSA"
@@ -2891,7 +2891,7 @@
     "id": "vietcetera-vi",
     "channelId": "UCGQBjZVcqbpT24lFfebnkdA",
     "publisher": "Vietcetera",
-    "language": "Vietnamese",
+    "language": "Tiếng Việt",
     "lang": "vi",
     "defaultTopic": "Business"
   },
@@ -2899,7 +2899,7 @@
     "id": "vnexpress-vi",
     "channelId": "UCpK5nl5llhUL4QKq03qan8g",
     "publisher": "VnExpress",
-    "language": "Vietnamese",
+    "language": "Tiếng Việt",
     "lang": "vi",
     "defaultTopic": "Food"
   },
@@ -2907,7 +2907,7 @@
     "id": "vtc14-vi",
     "channelId": "UCinkijG72G87sn-mtaFJTbA",
     "publisher": "VTC14",
-    "language": "Vietnamese",
+    "language": "Tiếng Việt",
     "lang": "vi",
     "defaultTopic": "Sports"
   },
@@ -2915,7 +2915,7 @@
     "id": "vtv24",
     "channelId": "UCabsTV34JwALXKGMqHpvUiA",
     "publisher": "VTV24",
-    "language": "Vietnamese",
+    "language": "Tiếng Việt",
     "lang": "vi",
     "defaultTopic": "Politics"
   },

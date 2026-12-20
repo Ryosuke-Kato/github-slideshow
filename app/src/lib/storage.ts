@@ -35,7 +35,7 @@ const NEWS_API_KEY = "currents.newsapiorg.key.v1";
 const LEGACY_NEWS_API_KEY = "currents.newsapi.key.v1";
 
 export const defaultSettings = (): UserSettings => ({
-  languages: ["English", "Français", "Simplified Chinese"],
+  languages: ["English", "Français", "简体中文"],
   commonTopics: ["Politics", "Engineering - IT"],
   topicsByLanguage: {},
   focusedLanguage: "English",

@@ -493,7 +493,7 @@ input {
 
 .lang-topics-split {
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr);
+  grid-template-columns: 52px minmax(0, 1fr);
   gap: 10px;
   align-items: stretch;
   min-height: 240px;
@@ -504,11 +504,18 @@ input {
   flex-direction: column;
   gap: 6px;
   padding: 2px 0;
+  max-height: 320px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-gutter: stable;
 }
 
 .lang-topics-split__tab {
-  flex: 1 1 0;
-  min-height: 72px;
+  flex: 0 0 auto;
+  min-height: 7.5rem;
+  height: max(7.5rem, calc(1.1em * var(--lang-tab-chars, 8) + 1.5rem));
   display: grid;
   place-items: center;
   border: 1.5px solid var(--ink);
@@ -525,9 +532,9 @@ input {
   font-family: var(--font-display);
   font-size: 0.82rem;
   font-weight: 700;
-  padding: 12px 0;
+  padding: 14px 0;
   cursor: pointer;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .lang-topics-split__tab.is-open {
@@ -539,9 +546,6 @@ input {
 
 .lang-topics-split__tab-label {
   display: inline-block;
-  max-width: 120px;
-  overflow: hidden;
-  text-overflow: ellipsis;
   white-space: nowrap;
   transform: rotate(-90deg);
   transform-origin: center;
@@ -550,6 +554,7 @@ input {
 
 .lang-topics-split__panel {
   max-height: 320px;
+  overflow: auto;
   padding: 10px;
   border: 1.5px solid var(--ink);
   border-radius: 0 12px 12px 12px;

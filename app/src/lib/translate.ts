@@ -1,6 +1,8 @@
 const LANG_PAIR: Record<string, string> = {
   English: "en",
   Français: "fr",
+  简体中文: "zh-CN",
+  繁體中文: "zh-TW",
   "Simplified Chinese": "zh-CN",
   "Traditional Chinese": "zh-TW",
   中文: "zh-CN",
@@ -9,9 +11,13 @@ const LANG_PAIR: Record<string, string> = {
   Deutsch: "de",
   Italiano: "it",
   Português: "pt",
+  Türkçe: "tr",
   Turkish: "tr",
+  "Tiếng Việt": "vi",
   Vietnamese: "vi",
+  Русский: "ru",
   Russian: "ru",
+  한국어: "ko",
   Korean: "ko",
 };
 
