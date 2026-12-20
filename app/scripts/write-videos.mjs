@@ -27,6 +27,8 @@ const YT_CLIENT = {
 const LANGUAGE_TO_CODE = {
   English: "en",
   Français: "fr",
+  简体中文: "zh-cn",
+  繁體中文: "zh-tw",
   "Simplified Chinese": "zh-cn",
   "Traditional Chinese": "zh-tw",
   中文: "zh-cn",
@@ -35,9 +37,13 @@ const LANGUAGE_TO_CODE = {
   Deutsch: "de",
   Italiano: "it",
   Português: "pt",
+  Türkçe: "tr",
   Turkish: "tr",
+  "Tiếng Việt": "vi",
   Vietnamese: "vi",
+  Русский: "ru",
   Russian: "ru",
+  한국어: "ko",
   Korean: "ko",
 };
 
@@ -75,7 +81,7 @@ function detectItemLanguage(title, description, channel) {
   const detected = languageNameFromCode(code);
 
   // Curated channel language wins when the script is compatible.
-  if (channel.language === "Simplified Chinese" || channel.language === "Traditional Chinese") {
+  if (channel.language === "简体中文" || channel.language === "繁體中文") {
     if (/[\u4e00-\u9fff]/.test(sample) && !/[\u3040-\u30ff]/.test(sample)) return channel.language;
     return ""; // drop English-only uploads from Chinese channels
   }
@@ -83,15 +89,15 @@ function detectItemLanguage(title, description, channel) {
     if (/[\u3040-\u30ff]/.test(sample) || /[\u4e00-\u9fff]/.test(sample)) return "日本語";
     return "";
   }
-  if (channel.language === "Korean") {
-    if (/[\uAC00-\uD7AF]/.test(sample)) return "Korean";
+  if (channel.language === "한국어") {
+    if (/[\uAC00-\uD7AF]/.test(sample)) return "한국어";
     return "";
   }
-  if (channel.language === "Russian") {
-    if (/[\u0400-\u04FF]/.test(sample)) return "Russian";
+  if (channel.language === "Русский") {
+    if (/[\u0400-\u04FF]/.test(sample)) return "Русский";
     return "";
   }
-  if (channel.language === "Turkish" || channel.language === "Vietnamese") {
+  if (channel.language === "Türkçe" || channel.language === "Tiếng Việt") {
     // Latin-script languages: trust the channel when text is mostly Latin.
     const letters = sample.replace(/[^\p{L}]/gu, "");
     if (letters.length >= 6) {

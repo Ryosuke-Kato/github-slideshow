@@ -25,17 +25,17 @@ export interface FeedItem {
 export const DEFAULT_LANGUAGES = [
   "English",
   "Français",
-  "Simplified Chinese",
-  "Traditional Chinese",
+  "简体中文",
+  "繁體中文",
   "Español",
   "日本語",
   "Deutsch",
   "Italiano",
   "Português",
-  "Turkish",
-  "Vietnamese",
-  "Russian",
-  "Korean",
+  "Türkçe",
+  "Tiếng Việt",
+  "Русский",
+  "한국어",
 ];
 
 /** Fixed topic list shown in Setting. Free-text topics are not allowed. */
@@ -152,18 +152,18 @@ export const LEGACY_TOPIC_MAP: Record<string, DefaultTopic> = {
   "International Trade": "International Trade",
 };
 
-/** Map legacy language labels onto the fixed list. */
+/** Map legacy language labels onto the fixed list (native orthography). */
 export const LEGACY_LANGUAGE_MAP: Record<string, string> = {
-  中文: "Simplified Chinese",
-  Chinese: "Simplified Chinese",
-  "简体中文": "Simplified Chinese",
-  "繁體中文": "Traditional Chinese",
-  "繁体中文": "Traditional Chinese",
+  中文: "简体中文",
+  Chinese: "简体中文",
+  "Simplified Chinese": "简体中文",
+  "Traditional Chinese": "繁體中文",
+  "繁体中文": "繁體中文",
   German: "Deutsch",
-  Turkish: "Turkish",
-  Vietnamese: "Vietnamese",
-  Russian: "Russian",
-  Korean: "Korean",
+  Turkish: "Türkçe",
+  Vietnamese: "Tiếng Việt",
+  Russian: "Русский",
+  Korean: "한국어",
 };
 
 export function canonicalizeLanguage(language: string): string {

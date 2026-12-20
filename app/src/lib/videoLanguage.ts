@@ -3,6 +3,8 @@ import type { FeedItem } from "../data/content";
 const LANGUAGE_TO_CODE: Record<string, string> = {
   English: "en",
   Français: "fr",
+  简体中文: "zh-cn",
+  繁體中文: "zh-tw",
   "Simplified Chinese": "zh-cn",
   "Traditional Chinese": "zh-tw",
   中文: "zh-cn",
@@ -11,9 +13,13 @@ const LANGUAGE_TO_CODE: Record<string, string> = {
   Deutsch: "de",
   Italiano: "it",
   Português: "pt",
+  Türkçe: "tr",
   Turkish: "tr",
+  "Tiếng Việt": "vi",
   Vietnamese: "vi",
+  Русский: "ru",
   Russian: "ru",
+  한국어: "ko",
   Korean: "ko",
 };
 

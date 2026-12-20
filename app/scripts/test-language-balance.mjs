@@ -11,11 +11,11 @@ function make(language, n) {
 const mixed = mixFeed(
   {
     English: make("English", 20),
-    中文: make("中文", 20),
+    简体中文: make("简体中文", 20),
     Français: make("Français", 20),
     Español: make("Español", 20),
   },
-  ["English", "中文", "Français", "Español"],
+  ["English", "简体中文", "Français", "Español"],
   40,
   0,
 );
@@ -24,7 +24,7 @@ const counts = countByLanguage(mixed);
 const ok =
   mixed.length === 40 &&
   counts.English === 10 &&
-  counts["中文"] === 10 &&
+  counts["简体中文"] === 10 &&
   counts["Français"] === 10 &&
   counts["Español"] === 10;
 
