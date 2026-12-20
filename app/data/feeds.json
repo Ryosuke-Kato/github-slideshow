@@ -1,86 +1,650 @@
 [
-  {"id":"bbc-top","url":"https://feeds.bbci.co.uk/news/rss.xml","language":"English","lang":"en","defaultTopic":"Politics","publisher":"BBC News"},
-  {"id":"bbc-world","url":"https://feeds.bbci.co.uk/news/world/rss.xml","language":"English","lang":"en","defaultTopic":"Politics","publisher":"BBC News"},
-  {"id":"bbc-politics","url":"https://feeds.bbci.co.uk/news/politics/rss.xml","language":"English","lang":"en","defaultTopic":"Politics","publisher":"BBC News"},
-  {"id":"bbc-tech","url":"https://feeds.bbci.co.uk/news/technology/rss.xml","language":"English","lang":"en","defaultTopic":"Engineering - IT","publisher":"BBC News"},
-  {"id":"bbc-business","url":"https://feeds.bbci.co.uk/news/business/rss.xml","language":"English","lang":"en","defaultTopic":"Business - Economy","publisher":"BBC News"},
-  {"id":"bbc-science","url":"https://feeds.bbci.co.uk/news/science_and_environment/rss.xml","language":"English","lang":"en","defaultTopic":"Science - Space","publisher":"BBC News"},
-  {"id":"bbc-health","url":"https://feeds.bbci.co.uk/news/health/rss.xml","language":"English","lang":"en","defaultTopic":"Health","publisher":"BBC News"},
-  {"id":"bbc-culture","url":"https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml","language":"English","lang":"en","defaultTopic":"Culture - Fashion","publisher":"BBC News"},
-  {"id":"guardian-world","url":"https://www.theguardian.com/world/rss","language":"English","lang":"en","defaultTopic":"Politics","publisher":"The Guardian"},
-  {"id":"guardian-tech","url":"https://www.theguardian.com/technology/rss","language":"English","lang":"en","defaultTopic":"Engineering - IT","publisher":"The Guardian"},
-  {"id":"nyt-world","url":"https://rss.nytimes.com/services/xml/rss/nyt/World.xml","language":"English","lang":"en","defaultTopic":"Politics","publisher":"The New York Times"},
-  {"id":"npr-news","url":"https://feeds.npr.org/1001/rss.xml","language":"English","lang":"en","defaultTopic":"Politics","publisher":"NPR"},
-
-  {"id":"france24-fr","url":"https://www.france24.com/fr/rss","language":"Français","lang":"fr","defaultTopic":"Politics","publisher":"France 24"},
-  {"id":"france24-fr-france","url":"https://www.france24.com/fr/france/rss","language":"Français","lang":"fr","defaultTopic":"Politics","publisher":"France 24"},
-  {"id":"france24-fr-eco","url":"https://www.france24.com/fr/economie/rss","language":"Français","lang":"fr","defaultTopic":"Business - Economy","publisher":"France 24"},
-  {"id":"lemonde","url":"https://www.lemonde.fr/rss/une.xml","language":"Français","lang":"fr","defaultTopic":"Politics","publisher":"Le Monde"},
-  {"id":"rfi-fr","url":"https://www.rfi.fr/fr/rss","language":"Français","lang":"fr","defaultTopic":"Politics","publisher":"RFI"},
-
-  {"id":"bbc-zh","url":"https://feeds.bbci.co.uk/zhongwen/simp/rss.xml","language":"中文","lang":"zh","defaultTopic":"Politics","publisher":"BBC 中文"},
-  {"id":"bbc-zh-trad","url":"https://feeds.bbci.co.uk/zhongwen/trad/rss.xml","language":"中文","lang":"zh","defaultTopic":"Politics","publisher":"BBC 中文"},
-  {"id":"rfi-zh","url":"https://www.rfi.fr/cn/rss","language":"中文","lang":"zh","defaultTopic":"Politics","publisher":"RFI 中文"},
-
-  {"id":"bbc-mundo","url":"https://feeds.bbci.co.uk/mundo/rss.xml","language":"Español","lang":"es","defaultTopic":"Politics","publisher":"BBC Mundo"},
-  {"id":"france24-es","url":"https://www.france24.com/es/rss","language":"Español","lang":"es","defaultTopic":"Politics","publisher":"France 24"},
-  {"id":"elpais","url":"https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada","language":"Español","lang":"es","defaultTopic":"Politics","publisher":"El País"},
-  {"id":"dw-es","url":"https://rss.dw.com/rdf/rss-sp-all","language":"Español","lang":"es","defaultTopic":"Politics","publisher":"DW"},
-
-  {"id":"nhk-news","url":"https://www3.nhk.or.jp/rss/news/cat0.xml","language":"日本語","lang":"ja","defaultTopic":"Politics","publisher":"NHK"},
-  {"id":"nhk-society","url":"https://www3.nhk.or.jp/rss/news/cat1.xml","language":"日本語","lang":"ja","defaultTopic":"Politics","publisher":"NHK"},
-  {"id":"nhk-science","url":"https://www3.nhk.or.jp/rss/news/cat3.xml","language":"日本語","lang":"ja","defaultTopic":"Science - Space","publisher":"NHK"},
-  {"id":"japantimes","url":"https://www.japantimes.co.jp/feed/","language":"English","lang":"en","defaultTopic":"Politics","publisher":"The Japan Times"},
-  {"id":"asahi","url":"https://www.asahi.com/rss/asahi/newsheadlines.rdf","language":"日本語","lang":"ja","defaultTopic":"Politics","publisher":"朝日新聞"},
-  {"id":"asahi-culture","url":"https://www.asahi.com/rss/asahi/culture.rdf","language":"日本語","lang":"ja","defaultTopic":"Culture - Fashion","publisher":"朝日新聞"},
-  {"id":"asahi-food","url":"https://www.asahi.com/rss/asahi/food.rdf","language":"日本語","lang":"ja","defaultTopic":"Food","publisher":"朝日新聞"},
-
-  {"id":"tagesschau","url":"https://www.tagesschau.de/index~rss2.xml","language":"Deutsch","lang":"de","defaultTopic":"Politics","publisher":"tagesschau"},
-  {"id":"dw-de","url":"https://rss.dw.com/rdf/rss-de-all","language":"Deutsch","lang":"de","defaultTopic":"Politics","publisher":"DW"},
-  {"id":"ansa","url":"https://www.ansa.it/sito/ansait_rss.xml","language":"Italiano","lang":"it","defaultTopic":"Politics","publisher":"ANSA"},
-  {"id":"repubblica","url":"https://www.repubblica.it/rss/homepage/rss2.0.xml","language":"Italiano","lang":"it","defaultTopic":"Politics","publisher":"la Repubblica"},
-  {"id":"bbc-pt","url":"https://feeds.bbci.co.uk/portuguese/rss.xml","language":"Português","lang":"pt","defaultTopic":"Politics","publisher":"BBC News Brasil"},
-
-  {"id":"guardian-culture","url":"https://www.theguardian.com/culture/rss","language":"English","lang":"en","defaultTopic":"Culture - Fashion","publisher":"The Guardian"},
-  {"id":"npr-food","url":"https://feeds.npr.org/1053/rss.xml","language":"English","lang":"en","defaultTopic":"Food","publisher":"NPR"},
-  {"id":"npr-culture","url":"https://feeds.npr.org/1008/rss.xml","language":"English","lang":"en","defaultTopic":"Culture - Fashion","publisher":"NPR"},
-
-  {"id":"france24-fr-food","url":"https://www.france24.com/fr/tag/gastronomie/rss","language":"Français","lang":"fr","defaultTopic":"Food","publisher":"France 24"},
-  {"id":"france24-fr-culture","url":"https://www.france24.com/fr/tag/culture/rss","language":"Français","lang":"fr","defaultTopic":"Culture - Fashion","publisher":"France 24"},
-  {"id":"lemonde-culture","url":"https://www.lemonde.fr/culture/rss_full.xml","language":"Français","lang":"fr","defaultTopic":"Culture - Fashion","publisher":"Le Monde"},
-  {"id":"lemonde-food","url":"https://www.lemonde.fr/m-gastronomie/rss_full.xml","language":"Français","lang":"fr","defaultTopic":"Food","publisher":"Le Monde"},
-  {"id":"rfi-fr-culture","url":"https://www.rfi.fr/fr/culture/rss","language":"Français","lang":"fr","defaultTopic":"Culture - Fashion","publisher":"RFI"},
-
-  {"id":"dw-zh-culture","url":"https://rss.dw.com/xml/rss-chi-cul","language":"中文","lang":"zh","defaultTopic":"Culture - Fashion","publisher":"DW"},
-
-  {"id":"france24-es-culture","url":"https://www.france24.com/es/cultura/rss","language":"Español","lang":"es","defaultTopic":"Culture - Fashion","publisher":"France 24"},
-  {"id":"elpais-culture","url":"https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/cultura/portada","language":"Español","lang":"es","defaultTopic":"Culture - Fashion","publisher":"El País"},
-  {"id":"elpais-food","url":"https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/gastronomia/portada","language":"Español","lang":"es","defaultTopic":"Food","publisher":"El País"},
-  {"id":"dw-es-culture","url":"https://rss.dw.com/xml/rss-sp-cul","language":"Español","lang":"es","defaultTopic":"Culture - Fashion","publisher":"DW"},
-
-  {"id":"tagesschau-culture","url":"https://www.tagesschau.de/kultur/index~rss2.xml","language":"Deutsch","lang":"de","defaultTopic":"Culture - Fashion","publisher":"tagesschau"},
-  {"id":"dw-de-culture","url":"https://rss.dw.com/xml/rss-de-cul","language":"Deutsch","lang":"de","defaultTopic":"Culture - Fashion","publisher":"DW"},
-
-  {"id":"ansa-culture","url":"https://www.ansa.it/sito/notizie/cultura/cultura_rss.xml","language":"Italiano","lang":"it","defaultTopic":"Culture - Fashion","publisher":"ANSA"},
-  {"id":"ansa-food","url":"https://www.ansa.it/canale_terraegusto/notizie/terraegusto_rss.xml","language":"Italiano","lang":"it","defaultTopic":"Food","publisher":"ANSA"},
-
-  {"id":"publico-culture","url":"https://feeds.feedburner.com/PublicoCultura","language":"Português","lang":"pt","defaultTopic":"Culture - Fashion","publisher":"Público"},
-  {"id":"rtp-culture","url":"https://www.rtp.pt/noticias/rss/cultura","language":"Português","lang":"pt","defaultTopic":"Culture - Fashion","publisher":"RTP"},
-
-  {"id":"medium-food","url":"https://medium.com/feed/tag/food","language":"English","lang":"en","defaultTopic":"Food","publisher":"Medium"},
-  {"id":"medium-cooking","url":"https://medium.com/feed/tag/cooking","language":"English","lang":"en","defaultTopic":"Food","publisher":"Medium"},
-  {"id":"medium-recipes","url":"https://medium.com/feed/tag/recipes","language":"English","lang":"en","defaultTopic":"Food","publisher":"Medium"},
-  {"id":"medium-culture","url":"https://medium.com/feed/tag/culture","language":"English","lang":"en","defaultTopic":"Culture - Fashion","publisher":"Medium"},
-  {"id":"medium-film","url":"https://medium.com/feed/tag/film","language":"English","lang":"en","defaultTopic":"Culture - Fashion","publisher":"Medium"},
-  {"id":"medium-travel","url":"https://medium.com/feed/tag/travel","language":"English","lang":"en","defaultTopic":"Culture - Fashion","publisher":"Medium"},
-  {"id":"medium-fr-food","url":"https://medium.com/feed/tag/gastronomie","language":"Français","lang":"fr","defaultTopic":"Food","publisher":"Medium"},
-  {"id":"medium-zh-food","url":"https://medium.com/feed/tag/%E7%BE%8E%E9%A3%9F","language":"中文","lang":"zh","defaultTopic":"Food","publisher":"Medium"},
-  {"id":"medium-zh-culture","url":"https://medium.com/feed/tag/%E6%96%87%E5%8C%96","language":"中文","lang":"zh","defaultTopic":"Culture - Fashion","publisher":"Medium"},
-  {"id":"medium-es-food","url":"https://medium.com/feed/tag/comida","language":"Español","lang":"es","defaultTopic":"Food","publisher":"Medium"},
-  {"id":"medium-es-culture","url":"https://medium.com/feed/tag/cultura","language":"Español","lang":"es","defaultTopic":"Culture - Fashion","publisher":"Medium"},
-  {"id":"medium-de-food","url":"https://medium.com/feed/tag/essen","language":"Deutsch","lang":"de","defaultTopic":"Food","publisher":"Medium"},
-  {"id":"medium-de-culture","url":"https://medium.com/feed/tag/kultur","language":"Deutsch","lang":"de","defaultTopic":"Culture - Fashion","publisher":"Medium"},
-  {"id":"medium-it-food","url":"https://medium.com/feed/tag/cucina","language":"Italiano","lang":"it","defaultTopic":"Food","publisher":"Medium"},
-  {"id":"medium-pt-food","url":"https://medium.com/feed/tag/comida","language":"Português","lang":"pt","defaultTopic":"Food","publisher":"Medium"},
-  {"id":"medium-ja-food","url":"https://medium.com/feed/tag/%E9%A3%9F","language":"日本語","lang":"ja","defaultTopic":"Food","publisher":"Medium"}
+  {
+    "id": "bbc-top",
+    "url": "https://feeds.bbci.co.uk/news/rss.xml",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Politics",
+    "publisher": "BBC News"
+  },
+  {
+    "id": "bbc-world",
+    "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Politics",
+    "publisher": "BBC News"
+  },
+  {
+    "id": "bbc-politics",
+    "url": "https://feeds.bbci.co.uk/news/politics/rss.xml",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Politics",
+    "publisher": "BBC News"
+  },
+  {
+    "id": "bbc-tech",
+    "url": "https://feeds.bbci.co.uk/news/technology/rss.xml",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "BBC News"
+  },
+  {
+    "id": "bbc-business",
+    "url": "https://feeds.bbci.co.uk/news/business/rss.xml",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Business",
+    "publisher": "BBC News"
+  },
+  {
+    "id": "bbc-science",
+    "url": "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Science",
+    "publisher": "BBC News"
+  },
+  {
+    "id": "bbc-health",
+    "url": "https://feeds.bbci.co.uk/news/health/rss.xml",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Health",
+    "publisher": "BBC News"
+  },
+  {
+    "id": "bbc-culture",
+    "url": "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Culture",
+    "publisher": "BBC News"
+  },
+  {
+    "id": "guardian-world",
+    "url": "https://www.theguardian.com/world/rss",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Politics",
+    "publisher": "The Guardian"
+  },
+  {
+    "id": "guardian-tech",
+    "url": "https://www.theguardian.com/technology/rss",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "The Guardian"
+  },
+  {
+    "id": "nyt-world",
+    "url": "https://rss.nytimes.com/services/xml/rss/nyt/World.xml",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Politics",
+    "publisher": "The New York Times"
+  },
+  {
+    "id": "npr-news",
+    "url": "https://feeds.npr.org/1001/rss.xml",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Politics",
+    "publisher": "NPR"
+  },
+  {
+    "id": "france24-fr",
+    "url": "https://www.france24.com/fr/rss",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Politics",
+    "publisher": "France 24"
+  },
+  {
+    "id": "france24-fr-france",
+    "url": "https://www.france24.com/fr/france/rss",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Politics",
+    "publisher": "France 24"
+  },
+  {
+    "id": "france24-fr-eco",
+    "url": "https://www.france24.com/fr/economie/rss",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Business",
+    "publisher": "France 24"
+  },
+  {
+    "id": "lemonde",
+    "url": "https://www.lemonde.fr/rss/une.xml",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Politics",
+    "publisher": "Le Monde"
+  },
+  {
+    "id": "rfi-fr",
+    "url": "https://www.rfi.fr/fr/rss",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Politics",
+    "publisher": "RFI"
+  },
+  {
+    "id": "bbc-zh",
+    "url": "https://feeds.bbci.co.uk/zhongwen/simp/rss.xml",
+    "language": "Simplified Chinese",
+    "lang": "zh-CN",
+    "defaultTopic": "Politics",
+    "publisher": "BBC 中文"
+  },
+  {
+    "id": "bbc-zh-trad",
+    "url": "https://feeds.bbci.co.uk/zhongwen/trad/rss.xml",
+    "language": "Traditional Chinese",
+    "lang": "zh-TW",
+    "defaultTopic": "Politics",
+    "publisher": "BBC 中文"
+  },
+  {
+    "id": "rfi-zh",
+    "url": "https://www.rfi.fr/cn/rss",
+    "language": "Simplified Chinese",
+    "lang": "zh-CN",
+    "defaultTopic": "Politics",
+    "publisher": "RFI 中文"
+  },
+  {
+    "id": "bbc-mundo",
+    "url": "https://feeds.bbci.co.uk/mundo/rss.xml",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Politics",
+    "publisher": "BBC Mundo"
+  },
+  {
+    "id": "france24-es",
+    "url": "https://www.france24.com/es/rss",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Politics",
+    "publisher": "France 24"
+  },
+  {
+    "id": "elpais",
+    "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Politics",
+    "publisher": "El País"
+  },
+  {
+    "id": "dw-es",
+    "url": "https://rss.dw.com/rdf/rss-sp-all",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Politics",
+    "publisher": "DW"
+  },
+  {
+    "id": "nhk-news",
+    "url": "https://www3.nhk.or.jp/rss/news/cat0.xml",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Politics",
+    "publisher": "NHK"
+  },
+  {
+    "id": "nhk-society",
+    "url": "https://www3.nhk.or.jp/rss/news/cat1.xml",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Politics",
+    "publisher": "NHK"
+  },
+  {
+    "id": "nhk-science",
+    "url": "https://www3.nhk.or.jp/rss/news/cat3.xml",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Science",
+    "publisher": "NHK"
+  },
+  {
+    "id": "japantimes",
+    "url": "https://www.japantimes.co.jp/feed/",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Politics",
+    "publisher": "The Japan Times"
+  },
+  {
+    "id": "asahi",
+    "url": "https://www.asahi.com/rss/asahi/newsheadlines.rdf",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Politics",
+    "publisher": "朝日新聞"
+  },
+  {
+    "id": "asahi-culture",
+    "url": "https://www.asahi.com/rss/asahi/culture.rdf",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Culture",
+    "publisher": "朝日新聞"
+  },
+  {
+    "id": "asahi-food",
+    "url": "https://www.asahi.com/rss/asahi/food.rdf",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Food",
+    "publisher": "朝日新聞"
+  },
+  {
+    "id": "tagesschau",
+    "url": "https://www.tagesschau.de/index~rss2.xml",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Politics",
+    "publisher": "tagesschau"
+  },
+  {
+    "id": "dw-de",
+    "url": "https://rss.dw.com/rdf/rss-de-all",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Politics",
+    "publisher": "DW"
+  },
+  {
+    "id": "ansa",
+    "url": "https://www.ansa.it/sito/ansait_rss.xml",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Politics",
+    "publisher": "ANSA"
+  },
+  {
+    "id": "repubblica",
+    "url": "https://www.repubblica.it/rss/homepage/rss2.0.xml",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Politics",
+    "publisher": "la Repubblica"
+  },
+  {
+    "id": "bbc-pt",
+    "url": "https://feeds.bbci.co.uk/portuguese/rss.xml",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Politics",
+    "publisher": "BBC News Brasil"
+  },
+  {
+    "id": "guardian-culture",
+    "url": "https://www.theguardian.com/culture/rss",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Culture",
+    "publisher": "The Guardian"
+  },
+  {
+    "id": "npr-food",
+    "url": "https://feeds.npr.org/1053/rss.xml",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Food",
+    "publisher": "NPR"
+  },
+  {
+    "id": "npr-culture",
+    "url": "https://feeds.npr.org/1008/rss.xml",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Culture",
+    "publisher": "NPR"
+  },
+  {
+    "id": "france24-fr-food",
+    "url": "https://www.france24.com/fr/tag/gastronomie/rss",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Food",
+    "publisher": "France 24"
+  },
+  {
+    "id": "france24-fr-culture",
+    "url": "https://www.france24.com/fr/tag/culture/rss",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Culture",
+    "publisher": "France 24"
+  },
+  {
+    "id": "lemonde-culture",
+    "url": "https://www.lemonde.fr/culture/rss_full.xml",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Culture",
+    "publisher": "Le Monde"
+  },
+  {
+    "id": "lemonde-food",
+    "url": "https://www.lemonde.fr/m-gastronomie/rss_full.xml",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Food",
+    "publisher": "Le Monde"
+  },
+  {
+    "id": "rfi-fr-culture",
+    "url": "https://www.rfi.fr/fr/culture/rss",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Culture",
+    "publisher": "RFI"
+  },
+  {
+    "id": "dw-zh-culture",
+    "url": "https://rss.dw.com/xml/rss-chi-cul",
+    "language": "Simplified Chinese",
+    "lang": "zh-CN",
+    "defaultTopic": "Culture",
+    "publisher": "DW"
+  },
+  {
+    "id": "france24-es-culture",
+    "url": "https://www.france24.com/es/cultura/rss",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Culture",
+    "publisher": "France 24"
+  },
+  {
+    "id": "elpais-culture",
+    "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/cultura/portada",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Culture",
+    "publisher": "El País"
+  },
+  {
+    "id": "elpais-food",
+    "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/gastronomia/portada",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Food",
+    "publisher": "El País"
+  },
+  {
+    "id": "dw-es-culture",
+    "url": "https://rss.dw.com/xml/rss-sp-cul",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Culture",
+    "publisher": "DW"
+  },
+  {
+    "id": "tagesschau-culture",
+    "url": "https://www.tagesschau.de/kultur/index~rss2.xml",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Culture",
+    "publisher": "tagesschau"
+  },
+  {
+    "id": "dw-de-culture",
+    "url": "https://rss.dw.com/xml/rss-de-cul",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Culture",
+    "publisher": "DW"
+  },
+  {
+    "id": "ansa-culture",
+    "url": "https://www.ansa.it/sito/notizie/cultura/cultura_rss.xml",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Culture",
+    "publisher": "ANSA"
+  },
+  {
+    "id": "ansa-food",
+    "url": "https://www.ansa.it/canale_terraegusto/notizie/terraegusto_rss.xml",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Food",
+    "publisher": "ANSA"
+  },
+  {
+    "id": "publico-culture",
+    "url": "https://feeds.feedburner.com/PublicoCultura",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Culture",
+    "publisher": "Público"
+  },
+  {
+    "id": "rtp-culture",
+    "url": "https://www.rtp.pt/noticias/rss/cultura",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Culture",
+    "publisher": "RTP"
+  },
+  {
+    "id": "medium-food",
+    "url": "https://medium.com/feed/tag/food",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Food",
+    "publisher": "Medium"
+  },
+  {
+    "id": "medium-cooking",
+    "url": "https://medium.com/feed/tag/cooking",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Food",
+    "publisher": "Medium"
+  },
+  {
+    "id": "medium-recipes",
+    "url": "https://medium.com/feed/tag/recipes",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Food",
+    "publisher": "Medium"
+  },
+  {
+    "id": "medium-culture",
+    "url": "https://medium.com/feed/tag/culture",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Culture",
+    "publisher": "Medium"
+  },
+  {
+    "id": "medium-film",
+    "url": "https://medium.com/feed/tag/film",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Culture",
+    "publisher": "Medium"
+  },
+  {
+    "id": "medium-travel",
+    "url": "https://medium.com/feed/tag/travel",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Culture",
+    "publisher": "Medium"
+  },
+  {
+    "id": "medium-fr-food",
+    "url": "https://medium.com/feed/tag/gastronomie",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Food",
+    "publisher": "Medium"
+  },
+  {
+    "id": "medium-zh-food",
+    "url": "https://medium.com/feed/tag/%E7%BE%8E%E9%A3%9F",
+    "language": "Simplified Chinese",
+    "lang": "zh-CN",
+    "defaultTopic": "Food",
+    "publisher": "Medium"
+  },
+  {
+    "id": "medium-zh-culture",
+    "url": "https://medium.com/feed/tag/%E6%96%87%E5%8C%96",
+    "language": "Simplified Chinese",
+    "lang": "zh-CN",
+    "defaultTopic": "Culture",
+    "publisher": "Medium"
+  },
+  {
+    "id": "medium-es-food",
+    "url": "https://medium.com/feed/tag/comida",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Food",
+    "publisher": "Medium"
+  },
+  {
+    "id": "medium-es-culture",
+    "url": "https://medium.com/feed/tag/cultura",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Culture",
+    "publisher": "Medium"
+  },
+  {
+    "id": "medium-de-food",
+    "url": "https://medium.com/feed/tag/essen",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Food",
+    "publisher": "Medium"
+  },
+  {
+    "id": "medium-de-culture",
+    "url": "https://medium.com/feed/tag/kultur",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Culture",
+    "publisher": "Medium"
+  },
+  {
+    "id": "medium-it-food",
+    "url": "https://medium.com/feed/tag/cucina",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Food",
+    "publisher": "Medium"
+  },
+  {
+    "id": "medium-pt-food",
+    "url": "https://medium.com/feed/tag/comida",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Food",
+    "publisher": "Medium"
+  },
+  {
+    "id": "medium-ja-food",
+    "url": "https://medium.com/feed/tag/%E9%A3%9F",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Food",
+    "publisher": "Medium"
+  },
+  {
+    "id": "bbc-turkish",
+    "url": "https://feeds.bbci.co.uk/turkce/rss.xml",
+    "language": "Turkish",
+    "lang": "tr",
+    "defaultTopic": "Politics",
+    "publisher": "BBC Türkçe"
+  },
+  {
+    "id": "dw-turkish",
+    "url": "https://rss.dw.com/rdf/rss-tur-all",
+    "language": "Turkish",
+    "lang": "tr",
+    "defaultTopic": "Politics",
+    "publisher": "DW Türkçe"
+  },
+  {
+    "id": "bbc-vietnamese",
+    "url": "https://feeds.bbci.co.uk/vietnamese/rss.xml",
+    "language": "Vietnamese",
+    "lang": "vi",
+    "defaultTopic": "Politics",
+    "publisher": "BBC Tiếng Việt"
+  },
+  {
+    "id": "rfi-vietnamese",
+    "url": "https://www.rfi.fr/vi/rss",
+    "language": "Vietnamese",
+    "lang": "vi",
+    "defaultTopic": "Politics",
+    "publisher": "RFI Tiếng Việt"
+  },
+  {
+    "id": "bbc-russian",
+    "url": "https://feeds.bbci.co.uk/russian/rss.xml",
+    "language": "Russian",
+    "lang": "ru",
+    "defaultTopic": "Politics",
+    "publisher": "BBC Russian"
+  },
+  {
+    "id": "dw-russian",
+    "url": "https://rss.dw.com/rdf/rss-rus-all",
+    "language": "Russian",
+    "lang": "ru",
+    "defaultTopic": "Politics",
+    "publisher": "DW Russian"
+  },
+  {
+    "id": "bbc-korean",
+    "url": "https://feeds.bbci.co.uk/korean/rss.xml",
+    "language": "Korean",
+    "lang": "ko",
+    "defaultTopic": "Politics",
+    "publisher": "BBC 코리아"
+  },
+  {
+    "id": "voa-korean",
+    "url": "https://www.voakorea.com/api/zmgqoeovrm",
+    "language": "Korean",
+    "lang": "ko",
+    "defaultTopic": "Politics",
+    "publisher": "VOA Korea"
+  },
+  {
+    "id": "rti-tw",
+    "url": "https://www.rti.org.tw/rss",
+    "language": "Traditional Chinese",
+    "lang": "zh-TW",
+    "defaultTopic": "Politics",
+    "publisher": "中央廣播電臺"
+  },
+  {
+    "id": "cna-tw",
+    "url": "https://www.cna.com.tw/rss/aall.xml",
+    "language": "Traditional Chinese",
+    "lang": "zh-TW",
+    "defaultTopic": "Politics",
+    "publisher": "中央社"
+  }
 ]

@@ -9,29 +9,34 @@ const STOP = new Set([
 ]);
 
 const TOPIC_HINTS = {
-  Politics: ["politic", "election", "government", "parliament", "vote", "ministre", "élection", "政府", "选举", "選挙"],
-  Law: ["crime", "court", "justice", "police", "lawsuit", "tribunal", "犯罪", "司法"],
-  "Business - Economy": ["business", "market", "economy", "entreprise", "économie", "经济", "経済"],
-  Finance: ["finance", "bank", "stock", "invest", "bourse", "金融"],
-  "Real Estate": ["real estate", "housing", "property", "immobilier", "不動産", "房产"],
-  "International Trade": ["trade", "tariff", "export", "import", "commerce extérieur", "贸易"],
-  Startups: ["startup", "venture", "founder", "incubator", "スタートアップ"],
-  "Engineering - IT": ["tech", "engineering", "software", "chip", "cyber", "numérique", "科技", "技術", "工程"],
-  "Science - Space": ["science", "research", "space", "nasa", "科学", "宇宙"],
-  Environment: ["climate", "environment", "carbon", "wildlife", "climat", "气候", "環境"],
-  Weather: ["weather", "storm", "forecast", "météo", "天気", "天气"],
-  Automotive: ["auto", "car", "vehicle", "ev", "自動車", "汽车"],
-  Sports: ["sport", "football", "match", "olympic", "足球", "スポーツ"],
-  Entertainment: ["celebrity", "hollywood", "movie", "entertainment", "célébrité", "娱乐"],
-  Gaming: ["gaming", "video game", "esport", "ゲーム", "电竞"],
-  Health: ["health", "hospital", "vaccine", "disease", "santé", "健康"],
-  "Culture - Fashion": ["culture", "fashion", "music", "festival", "mode", "文化", "时尚"],
-  Food: ["food", "restaurant", "recipe", "cuisine", "食品", "美食"],
-  Travel: ["travel", "tourism", "voyage", "旅行", "旅游"],
-  Education: ["education", "school", "university", "étudiant", "教育", "学校"],
-  History: ["history", "historical", "heritage", "ancient", "histoire", "历史", "歴史"],
-  "Art - Design - Architecture": ["art", "design", "architecture", "museum", "建築", "艺术"],
-  "Human Rights": ["human rights", "rights", "freedom", "droits humains", "人权", "人権"],
+  Politics: ["politic", "election", "government", "parliament", "vote", "ministre", "élection", "政府", "选举", "選挙", "정치", "политика", "siyaset", "chính trị"],
+  Law: ["crime", "court", "justice", "police", "lawsuit", "tribunal", "犯罪", "司法", "법원", "суд"],
+  Business: ["business", "company", "corporate", "entreprise", "empresa", "企業", "公司", "기업", "бизнес", "işletme"],
+  Economy: ["economy", "economic", "gdp", "économie", "economía", "经济", "経済", "경제", "экономика", "ekonomi"],
+  Finance: ["finance", "bank", "stock", "invest", "bourse", "金融", "금융", "финанс"],
+  "Real Estate": ["real estate", "housing", "property", "immobilier", "不動産", "房产", "부동산"],
+  "International Trade": ["trade", "tariff", "export", "import", "commerce extérieur", "贸易", "무역"],
+  Startups: ["startup", "venture", "founder", "incubator", "スタートアップ", "스타트업"],
+  "Engineering - IT": ["tech", "engineering", "software", "chip", "cyber", "numérique", "科技", "技術", "工程", "기술"],
+  Science: ["science", "research", "laboratory", "physics", "biology", "科学", "科学", "과학", "наука"],
+  Space: ["space", "nasa", "astronaut", "orbit", "rocket", "satellite", "宇宙", "航天", "우주", "космос"],
+  Environment: ["climate", "environment", "carbon", "wildlife", "climat", "气候", "環境", "환경"],
+  Weather: ["weather", "storm", "forecast", "météo", "天気", "天气", "날씨"],
+  Automotive: ["auto", "car", "vehicle", "ev", "自動車", "汽车", "자동차"],
+  Sports: ["sport", "football", "match", "olympic", "足球", "スポーツ", "스포츠", "спорт"],
+  Entertainment: ["celebrity", "hollywood", "movie", "entertainment", "célébrité", "娱乐", "연예"],
+  Gaming: ["gaming", "video game", "esport", "ゲーム", "电竞", "게임"],
+  Health: ["health", "hospital", "vaccine", "disease", "santé", "健康", "건강", "здоров"],
+  Culture: ["culture", "music", "festival", "heritage", "文化", "문화", "культура", "kültür"],
+  Fashion: ["fashion", "runway", "couture", "mode", "时尚", "ファッション", "패션"],
+  Food: ["food", "restaurant", "recipe", "cuisine", "食品", "美食", "음식", "еда"],
+  Travel: ["travel", "tourism", "voyage", "旅行", "旅游", "여행", "туризм"],
+  Education: ["education", "school", "university", "étudiant", "教育", "学校", "교육"],
+  History: ["history", "historical", "heritage", "ancient", "histoire", "历史", "歴史", "역사", "история"],
+  Art: ["art", "museum", "gallery", "painting", "艺术", "芸術", "미술", "искусств"],
+  Design: ["design", "designer", "ux", "graphic design", "设计", "デザイン", "디자인"],
+  Architecture: ["architecture", "architect", "building design", "建築", "建筑", "건축"],
+  "Human Rights": ["human rights", "rights", "freedom", "droits humains", "人权", "人権", "인권"],
 };
 
 export function decodeEntities(value) {
@@ -85,17 +90,37 @@ export function isSafeHttpUrl(raw) {
 const ISO_TO_LANG = {
   en: "English",
   fr: "Français",
-  zh: "中文",
+  zh: "Simplified Chinese",
+  "zh-cn": "Simplified Chinese",
+  "zh-hans": "Simplified Chinese",
+  "zh-tw": "Traditional Chinese",
+  "zh-hk": "Traditional Chinese",
+  "zh-hant": "Traditional Chinese",
   es: "Español",
   ja: "日本語",
   de: "Deutsch",
   it: "Italiano",
   pt: "Português",
-  cmn: "中文",
+  tr: "Turkish",
+  vi: "Vietnamese",
+  ru: "Russian",
+  ko: "Korean",
+  cmn: "Simplified Chinese",
 };
 
+const SUPPORTED_LANGS = new Set([
+  "en", "fr", "es", "de", "it", "pt", "zh", "zh-cn", "zh-tw", "ja", "tr", "vi", "ru", "ko",
+]);
+
+/** Traditional-leaning Han characters often absent from Simplified text. */
+const TRAD_MARKERS = /[國語臺灣門東車來時長馬魚鳥龍麼為這說過還會開關風發經條見從對體個們時後開關]/u;
+/** Simplified-leaning Han characters often absent from Traditional text. */
+const SIMP_MARKERS = /[国语台湾门东车来时长马鱼鸟龙么为这说过还会开关风发经条见从对体个们时后]/u;
+
 export function languageFromCode(code) {
-  const base = String(code || "").toLowerCase().split("-")[0];
+  const raw = String(code || "").toLowerCase();
+  if (ISO_TO_LANG[raw]) return ISO_TO_LANG[raw];
+  const base = raw.split("-")[0];
   return ISO_TO_LANG[base] || "";
 }
 
@@ -106,11 +131,17 @@ export function detectLanguage(text, fallbackLang) {
     return "ar";
   }
   if (/[\u3040-\u30ff]/.test(sample)) return "ja";
-  if (/[\u4e00-\u9fff]/.test(sample) && !/[\u3040-\u30ff]/.test(sample)) return "zh";
+  if (/[\uAC00-\uD7AF]/.test(sample)) return "ko";
   if (/[\u0400-\u04FF]/.test(sample)) return "ru";
+  if (/[\u4e00-\u9fff]/.test(sample) && !/[\u3040-\u30ff]/.test(sample)) {
+    const trad = (sample.match(TRAD_MARKERS) || []).length;
+    const simp = (sample.match(SIMP_MARKERS) || []).length;
+    if (trad > simp + 1) return "zh-tw";
+    if (simp > trad + 1) return "zh-cn";
+    return "zh";
+  }
   if (/[\u0E00-\u0E7F]/.test(sample)) return "th";
   if (/[\u0900-\u097F]/.test(sample)) return "hi";
-  if (/[\uAC00-\uD7AF]/.test(sample)) return "ko";
   return fallbackLang;
 }
 
@@ -125,6 +156,10 @@ const FRANC_TO_LANG = {
   jpn: "ja",
   arb: "ar",
   ara: "ar",
+  tur: "tr",
+  vie: "vi",
+  rus: "ru",
+  kor: "ko",
 };
 
 /**
@@ -137,7 +172,8 @@ export function matchesExpectedLanguage(text, expectedLang, francGuess) {
   const expected = String(expectedLang || "").toLowerCase().split("-")[0];
   const resolved = resolveLanguageCode(sample, francGuess);
   if (!resolved) return false;
-  return resolved === expected;
+  const resolvedBase = resolved.split("-")[0];
+  return resolvedBase === expected || resolved === String(expectedLang || "").toLowerCase();
 }
 
 /**
@@ -148,25 +184,37 @@ export function resolveLanguageCode(text, francGuess, fallbackLang = "") {
   const sample = String(text || "").trim();
   if (!sample) return "";
   const script = detectLanguage(sample, "");
-  if (script === "ar" || script === "ru" || script === "th" || script === "hi" || script === "ko") {
+  if (script === "ar" || script === "th" || script === "hi") {
     return "";
   }
-  if (script === "ja" || script === "zh") return script;
+  if (script === "ja" || script === "ru" || script === "ko") return script;
+  if (script === "zh" || script === "zh-cn" || script === "zh-tw") return script;
 
   const guess = francGuess && francGuess !== "und" ? FRANC_TO_LANG[francGuess] || "" : "";
   if (guess === "ar") return "";
-  if (["en", "fr", "es", "de", "it", "pt", "zh", "ja"].includes(guess)) return guess;
+  if (["en", "fr", "es", "de", "it", "pt", "zh", "ja", "tr", "vi", "ru", "ko"].includes(guess)) {
+    return guess;
+  }
 
-  const fallback = String(fallbackLang || "").toLowerCase().split("-")[0];
-  if (["en", "fr", "es", "de", "it", "pt", "zh", "ja"].includes(fallback)) {
-    // Only trust Latin fallbacks when the text is mostly Latin letters.
-    if (["zh", "ja"].includes(fallback)) return "";
+  const fallbackRaw = String(fallbackLang || "").toLowerCase();
+  const fallback = fallbackRaw.split("-")[0];
+  if (SUPPORTED_LANGS.has(fallbackRaw) || SUPPORTED_LANGS.has(fallback)) {
+    if (["zh", "ja", "ru", "ko"].includes(fallback)) {
+      // Script languages need matching script; Latin fallbacks need Latin text.
+      if (fallback === "zh" && /[\u4e00-\u9fff]/.test(sample)) {
+        return fallbackRaw.startsWith("zh-tw") || fallbackRaw === "zh-hant" ? "zh-tw" : "zh-cn";
+      }
+      if (fallback === "ja" && (/[\u3040-\u30ff]/.test(sample) || /[\u4e00-\u9fff]/.test(sample))) return "ja";
+      if (fallback === "ru" && /[\u0400-\u04FF]/.test(sample)) return "ru";
+      if (fallback === "ko" && /[\uAC00-\uD7AF]/.test(sample)) return "ko";
+      return "";
+    }
     const letters = sample.replace(/[^\p{L}]/gu, "");
     if (letters.length >= 8) {
       const latin = (letters.match(/\p{Script=Latin}/gu) || []).length;
       if (latin / letters.length < 0.7) return "";
     }
-    return fallback;
+    return fallbackRaw.includes("-") ? fallbackRaw : fallback;
   }
   return "";
 }
@@ -177,7 +225,7 @@ export function languageNameFromCode(code) {
 
 function hintHit(hay, hint) {
   const needle = hint.toLowerCase();
-  const latin = /^[\p{L}\p{N}]+$/u.test(needle) && !/[\u4e00-\u9fff\u3040-\u30ff]/.test(needle);
+  const latin = /^[\p{L}\p{N}]+$/u.test(needle) && !/[\u4e00-\u9fff\u3040-\u30ff\uAC00-\uD7AF\u0400-\u04FF]/.test(needle);
   if (latin && needle.length <= 5) {
     const escaped = needle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     return new RegExp(`(^|[^\\p{L}\\p{N}])${escaped}([^\\p{L}\\p{N}]|$)`, "u").test(hay);
@@ -207,6 +255,12 @@ function tokenize(text) {
     const grams = [];
     for (let i = 0; i < chars.length - 1; i += 1) grams.push(chars.slice(i, i + 2));
     return grams;
+  }
+  if (/[\uAC00-\uD7AF]/.test(raw)) {
+    return raw
+      .replace(/[^\uAC00-\uD7AF]+/g, " ")
+      .split(/\s+/)
+      .filter((w) => w.length >= 1);
   }
   return raw
     .toLowerCase()

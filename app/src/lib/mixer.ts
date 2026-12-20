@@ -188,3 +188,82 @@ export function selectFeed(
   const globalCap = Math.max(perLangQuota, Math.ceil(pageSize / Math.max(4, activeLangs.length + 1)));
   return diversifyPublishers(capPerSource(mixed, globalCap));
 }
+
+/** Target listed Shorts depth: up to `perCell` videos per language × topic. */
+export const WATCH_PER_LANGUAGE_TOPIC = 20;
+
+/**
+ * Watch feed mixer: fill up to 20 cards for each active language × topic cell,
+ * then round-robin so languages and topics stay balanced in the listed grid.
+ */
+export function selectVideoFeed(
+  catalog: FeedItem[],
+  languages: string[],
+  topics: string[],
+  disliked: Set<string>,
+  topicsByLanguage: Record<string, string[]> = {},
+  perCell = WATCH_PER_LANGUAGE_TOPIC,
+): FeedItem[] {
+  const ranked = catalog
+    .filter((item) => item.type === "video")
+    .filter((item) => languages.length === 0 || languages.includes(item.language))
+    .filter((item) => !disliked.has(item.id))
+    .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
+
+  const activeLangs =
+    languages.length > 0 ? languages : [...new Set(ranked.map((item) => item.language))];
+
+  type CellKey = string;
+  const cells = new Map<CellKey, FeedItem[]>();
+  const cellOrder: CellKey[] = [];
+  const usedIds = new Set<string>();
+
+  for (const lang of activeLangs) {
+    const specific = topicsByLanguage[lang] ?? [];
+    const wantedTopics =
+      specific.length > 0 || topics.length > 0
+        ? [...new Set([...topics, ...specific])]
+        : [];
+    const inLang = ranked.filter((item) => item.language === lang);
+    const topicList =
+      wantedTopics.length > 0
+        ? wantedTopics
+        : [...new Set(inLang.map((item) => item.topic).filter(Boolean))];
+
+    for (const topic of topicList) {
+      const key = `${lang}::${topic}`;
+      const bucket: FeedItem[] = [];
+      for (const item of inLang) {
+        if (bucket.length >= perCell) break;
+        if (usedIds.has(item.id)) continue;
+        const pick = languagePick(item, topics, specific);
+        if (!pick) continue;
+        const tags = new Set([item.topic, ...(item.topics ?? []), pick.topic]);
+        if (!tags.has(topic) && matchedSelectedTopics(item, [topic]).length === 0) continue;
+        bucket.push({ ...item, topic });
+        usedIds.add(item.id);
+      }
+      if (bucket.length === 0) continue;
+      cells.set(key, diversifyWithinLanguage(bucket));
+      cellOrder.push(key);
+    }
+  }
+
+  if (cellOrder.length === 0) {
+    // Fall back to language-balanced page when topic cells are empty.
+    return selectFeed(catalog, languages, topics, disliked, Math.max(perCell, 24), topicsByLanguage);
+  }
+
+  const queues = cellOrder.map((key) => [...(cells.get(key) ?? [])]);
+  const mixed: FeedItem[] = [];
+  let progressed = true;
+  while (progressed) {
+    progressed = false;
+    for (const queue of queues) {
+      if (queue.length === 0) continue;
+      mixed.push(queue.shift()!);
+      progressed = true;
+    }
+  }
+  return diversifyPublishers(mixed);
+}

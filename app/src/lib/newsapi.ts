@@ -12,9 +12,15 @@ const CACHE_TTL_MS = 15 * 60 * 1000;
 export const LANGUAGE_TO_ISO1: Record<string, string> = {
   English: "en",
   Français: "fr",
+  "Simplified Chinese": "zh",
+  "Traditional Chinese": "zh",
   中文: "zh",
   Español: "es",
-  // NewsAPI.org free/developer language list does not include Japanese.
+  Deutsch: "de",
+  Italiano: "it",
+  Português: "pt",
+  Russian: "ru",
+  // NewsAPI.org free/developer language list does not include Japanese, Korean, Turkish, or Vietnamese.
 };
 
 export type NewsFetchStatus =
