@@ -11,14 +11,20 @@
     "start": "node server.mjs",
     "lint": "oxlint",
     "preview": "vite preview",
-    "cap:sync": "npm run build && npx cap sync android",
-    "android:build": "npm run cap:sync && cd android && ./gradlew assembleDebug",
-    "android:open": "npx cap open android"
+    "cap:sync": "npm run build && npx cap sync",
+    "cap:sync:android": "npm run build && npx cap sync android",
+    "cap:sync:ios": "npm run build && npx cap sync ios",
+    "android:build": "npm run cap:sync:android && cd android && ./gradlew assembleDebug",
+    "android:open": "npx cap open android",
+    "ios:prepare": "bash scripts/prepare-ios-testflight.sh",
+    "ios:open": "npx cap open ios"
   },
   "dependencies": {
     "@capacitor/android": "^8.6.3",
     "@capacitor/cli": "^8.6.3",
     "@capacitor/core": "^8.6.3",
+    "@capacitor/ios": "^8.6.3",
+    "@capacitor/ios": "^8.7.1",
     "@capacitor/splash-screen": "^8.0.2",
     "@capacitor/status-bar": "^8.0.4",
     "@huggingface/transformers": "^4.3.2",
