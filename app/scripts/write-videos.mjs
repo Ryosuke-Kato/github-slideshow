@@ -15,8 +15,8 @@ import {
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CONCURRENCY = 6;
 /** Atom feeds only expose ~15 Shorts; Innertube Shorts tab fills toward the KPI. */
-const INNERTUBE_PAGES = 2;
-const PER_CHANNEL_CAP = 36;
+const INNERTUBE_PAGES = 3;
+const PER_CHANNEL_CAP = 48;
 const YT_CLIENT = {
   clientName: "WEB",
   clientVersion: "2.20241201.00.00",
