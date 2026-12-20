@@ -89,14 +89,18 @@ for (const lang of LANGUAGES) {
 }
 
 let ok = 0;
+let empty = 0;
 for (const lang of LANGUAGES) {
   for (const topic of TOPICS) {
-    if (cell(lang, topic) >= KPI) ok += 1;
+    const n = cell(lang, topic);
+    if (n >= KPI) ok += 1;
+    if (n === 0) empty += 1;
   }
 }
 const total = LANGUAGES.length * TOPICS.length;
 console.log(
-  `watch KPI: ${ok}/${total} cells ≥${KPI}; catalog ${items.length}; English 28/28 Politics ${LANGUAGES.length}/${LANGUAGES.length}`,
+  `watch KPI: ${ok}/${total} cells ≥${KPI}; empty ${empty}; catalog ${items.length}; English 28/28 Politics ${LANGUAGES.length}/${LANGUAGES.length}`,
 );
-assert.ok(ok >= 100, `expected broad KPI coverage, got ${ok}/${total}`);
+assert.equal(empty, 0, `expected no empty language×topic cells, got ${empty}`);
+assert.ok(ok >= 200, `expected broad KPI coverage, got ${ok}/${total}`);
 console.log("watch KPI ok");

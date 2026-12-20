@@ -1,5 +1,13 @@
 [
   {
+    "id": "amnesty-de",
+    "publisher": "Amnesty Deutschland",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Human Rights",
+    "channelId": "UC5jDXV8yNFtmJZE_Yo4AFlw"
+  },
+  {
     "id": "ams-de",
     "channelId": "UCLINPbYQ9sy6qc-TqtBeVnw",
     "publisher": "Auto Motor und Sport",
@@ -24,12 +32,28 @@
     "defaultTopic": "Engineering - IT"
   },
   {
+    "id": "de-startup2",
+    "publisher": "Startbase",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Startups",
+    "channelId": "UC1xtLeN7klXuoWd_GyZmjSw"
+  },
+  {
     "id": "dw-de",
     "channelId": "UCMIgOXM2JEQ2Pv2d0_PVfcg",
     "publisher": "DW Deutsch",
     "language": "Deutsch",
     "lang": "de",
     "defaultTopic": "Politics"
+  },
+  {
+    "id": "esa-de",
+    "channelId": "UCIBaDdAbGlFDeS33shmlD0A",
+    "publisher": "European Space Agency",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Space"
   },
   {
     "id": "fitbook-de",
@@ -72,6 +96,14 @@
     "channelId": "UCMpW4tdyZUid2Ka9_FuDDhQ"
   },
   {
+    "id": "immowelt-de",
+    "publisher": "immowelt",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Real Estate",
+    "channelId": "UCESIflNZ-y82b4WA71UDPUg"
+  },
+  {
     "id": "mdr-de",
     "channelId": "UCZOM0CqaJ5njZB_O-RyQSsw",
     "publisher": "MDR",
@@ -102,6 +134,22 @@
     "language": "Deutsch",
     "lang": "de",
     "defaultTopic": "Entertainment"
+  },
+  {
+    "id": "schoener-de",
+    "channelId": "UCPwdqXCj2tKe7vVZLeK5ZRg",
+    "publisher": "SCHÖNER WOHNEN",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Design"
+  },
+  {
+    "id": "schoener-farbe-de",
+    "channelId": "UCFnv5LQQ4Bdp8f2GiptXU-w",
+    "publisher": "SCHÖNER WOHNEN-Farbe",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Design"
   },
   {
     "id": "skysport-de",
@@ -152,6 +200,14 @@
     "defaultTopic": "History"
   },
   {
+    "id": "travel-de",
+    "publisher": "Reisereporter",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Travel",
+    "channelId": "UCTDx_dgWfP8fSTW8x_rNpsw"
+  },
+  {
     "id": "vogue-de",
     "channelId": "UCtvF7FkfMKxpLNERHugrngQ",
     "publisher": "VOGUE Germany",
@@ -192,6 +248,30 @@
     "defaultTopic": "Weather"
   },
   {
+    "id": "wetter-de2",
+    "publisher": "wetter.com",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Weather",
+    "channelId": "UCb5Dm1wPIb5A5Q-ypqowInA"
+  },
+  {
+    "id": "wion-de-arch",
+    "channelId": "UC_gUM8rL-Lrg6O3adPW9K1g",
+    "publisher": "WION",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Architecture"
+  },
+  {
+    "id": "wwf-de",
+    "publisher": "WWF Deutschland",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Environment",
+    "channelId": "UCB7ltQygyFHjYs-AyeVv3Qw"
+  },
+  {
     "id": "zdf",
     "channelId": "UCDw0K7K658-ztRuCn2mn0Kw",
     "publisher": "ZDFheute",
@@ -216,6 +296,14 @@
     "defaultTopic": "Politics"
   },
   {
+    "id": "accuweather-en",
+    "publisher": "AccuWeather",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Weather",
+    "channelId": "UCuYqi3hOfz6-3Hdp6tEJjAg"
+  },
+  {
     "id": "aljazeera",
     "channelId": "UCNye-wNBqNL5ZzHSJj3l8Bg",
     "publisher": "Al Jazeera English",
@@ -230,6 +318,14 @@
     "language": "English",
     "lang": "en",
     "defaultTopic": "Law"
+  },
+  {
+    "id": "archdaily-en",
+    "publisher": "ArchDaily",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Architecture",
+    "channelId": "UC3r_kdJocuqtDYb2GgM42Ng"
   },
   {
     "id": "archdigest",
@@ -344,6 +440,22 @@
     "defaultTopic": "Real Estate"
   },
   {
+    "id": "designboom-en",
+    "publisher": "designboom",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Design",
+    "channelId": "UCv6JHGYnS74viHnZ-6zR2Jg"
+  },
+  {
+    "id": "dezeen-en",
+    "publisher": "Dezeen",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Design",
+    "channelId": "UCsWG9ANbrmgR0z-eFk_A3YQ"
+  },
+  {
     "id": "dw-documentary",
     "channelId": "UCW39zufHfsuGgpLviKh297Q",
     "publisher": "DW Documentary",
@@ -446,6 +558,14 @@
     "language": "English",
     "lang": "en",
     "defaultTopic": "Travel"
+  },
+  {
+    "id": "moma-en",
+    "publisher": "MoMA",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Art",
+    "channelId": "UC9CswYtb5rL31CHwyVoyJvQ"
   },
   {
     "id": "motortrend",
@@ -568,6 +688,14 @@
     "defaultTopic": "Education"
   },
   {
+    "id": "tate-en",
+    "publisher": "Tate",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Art",
+    "channelId": "UC2isDei-lrNSrgGYE4Np3PA"
+  },
+  {
     "id": "techcrunch",
     "channelId": "UCCjyq_K1Xwfg8Lndy7lKMpA",
     "publisher": "TechCrunch",
@@ -582,6 +710,22 @@
     "language": "English",
     "lang": "en",
     "defaultTopic": "Culture"
+  },
+  {
+    "id": "thedesignnetwork-en",
+    "publisher": "The Design Network",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Design",
+    "channelId": "UCCAXmbrNQ0DkomtvgDiM2zw"
+  },
+  {
+    "id": "topgear-en",
+    "publisher": "Top Gear",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Automotive",
+    "channelId": "UCjOl2AUblVmg2rA_cRgZkFg"
   },
   {
     "id": "variety-en",
@@ -672,6 +816,14 @@
     "defaultTopic": "Business"
   },
   {
+    "id": "auto-es",
+    "publisher": "Auto Bild España",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Automotive",
+    "channelId": "UC2leQFEeBEoVOnXiazHgxjQ"
+  },
+  {
     "id": "bbc-mundo",
     "channelId": "UCUBIrDsIVzRpKsClMlSlTpQ",
     "publisher": "BBC News Mundo",
@@ -736,6 +888,38 @@
     "defaultTopic": "International Trade"
   },
   {
+    "id": "history-es",
+    "publisher": "Historia Secreta",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "History",
+    "channelId": "UCpVCxYC2osizgHMsR8FYRaQ"
+  },
+  {
+    "id": "idealista-design-es",
+    "channelId": "UCyS_CSxdmF4ng3wRv4Y839w",
+    "publisher": "idealista",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Design"
+  },
+  {
+    "id": "idealista-news-es",
+    "publisher": "idealista news",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Real Estate",
+    "channelId": "UCsLuj6X_0pRuMvaUrevW2yQ"
+  },
+  {
+    "id": "ign-es",
+    "publisher": "IGN España",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Gaming",
+    "channelId": "UCh-vUXb6yAa0urKEgI1p2WA"
+  },
+  {
     "id": "lasexta",
     "channelId": "UCCJs5mITIqxqJGeFjt9N1Mg",
     "publisher": "laSexta Noticias",
@@ -750,6 +934,14 @@
     "language": "Español",
     "lang": "es",
     "defaultTopic": "Culture"
+  },
+  {
+    "id": "law-es",
+    "publisher": "Noticias Jurídicas",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Law",
+    "channelId": "UC2bjtFGMVClcav-SsrjdENA"
   },
   {
     "id": "marca-es",
@@ -800,12 +992,52 @@
     "defaultTopic": "Politics"
   },
   {
+    "id": "vogue-es-fashion",
+    "channelId": "UCsuszFvxLDmIURtW7NOf92Q",
+    "publisher": "Vogue España",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Fashion"
+  },
+  {
+    "id": "ad-fr-arch2",
+    "channelId": "UCaM4SBdpAEsFkZ2_JB3MU9A",
+    "publisher": "AD Magazine",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Architecture"
+  },
+  {
+    "id": "ademe-fr",
+    "publisher": "ADEME",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Environment",
+    "channelId": "UCBYoReK1vXF7WMbgT4KVgmQ"
+  },
+  {
+    "id": "amnesty-fr",
+    "publisher": "Amnesty France",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Human Rights",
+    "channelId": "UCk5a0Au3Lx883HBIaAMEzpw"
+  },
+  {
     "id": "arte-fr",
     "channelId": "UCHGMBrXUzClgjEzBMei-Jdw",
     "publisher": "ARTE",
     "language": "Français",
     "lang": "fr",
     "defaultTopic": "Art"
+  },
+  {
+    "id": "auto-fr2",
+    "channelId": "UCfqFT4NWPrzpw37-v3BrzKg",
+    "publisher": "L'Automobile Magazine",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Automotive"
   },
   {
     "id": "bfm-fr",
@@ -832,12 +1064,28 @@
     "defaultTopic": "Culture"
   },
   {
+    "id": "business-france-fr",
+    "publisher": "Business France",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "International Trade",
+    "channelId": "UCaihFxAkHHYL0X4uhb1iiNQ"
+  },
+  {
     "id": "canal-sport-fr",
     "channelId": "UCb4UAZwZqS4a35FrBcLlMXA",
     "publisher": "CANAL+ Sport",
     "language": "Français",
     "lang": "fr",
     "defaultTopic": "Sports"
+  },
+  {
+    "id": "capital-fr",
+    "channelId": "UCZzwjZPc6R_PbnDgFVMwlvQ",
+    "publisher": "Capital",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "International Trade"
   },
   {
     "id": "cgtn-fr",
@@ -848,12 +1096,28 @@
     "defaultTopic": "Politics"
   },
   {
+    "id": "cnes-fr-space",
+    "channelId": "UCOixknKUV8AaCA5uaaBY0Bw",
+    "publisher": "CNES",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Space"
+  },
+  {
     "id": "cuisine-actuelle-fr",
     "channelId": "UCs6Xm9ZtNLh154H6NMfD0ZA",
     "publisher": "Cuisine Actuelle",
     "language": "Français",
     "lang": "fr",
     "defaultTopic": "Food"
+  },
+  {
+    "id": "deco-fr",
+    "publisher": "Côté Maison",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Design",
+    "channelId": "UCye6eIu4FTxJOiXxqnI3PcQ"
   },
   {
     "id": "esa-fr",
@@ -896,6 +1160,30 @@
     "defaultTopic": "Politics"
   },
   {
+    "id": "frenchweb-fr",
+    "publisher": "FrenchWeb",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Startups",
+    "channelId": "UC2inw6YjKtT3ACGmL8plfOg"
+  },
+  {
+    "id": "futura-fr",
+    "publisher": "Futura Sciences",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Science",
+    "channelId": "UC8xG8FJ6wYOmYczDF6ZZjLQ"
+  },
+  {
+    "id": "geo-fr",
+    "publisher": "GEO",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Travel",
+    "channelId": "UCwgkgzgjAQKtBTK4cc5c0Wg"
+  },
+  {
     "id": "hervecuisine-fr",
     "channelId": "UCgCEqjKOabA2_IvZ-agkQCQ",
     "publisher": "Hervé Cuisine",
@@ -904,12 +1192,28 @@
     "defaultTopic": "Food"
   },
   {
+    "id": "history-fr",
+    "publisher": "Cortex",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "History",
+    "channelId": "UCde8qcmJBoE3WEWtHR5SRyA"
+  },
+  {
     "id": "jeuxvideo-fr",
     "channelId": "UCmFZVBrnMSE2PhFqoSzKqkg",
     "publisher": "jeuxvideo.com",
     "language": "Français",
     "lang": "fr",
     "defaultTopic": "Gaming"
+  },
+  {
+    "id": "juritravail-fr",
+    "publisher": "Juritravail",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Law",
+    "channelId": "UCQeZe8rdMJy3qwV_mmbDEdQ"
   },
   {
     "id": "konbini-alt-fr",
@@ -942,6 +1246,14 @@
     "language": "Français",
     "lang": "fr",
     "defaultTopic": "Politics"
+  },
+  {
+    "id": "lequartier-fr",
+    "channelId": "UCIogkaC9Y6sRbzcz04_66oA",
+    "publisher": "Le Quatrième Mur",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Architecture"
   },
   {
     "id": "lequipe-fr",
@@ -1008,6 +1320,22 @@
     "defaultTopic": "Business"
   },
   {
+    "id": "seloger-fr",
+    "publisher": "SeLoger",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Real Estate",
+    "channelId": "UCOeqwF7eegKwBQ37CwePlhw"
+  },
+  {
+    "id": "travel-fr",
+    "publisher": "Lonely Planet",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Travel",
+    "channelId": "UCIa8Imm3QGikd4zGCqTjmbQ"
+  },
+  {
     "id": "vogue-fr",
     "channelId": "UCli6Q1pd3DitknGEuMKnAVA",
     "publisher": "Vogue France",
@@ -1032,6 +1360,22 @@
     "channelId": "UCdogROUgzb7g_hNM_BVc2TA"
   },
   {
+    "id": "altro-it",
+    "channelId": "UCjy4pqGxuVJ0aBZD76Sl30A",
+    "publisher": "Scelta del prodotto",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Law"
+  },
+  {
+    "id": "amnesty-it",
+    "publisher": "Amnesty Italia",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Human Rights",
+    "channelId": "UCATQua5JWwwYp9txQvcOfyg"
+  },
+  {
     "id": "ansa",
     "channelId": "UC7dCZ28JQUZYno7TSlLKNoQ",
     "publisher": "ANSA",
@@ -1040,12 +1384,52 @@
     "defaultTopic": "Politics"
   },
   {
+    "id": "auto-it",
+    "publisher": "Quattroruote",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Automotive",
+    "channelId": "UC0FJa3dn4RUZqSx34kgfp6Q"
+  },
+  {
     "id": "cookaround-it",
     "channelId": "UC-oCQkwealZqdysnCSAgIuA",
     "publisher": "Cookaround",
     "language": "Italiano",
     "lang": "it",
     "defaultTopic": "Food"
+  },
+  {
+    "id": "domus-arch-it",
+    "publisher": "Domus Design",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Architecture",
+    "channelId": "UCCKpmyEaRxuEqTdxsj8Fy6g"
+  },
+  {
+    "id": "domus-it",
+    "channelId": "UCf4K8BA0RJihmVGUQZH2Ylg",
+    "publisher": "Domus",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Design"
+  },
+  {
+    "id": "edu-it",
+    "publisher": "MIUR",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Education",
+    "channelId": "UCI5MvxR3ndDQcdRDvv1_tRQ"
+  },
+  {
+    "id": "focus-it",
+    "publisher": "Focus",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Science",
+    "channelId": "UCcAff8iLU7m4FXeyta_fIbQ"
   },
   {
     "id": "gazzetta-it",
@@ -1064,6 +1448,22 @@
     "defaultTopic": "Fashion"
   },
   {
+    "id": "hist-it",
+    "channelId": "UCK5nqdvIHtjGEsCSR_eN4fQ",
+    "publisher": "Archivio Luce",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "History"
+  },
+  {
+    "id": "ign-it",
+    "publisher": "IGN Italia",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Gaming",
+    "channelId": "UCB1W45XXdvbbVBOhu7YweaA"
+  },
+  {
     "id": "ilsole-it",
     "publisher": "Il Sole 24 ORE",
     "language": "Italiano",
@@ -1072,12 +1472,36 @@
     "channelId": "UCCuZicOOisRgknWUSQArudg"
   },
   {
+    "id": "it-re2",
+    "publisher": "Idealista",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Real Estate",
+    "channelId": "UCtJJ6sKnyFcYRwI193dPJQQ"
+  },
+  {
     "id": "la7-it",
     "channelId": "UCYj2t05uU65UrlI1f0OGhlg",
     "publisher": "La7",
     "language": "Italiano",
     "lang": "it",
     "defaultTopic": "Culture"
+  },
+  {
+    "id": "legambiente-it",
+    "publisher": "Legambiente",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Environment",
+    "channelId": "UCDILgVRlAZo1kDgqZ2zG8CQ"
+  },
+  {
+    "id": "meteo-it",
+    "publisher": "ilMeteo",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Weather",
+    "channelId": "UC4nKycWaEfWUFNRdDKj2c_A"
   },
   {
     "id": "rainews",
@@ -1104,6 +1528,14 @@
     "defaultTopic": "Politics"
   },
   {
+    "id": "startup-it",
+    "publisher": "Startup Italia",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Startups",
+    "channelId": "UCqTCplZpER5OayI7oesIATg"
+  },
+  {
     "id": "vogue-it",
     "channelId": "UCjV4KvCCX8eFpNroQrSjZyA",
     "publisher": "Vogue Italia",
@@ -1126,6 +1558,22 @@
     "language": "Korean",
     "lang": "ko",
     "defaultTopic": "International Trade"
+  },
+  {
+    "id": "art-ko",
+    "publisher": "국립중앙박물관",
+    "language": "Korean",
+    "lang": "ko",
+    "defaultTopic": "Art",
+    "channelId": "UC7Pc7sflxGNdgh-ep_jlbEg"
+  },
+  {
+    "id": "auto-ko",
+    "channelId": "UCfcgDLazgMa1L92Kl3r9ZAA",
+    "publisher": "오토뷰",
+    "language": "Korean",
+    "lang": "ko",
+    "defaultTopic": "Automotive"
   },
   {
     "id": "bbc-korea",
@@ -1160,6 +1608,14 @@
     "defaultTopic": "Health"
   },
   {
+    "id": "hr-ko",
+    "publisher": "국제앰네스티",
+    "language": "Korean",
+    "lang": "ko",
+    "defaultTopic": "Human Rights",
+    "channelId": "UC1QbQ1Fhe_jL7mUgHjsrHPw"
+  },
+  {
     "id": "jtbc",
     "channelId": "UCsU-I-vHLiaMfV_ceaYz5rQ",
     "publisher": "JTBC News",
@@ -1174,6 +1630,14 @@
     "lang": "ko",
     "defaultTopic": "Space",
     "channelId": "UCTuXKEw5R3Qz0b53_Ushm9Q"
+  },
+  {
+    "id": "ko-design",
+    "publisher": "리빙센스",
+    "language": "Korean",
+    "lang": "ko",
+    "defaultTopic": "Design",
+    "channelId": "UCC4QI3FIGJV55eSDncjCm4w"
   },
   {
     "id": "korean-englishman-ko",
@@ -1208,6 +1672,14 @@
     "defaultTopic": "Sports"
   },
   {
+    "id": "ruli-ko2",
+    "channelId": "UCI_M__ZG4M2hfdAGg2IYHpA",
+    "publisher": "루리웹",
+    "language": "Korean",
+    "lang": "ko",
+    "defaultTopic": "Gaming"
+  },
+  {
     "id": "sbs",
     "channelId": "UCkinYTS9IHqOEwR1Sze2JTw",
     "publisher": "SBS 뉴스",
@@ -1222,6 +1694,30 @@
     "language": "Korean",
     "lang": "ko",
     "defaultTopic": "Business"
+  },
+  {
+    "id": "space-ko-arch",
+    "channelId": "UCWPlj7nCdID0ZBPYunoMovg",
+    "publisher": "SPACE Magazine",
+    "language": "Korean",
+    "lang": "ko",
+    "defaultTopic": "Architecture"
+  },
+  {
+    "id": "space-ko2",
+    "channelId": "UC1wjdW8A3HSQMoQeu79-yLw",
+    "publisher": "KARI TV",
+    "language": "Korean",
+    "lang": "ko",
+    "defaultTopic": "Space"
+  },
+  {
+    "id": "spacegrp-ko",
+    "channelId": "UCZ2Z2Mzo7OxtC47g9E2eqZw",
+    "publisher": "SPACE Group",
+    "language": "Korean",
+    "lang": "ko",
+    "defaultTopic": "Architecture"
   },
   {
     "id": "spotv-ko",
@@ -1240,12 +1736,36 @@
     "defaultTopic": "Economy"
   },
   {
+    "id": "travel-ko",
+    "publisher": "한국관광공사",
+    "language": "Korean",
+    "lang": "ko",
+    "defaultTopic": "Travel",
+    "channelId": "UChhOtjq-3QyyLmP2jv9amrg"
+  },
+  {
+    "id": "venturesquare-ko",
+    "publisher": "벤처스퀘어",
+    "language": "Korean",
+    "lang": "ko",
+    "defaultTopic": "Startups",
+    "channelId": "UCcRVAUdvV760fBT6uvHEL1g"
+  },
+  {
     "id": "vogue-kr",
     "publisher": "Vogue Korea",
     "language": "Korean",
     "lang": "ko",
     "defaultTopic": "Fashion",
     "channelId": "UC2DHU9RPlx9DpY0pMfL7jBg"
+  },
+  {
+    "id": "weather-ko",
+    "publisher": "기상청",
+    "language": "Korean",
+    "lang": "ko",
+    "defaultTopic": "Weather",
+    "channelId": "UCCH_1SVTb4BaXMAbLf5n1kQ"
   },
   {
     "id": "ytn",
@@ -1256,12 +1776,44 @@
     "defaultTopic": "Politics"
   },
   {
+    "id": "zigbang-ko",
+    "publisher": "직방",
+    "language": "Korean",
+    "lang": "ko",
+    "defaultTopic": "Real Estate",
+    "channelId": "UC43WtMQV9PYRLQQJci_99mw"
+  },
+  {
+    "id": "ad-pt-design",
+    "publisher": "AD Brasil",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Design",
+    "channelId": "UCj-51YZ9Q5JZ8ls0pvPd2zA"
+  },
+  {
+    "id": "aeb-pt",
+    "channelId": "UCjb-j8q4-_GVptZ3jbIV2Rg",
+    "publisher": "AEB",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Space"
+  },
+  {
     "id": "canaltech-pt",
     "channelId": "UC_bXJnsgwOqEPA_-6N6faKw",
     "publisher": "Canaltech",
     "language": "Português",
     "lang": "pt",
     "defaultTopic": "Engineering - IT"
+  },
+  {
+    "id": "climatempo-pt",
+    "publisher": "Climatempo",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Weather",
+    "channelId": "UC6ozjPR4vgS0lGmj4FLC5QA"
   },
   {
     "id": "cnn-brasil",
@@ -1288,6 +1840,14 @@
     "channelId": "UCauE-yGwb8bJ55BswgrGxAg"
   },
   {
+    "id": "ge-pt",
+    "channelId": "UCgCKagVhzGnZcuP9bSMgMCg",
+    "publisher": "ge",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Sports"
+  },
+  {
     "id": "globonews",
     "channelId": "UCp6RRaz93Pt2xYZoEye_rLA",
     "publisher": "GloboNews",
@@ -1296,12 +1856,36 @@
     "defaultTopic": "Politics"
   },
   {
+    "id": "hist-pt",
+    "channelId": "UCWPpeeDOykyH5ducPITCDPw",
+    "publisher": "RTP",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "History"
+  },
+  {
+    "id": "ign-pt",
+    "publisher": "IGN Brasil",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Gaming",
+    "channelId": "UCfg4PAgKIurlvYJRhhukv_g"
+  },
+  {
     "id": "jovem-pan",
     "channelId": "UCP391YRAjSOdM_bwievgaZA",
     "publisher": "Jovem Pan News",
     "language": "Português",
     "lang": "pt",
     "defaultTopic": "Politics"
+  },
+  {
+    "id": "pt-travel2",
+    "publisher": "Visit Portugal",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Travel",
+    "channelId": "UC5D1TiKg5e0Q2FDzlBk2mdA"
   },
   {
     "id": "rtp",
@@ -1326,6 +1910,22 @@
     "language": "Português",
     "lang": "pt",
     "defaultTopic": "Politics"
+  },
+  {
+    "id": "sportv-pt",
+    "channelId": "UCIggrZJ_r06kWoU2C8cYz_A",
+    "publisher": "SporTV 4K",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Sports"
+  },
+  {
+    "id": "superinteressante-pt",
+    "publisher": "Superinteressante",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Science",
+    "channelId": "UCVVIVc6DfU8uWJ60vk8iKpQ"
   },
   {
     "id": "tastemade-pt",
@@ -1368,6 +1968,46 @@
     "defaultTopic": "Fashion"
   },
   {
+    "id": "wwf-pt",
+    "publisher": "WWF Brasil",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Environment",
+    "channelId": "UCjrZMC7HpQt12bDJkunJIFg"
+  },
+  {
+    "id": "zap-pt",
+    "publisher": "ZAP Imóveis",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Real Estate",
+    "channelId": "UC08Re-CPnrg2vWWWAL015lw"
+  },
+  {
+    "id": "ad-ru-design",
+    "channelId": "UC9vQwn_hcJj61YwCvgdeekw",
+    "publisher": "AD Россия",
+    "language": "Russian",
+    "lang": "ru",
+    "defaultTopic": "Design"
+  },
+  {
+    "id": "afisha-ru",
+    "publisher": "Афиша",
+    "language": "Russian",
+    "lang": "ru",
+    "defaultTopic": "Travel",
+    "channelId": "UCUVHBFQPESSckeAQYzvvYrA"
+  },
+  {
+    "id": "auto-ru",
+    "publisher": "Автоновости",
+    "language": "Russian",
+    "lang": "ru",
+    "defaultTopic": "Automotive",
+    "channelId": "UCxzOuySO6V_EfFilGnlBnDA"
+  },
+  {
     "id": "bbc-ru",
     "channelId": "UC8zQiuT0m1TELequJ5sp5zw",
     "publisher": "BBC News русская служба",
@@ -1392,6 +2032,14 @@
     "defaultTopic": "Sports"
   },
   {
+    "id": "cian-ru",
+    "publisher": "ЦИАН",
+    "language": "Russian",
+    "lang": "ru",
+    "defaultTopic": "Real Estate",
+    "channelId": "UC2d0Hil2qYI3w32yefwxKwA"
+  },
+  {
     "id": "dw-ru",
     "channelId": "UCXoAjrdHFa2hEL3Ug8REC1w",
     "publisher": "DW на русском",
@@ -1400,12 +2048,84 @@
     "defaultTopic": "Politics"
   },
   {
+    "id": "edu-ru",
+    "publisher": "Просвещение",
+    "language": "Russian",
+    "lang": "ru",
+    "defaultTopic": "Education",
+    "channelId": "UCTzoVdT9UxJeaDLxvQs8NLQ"
+  },
+  {
+    "id": "ent-ru2",
+    "channelId": "UC4tlrTXCBw6NPZ9nCA3_s9w",
+    "publisher": "Кинопоиск",
+    "language": "Russian",
+    "lang": "ru",
+    "defaultTopic": "Entertainment"
+  },
+  {
+    "id": "env-ru",
+    "channelId": "UCJj_ZBq-C3Xnt_w6gdqdrmg",
+    "publisher": "Природа ТВ",
+    "language": "Russian",
+    "lang": "ru",
+    "defaultTopic": "Environment"
+  },
+  {
+    "id": "game-ru",
+    "publisher": "DTF",
+    "language": "Russian",
+    "lang": "ru",
+    "defaultTopic": "Gaming",
+    "channelId": "UC5kALJuMqM1dD2vA3_x8zeg"
+  },
+  {
+    "id": "habr-ru",
+    "publisher": "Хабр",
+    "language": "Russian",
+    "lang": "ru",
+    "defaultTopic": "Engineering - IT",
+    "channelId": "UCd_sTwKqVrweTt4oAKY5y4w"
+  },
+  {
+    "id": "hermitage-ru2",
+    "channelId": "UCEN7KQNE6X44yysQQcY6nhw",
+    "publisher": "Эрмитаж",
+    "language": "Russian",
+    "lang": "ru",
+    "defaultTopic": "Art"
+  },
+  {
+    "id": "hr-ru",
+    "publisher": "Мемориал",
+    "language": "Russian",
+    "lang": "ru",
+    "defaultTopic": "Human Rights",
+    "channelId": "UC6GY386mt-k6GYxfHeI9EBQ"
+  },
+  {
     "id": "match-tv-ru",
     "channelId": "UCtetJiD_llxdGL4Uh5-Oe2w",
     "publisher": "Матч ТВ",
     "language": "Russian",
     "lang": "ru",
     "defaultTopic": "Sports"
+  },
+  {
+    "id": "nauka-ru2",
+    "channelId": "UCb0tdb-p0LXVbTn5VcfhSKQ",
+    "publisher": "Наука",
+    "language": "Russian",
+    "lang": "ru",
+    "defaultTopic": "Science"
+  },
+  {
+    "id": "rbc-fin-ru",
+    "channelId": "UCD23js7wHnyG_yhimDMpLpg",
+    "publisher": "РБК Инвестиции",
+    "language": "Russian",
+    "lang": "ru",
+    "defaultTopic": "Finance"
   },
   {
     "id": "rbc-ru",
@@ -1432,6 +2152,14 @@
     "defaultTopic": "Space"
   },
   {
+    "id": "skolkovo-ru",
+    "publisher": "Сколково",
+    "language": "Russian",
+    "lang": "ru",
+    "defaultTopic": "Startups",
+    "channelId": "UCQjahkyez5eJYmKm5saeziA"
+  },
+  {
     "id": "sport-express-ru",
     "channelId": "UCaPUQ2WnmAxqdl8mbgIfzng",
     "publisher": "Sport Express",
@@ -1440,12 +2168,44 @@
     "defaultTopic": "Sports"
   },
   {
+    "id": "strelka-ru",
+    "publisher": "Strelka Institute",
+    "language": "Russian",
+    "lang": "ru",
+    "defaultTopic": "Architecture",
+    "channelId": "UCw47SjcXDvaHe_ycuY7gNsw"
+  },
+  {
+    "id": "sts-ru",
+    "publisher": "СТС",
+    "language": "Russian",
+    "lang": "ru",
+    "defaultTopic": "Entertainment",
+    "channelId": "UC-x1pvj-eknpcWZPjZwMm1Q"
+  },
+  {
     "id": "tvrain-ru",
     "channelId": "UCdubelOloxR3wzwJG9x8YqQ",
     "publisher": "Дождь",
     "language": "Russian",
     "lang": "ru",
     "defaultTopic": "Culture"
+  },
+  {
+    "id": "vedomosti-ru",
+    "publisher": "Ведомости",
+    "language": "Russian",
+    "lang": "ru",
+    "defaultTopic": "International Trade",
+    "channelId": "UCQdb0kgNp10fVlHWbkqKO8w"
+  },
+  {
+    "id": "vogue-ru",
+    "publisher": "Vogue Russia",
+    "language": "Russian",
+    "lang": "ru",
+    "defaultTopic": "Fashion",
+    "channelId": "UCpokfcPMI7hOPnAWvb7irBg"
   },
   {
     "id": "bbc-zh",
@@ -1470,6 +2230,14 @@
     "language": "Simplified Chinese",
     "lang": "zh-CN",
     "defaultTopic": "Economy"
+  },
+  {
+    "id": "chineseplus-cn",
+    "channelId": "UC9SsyuaWv0FoZSb6seI_dRw",
+    "publisher": "Chinese Plus",
+    "language": "Simplified Chinese",
+    "lang": "zh-CN",
+    "defaultTopic": "Education"
   },
   {
     "id": "dianxi-cn",
@@ -1512,12 +2280,60 @@
     "defaultTopic": "Politics"
   },
   {
+    "id": "game-cn3",
+    "channelId": "UCKA-aOcQqOyRLIbkUaW18XQ",
+    "publisher": "机核",
+    "language": "Simplified Chinese",
+    "lang": "zh-CN",
+    "defaultTopic": "Gaming"
+  },
+  {
+    "id": "guancha-net-zh",
+    "channelId": "UCJncdiH3BQUBgCroBmhsUhQ",
+    "publisher": "观察者网",
+    "language": "Simplified Chinese",
+    "lang": "zh-CN",
+    "defaultTopic": "Law"
+  },
+  {
+    "id": "hrichina-cn",
+    "publisher": "中国人权",
+    "language": "Simplified Chinese",
+    "lang": "zh-CN",
+    "defaultTopic": "Human Rights",
+    "channelId": "UCIkCrc3N2if_1q6hrgKUuBg"
+  },
+  {
+    "id": "kexuejia-zh",
+    "channelId": "UCIhvITDKK9AoRHLg1Kn-0Dw",
+    "publisher": "氪学家",
+    "language": "Simplified Chinese",
+    "lang": "zh-CN",
+    "defaultTopic": "Startups"
+  },
+  {
     "id": "liziqi-cn",
     "publisher": "李子柒",
     "language": "Simplified Chinese",
     "lang": "zh-CN",
     "defaultTopic": "Food",
     "channelId": "UCoC47do520os_4DBMEFGg4A"
+  },
+  {
+    "id": "pear-video-official-zh",
+    "channelId": "UCAB_ktY9UPZriDrcnVohPMg",
+    "publisher": "梨视频",
+    "language": "Simplified Chinese",
+    "lang": "zh-CN",
+    "defaultTopic": "Entertainment"
+  },
+  {
+    "id": "re-cn",
+    "channelId": "UClXK6t0YRCD9LG67N9DhMGw",
+    "publisher": "第一财经",
+    "language": "Simplified Chinese",
+    "lang": "zh-CN",
+    "defaultTopic": "Real Estate"
   },
   {
     "id": "rfi-zh-yt",
@@ -1536,12 +2352,52 @@
     "defaultTopic": "Food"
   },
   {
+    "id": "travel-cn",
+    "channelId": "UCPuepZlhRtpwuHdnlxz9xXA",
+    "publisher": "8KRAW FILMS",
+    "language": "Simplified Chinese",
+    "lang": "zh-CN",
+    "defaultTopic": "Travel"
+  },
+  {
     "id": "voa-zh",
     "channelId": "UCt5zpwa264A0B-gaYtv1IpA",
     "publisher": "美国之音中文网",
     "language": "Simplified Chinese",
     "lang": "zh-CN",
     "defaultTopic": "Politics"
+  },
+  {
+    "id": "world-china-cn",
+    "channelId": "UCLTrDsh-rnmENcJcgHv5_lA",
+    "publisher": "世界中国",
+    "language": "Simplified Chinese",
+    "lang": "zh-CN",
+    "defaultTopic": "Space"
+  },
+  {
+    "id": "yystv-cn",
+    "channelId": "UCnq0zNFkSa8YFc3f1-7Q3mg",
+    "publisher": "游研社",
+    "language": "Simplified Chinese",
+    "lang": "zh-CN",
+    "defaultTopic": "Gaming"
+  },
+  {
+    "id": "591-tw",
+    "publisher": "591房屋交易",
+    "language": "Traditional Chinese",
+    "lang": "zh-TW",
+    "defaultTopic": "Real Estate",
+    "channelId": "UCCgLu_AsXgpr2-XPiUCxljg"
+  },
+  {
+    "id": "arch-tw",
+    "channelId": "UCtUjaY6LJheZoarCl9rG6EA",
+    "publisher": "建築奇談",
+    "language": "Traditional Chinese",
+    "lang": "zh-TW",
+    "defaultTopic": "Architecture"
   },
   {
     "id": "cosmo-tw",
@@ -1552,12 +2408,52 @@
     "defaultTopic": "Fashion"
   },
   {
+    "id": "ctee-tw",
+    "publisher": "工商時報",
+    "language": "Traditional Chinese",
+    "lang": "zh-TW",
+    "defaultTopic": "Economy",
+    "channelId": "UC9Ksf9o5OjzZWs2Jo8DC0Aw"
+  },
+  {
+    "id": "ctwant-tw",
+    "channelId": "UCZtUbkty-OfR4_AQ4B0GtQA",
+    "publisher": "中天新聞",
+    "language": "Traditional Chinese",
+    "lang": "zh-TW",
+    "defaultTopic": "Entertainment"
+  },
+  {
+    "id": "edu-tw",
+    "publisher": "均一教育",
+    "language": "Traditional Chinese",
+    "lang": "zh-TW",
+    "defaultTopic": "Education",
+    "channelId": "UCbDEamSXQhxqhovhd2NdEyg"
+  },
+  {
     "id": "foodiegood-tw",
     "channelId": "UC2nTmhLMMIkbmpEQRyCg_4g",
     "publisher": "食貨誌x食貨集",
     "language": "Traditional Chinese",
     "lang": "zh-TW",
     "defaultTopic": "Food"
+  },
+  {
+    "id": "gamer-shorts-tw",
+    "channelId": "UCJu5fF_m_HVKA3Y9l-6DQig",
+    "publisher": "巴哈姆特GNN Shorts",
+    "language": "Traditional Chinese",
+    "lang": "zh-TW",
+    "defaultTopic": "Gaming"
+  },
+  {
+    "id": "gamer-tw",
+    "channelId": "UC4c-wTOqEID-_vH4MhNs06w",
+    "publisher": "巴哈姆特電玩瘋",
+    "language": "Traditional Chinese",
+    "lang": "zh-TW",
+    "defaultTopic": "Gaming"
   },
   {
     "id": "howcook-tw",
@@ -1568,12 +2464,28 @@
     "defaultTopic": "Food"
   },
   {
+    "id": "hr-tw",
+    "channelId": "UCnblR3eJ5XDFYN58qM3hpfA",
+    "publisher": "台灣人權促進會",
+    "language": "Traditional Chinese",
+    "lang": "zh-TW",
+    "defaultTopic": "Human Rights"
+  },
+  {
     "id": "icook-tw",
     "publisher": "愛料理",
     "language": "Traditional Chinese",
     "lang": "zh-TW",
     "defaultTopic": "Food",
     "channelId": "UCReIdTavsve16EJlilnTPNg"
+  },
+  {
+    "id": "judicial-tw",
+    "publisher": "司法院",
+    "language": "Traditional Chinese",
+    "lang": "zh-TW",
+    "defaultTopic": "Law",
+    "channelId": "UCjpmFMG2uPv2PUhCw-NbMQg"
   },
   {
     "id": "juksy-tw",
@@ -1584,12 +2496,28 @@
     "defaultTopic": "Fashion"
   },
   {
+    "id": "pansci-tw",
+    "channelId": "UCuHHKbwC0TWjeqxbqdO-N_g",
+    "publisher": "PanSci",
+    "language": "Traditional Chinese",
+    "lang": "zh-TW",
+    "defaultTopic": "Science"
+  },
+  {
     "id": "pts",
     "channelId": "UCXgIO9jJVsX5_2ideiSkfvA",
     "publisher": "公視 PTS",
     "language": "Traditional Chinese",
     "lang": "zh-TW",
     "defaultTopic": "Culture"
+  },
+  {
+    "id": "pts-hist-tw",
+    "channelId": "UCH1j-RHPerBi8zOEoJ9K5eQ",
+    "publisher": "公視",
+    "language": "Traditional Chinese",
+    "lang": "zh-TW",
+    "defaultTopic": "History"
   },
   {
     "id": "renminbao-tw",
@@ -1624,12 +2552,52 @@
     "defaultTopic": "Entertainment"
   },
   {
+    "id": "space-tw",
+    "publisher": "TASA",
+    "language": "Traditional Chinese",
+    "lang": "zh-TW",
+    "defaultTopic": "Space",
+    "channelId": "UChiXeQYN_5no3UVi7v1xbQg"
+  },
+  {
+    "id": "startup-tw",
+    "channelId": "UCHhxAZlQUHMICAWDZQ4j5sQ",
+    "publisher": "數位時代",
+    "language": "Traditional Chinese",
+    "lang": "zh-TW",
+    "defaultTopic": "Startups"
+  },
+  {
     "id": "suantian-tw",
     "publisher": "隋卞做",
     "language": "Traditional Chinese",
     "lang": "zh-TW",
     "defaultTopic": "Food",
     "channelId": "UCeCajPZ_3OCCqdfuwJaGPyg"
+  },
+  {
+    "id": "technews-tw",
+    "channelId": "UCmRq5PBq7c38aiKRNRVl1ZA",
+    "publisher": "科技新報",
+    "language": "Traditional Chinese",
+    "lang": "zh-TW",
+    "defaultTopic": "Startups"
+  },
+  {
+    "id": "trade-tw",
+    "channelId": "UCdSWvaJ3Wva-A6G5wLD0HRQ",
+    "publisher": "外貿協會 TAITRA",
+    "language": "Traditional Chinese",
+    "lang": "zh-TW",
+    "defaultTopic": "International Trade"
+  },
+  {
+    "id": "travel-tw",
+    "publisher": "WalkerLand",
+    "language": "Traditional Chinese",
+    "lang": "zh-TW",
+    "defaultTopic": "Travel",
+    "channelId": "UCmNl1_Dra8Kd_VUgqwr7wrg"
   },
   {
     "id": "ttv-news-tw",
@@ -1648,12 +2616,44 @@
     "defaultTopic": "Politics"
   },
   {
+    "id": "ucar-tw",
+    "channelId": "UCW92-RPH4xq1YqVbON4D0fg",
+    "publisher": "U-CAR",
+    "language": "Traditional Chinese",
+    "lang": "zh-TW",
+    "defaultTopic": "Automotive"
+  },
+  {
     "id": "wuhappy-tw",
     "channelId": "UCOBAQrB03CWE0LHC5w57FzQ",
     "publisher": "吳恩文的快樂廚房",
     "language": "Traditional Chinese",
     "lang": "zh-TW",
     "defaultTopic": "Food"
+  },
+  {
+    "id": "yit-design-tw",
+    "channelId": "UCulFhrW_YCwkq_BP16C82mA",
+    "publisher": "一条Yit",
+    "language": "Traditional Chinese",
+    "lang": "zh-TW",
+    "defaultTopic": "Design"
+  },
+  {
+    "id": "amnesty-tr",
+    "publisher": "Amnesty Türkiye",
+    "language": "Turkish",
+    "lang": "tr",
+    "defaultTopic": "Human Rights",
+    "channelId": "UCrECG4wDg1SgGHEfBMrKFPA"
+  },
+  {
+    "id": "art-tr",
+    "publisher": "Sakıp Sabancı Müzesi",
+    "language": "Turkish",
+    "lang": "tr",
+    "defaultTopic": "Art",
+    "channelId": "UCMZl4RY5MYb_m1T1uy5DIZw"
   },
   {
     "id": "bein-tr",
@@ -1694,6 +2694,14 @@
     "language": "Turkish",
     "lang": "tr",
     "defaultTopic": "Economy"
+  },
+  {
+    "id": "law-tr",
+    "channelId": "UC8TgBPE2RS84oMJ7M4tl_WA",
+    "publisher": "İstanbul Barosu",
+    "language": "Turkish",
+    "lang": "tr",
+    "defaultTopic": "Law"
   },
   {
     "id": "nefis-tr",
@@ -1744,6 +2752,22 @@
     "defaultTopic": "Entertainment"
   },
   {
+    "id": "startup-tr",
+    "publisher": "Webrazzi",
+    "language": "Turkish",
+    "lang": "tr",
+    "defaultTopic": "Startups",
+    "channelId": "UC04cPAH-irfZkF6EtFGrhhQ"
+  },
+  {
+    "id": "tema-tr",
+    "publisher": "TEMA",
+    "language": "Turkish",
+    "lang": "tr",
+    "defaultTopic": "Environment",
+    "channelId": "UCw7Bwuqvv4nciPqEeW9z2Ew"
+  },
+  {
     "id": "trt-haber",
     "channelId": "UCBgTP2LOFVPmq15W-RH-WXA",
     "publisher": "TRT Haber",
@@ -1752,12 +2776,84 @@
     "defaultTopic": "Politics"
   },
   {
+    "id": "vogue-tr",
+    "channelId": "UCiI8ZSYaOQfoyvmIymF2cFw",
+    "publisher": "Vogue Türkiye",
+    "language": "Turkish",
+    "lang": "tr",
+    "defaultTopic": "Fashion"
+  },
+  {
+    "id": "webtekno-tr",
+    "publisher": "Webtekno",
+    "language": "Turkish",
+    "lang": "tr",
+    "defaultTopic": "Gaming",
+    "channelId": "UCIw9uiVhJtpzkyQLOOpbjrg"
+  },
+  {
+    "id": "art-vi",
+    "channelId": "UC8cGxWZ1yf1TrRakAwaHxvQ",
+    "publisher": "Vietnamnet TV",
+    "language": "Vietnamese",
+    "lang": "vi",
+    "defaultTopic": "Art"
+  },
+  {
+    "id": "art-vi2",
+    "channelId": "UCxJbT2GHad1HSWQWVGrh3MA",
+    "publisher": "VietNamNet Official",
+    "language": "Vietnamese",
+    "lang": "vi",
+    "defaultTopic": "Art"
+  },
+  {
+    "id": "auto-vi2",
+    "channelId": "UCOEvEldWBMOHNdlzcofFa9w",
+    "publisher": "VietNamNet",
+    "language": "Vietnamese",
+    "lang": "vi",
+    "defaultTopic": "Automotive"
+  },
+  {
+    "id": "batdongsan-vi",
+    "publisher": "Batdongsan",
+    "language": "Vietnamese",
+    "lang": "vi",
+    "defaultTopic": "Real Estate",
+    "channelId": "UCuHtBcuWT9GqVJAjqjc8j3Q"
+  },
+  {
     "id": "bbc-vi",
     "channelId": "UCpoNfKwZbecrcFpzm0ET4uw",
     "publisher": "BBC News Tiếng Việt",
     "language": "Vietnamese",
     "lang": "vi",
     "defaultTopic": "Politics"
+  },
+  {
+    "id": "change-vi",
+    "publisher": "CHANGE",
+    "language": "Vietnamese",
+    "lang": "vi",
+    "defaultTopic": "Environment",
+    "channelId": "UC5GSQ5TZ6mfck3HUZIlzvBg"
+  },
+  {
+    "id": "edu-vi",
+    "channelId": "UC5r0xuk4DsjsYiCq8H7AlDg",
+    "publisher": "VTV7",
+    "language": "Vietnamese",
+    "lang": "vi",
+    "defaultTopic": "Education"
+  },
+  {
+    "id": "elle-vi",
+    "publisher": "ELLE Vietnam",
+    "language": "Vietnamese",
+    "lang": "vi",
+    "defaultTopic": "Fashion",
+    "channelId": "UCC3kcIS1AUvAjUVQ5cBacbA"
   },
   {
     "id": "kenh14-special-vi",
@@ -1782,6 +2878,14 @@
     "language": "Vietnamese",
     "lang": "vi",
     "defaultTopic": "Gaming"
+  },
+  {
+    "id": "travel-vi",
+    "publisher": "Klook Vietnam",
+    "language": "Vietnamese",
+    "lang": "vi",
+    "defaultTopic": "Travel",
+    "channelId": "UCXYY97yETpP7y5u66lirjSA"
   },
   {
     "id": "vietcetera-vi",
@@ -1816,6 +2920,14 @@
     "defaultTopic": "Politics"
   },
   {
+    "id": "4gamer-jp",
+    "channelId": "UCfIgNVCiAei8r-haGHDnedg",
+    "publisher": "4GamerSP",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Gaming"
+  },
+  {
     "id": "abema-jp",
     "channelId": "UCk5a240pQsTVT9CWPnTyIJw",
     "publisher": "ABEMAニュース",
@@ -1848,6 +2960,38 @@
     "channelId": "UCdhJWTqm6JDadOO4MJDmX5Q"
   },
   {
+    "id": "env-jp",
+    "publisher": "環境省",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Environment",
+    "channelId": "UCdidrmJsf43cKufG5JZzgsA"
+  },
+  {
+    "id": "env-jp2",
+    "channelId": "UCF7DCtq4vHjw-xdHR07BRaQ",
+    "publisher": "環境省",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Environment"
+  },
+  {
+    "id": "famitsu-jp",
+    "channelId": "UCtPyU9cJgvvgH03PQKgaucA",
+    "publisher": "ファミ通TUBE",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Gaming"
+  },
+  {
+    "id": "finance-jp",
+    "publisher": "日経",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Finance",
+    "channelId": "UCg5HQ8yI3f43ogvFJyVMfhQ"
+  },
+  {
     "id": "fnn",
     "channelId": "UCoQBJMzcwmXrRSHBFAlTsIw",
     "publisher": "FNNプライムオンライン",
@@ -1870,6 +3014,30 @@
     "language": "日本語",
     "lang": "ja",
     "defaultTopic": "Entertainment"
+  },
+  {
+    "id": "hr-jp",
+    "publisher": "アムネスティ",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Human Rights",
+    "channelId": "UCoixXmcvHzvsoZjW09j9ISQ"
+  },
+  {
+    "id": "jaxa-jp",
+    "channelId": "UCfMIdADo6FQayQCOkLYGhrQ",
+    "publisher": "JAXA",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Space"
+  },
+  {
+    "id": "kenchiku-jp",
+    "publisher": "新建築",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Architecture",
+    "channelId": "UChpKUYmu9GbLcw7U2ipY7Eg"
   },
   {
     "id": "kurashiru-jp",
@@ -1912,12 +3080,44 @@
     "defaultTopic": "Sports"
   },
   {
+    "id": "roomclip-jp",
+    "channelId": "UCux01M5Z4sVltpDmeHZyNng",
+    "publisher": "RoomClip",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Design"
+  },
+  {
     "id": "sankei-jp",
     "channelId": "UCY5z1dsuIdsMH3xbWtxhruA",
     "publisher": "産経新聞",
     "language": "日本語",
     "lang": "ja",
     "defaultTopic": "Economy"
+  },
+  {
+    "id": "startup-jp",
+    "channelId": "UCcL0Msfj8egxLwYNnImQEJw",
+    "publisher": "BRIDGE",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Startups"
+  },
+  {
+    "id": "startup-jp2",
+    "channelId": "UCN36kFB7Lh4tptI4rsy5vFw",
+    "publisher": "東洋経済オンライン",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Startups"
+  },
+  {
+    "id": "suumo-jp",
+    "publisher": "SUUMO",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Real Estate",
+    "channelId": "UCgJN-D26Xt4DTyD0iOfc-vw"
   },
   {
     "id": "tbs",
@@ -1934,6 +3134,14 @@
     "language": "日本語",
     "lang": "ja",
     "defaultTopic": "Business"
+  },
+  {
+    "id": "tenki-jp",
+    "publisher": "tenki.jp",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Weather",
+    "channelId": "UCnywNO-FpXDyQYKDf3EECJg"
   },
   {
     "id": "tvasahi-sports",
