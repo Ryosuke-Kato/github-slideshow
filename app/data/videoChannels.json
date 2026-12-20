@@ -64,6 +64,14 @@
     "defaultTopic": "Gaming"
   },
   {
+    "id": "handelsblatt-de",
+    "publisher": "Handelsblatt",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Economy",
+    "channelId": "UCMpW4tdyZUid2Ka9_FuDDhQ"
+  },
+  {
     "id": "mdr-de",
     "channelId": "UCZOM0CqaJ5njZB_O-RyQSsw",
     "publisher": "MDR",
@@ -150,6 +158,14 @@
     "language": "Deutsch",
     "lang": "de",
     "defaultTopic": "Fashion"
+  },
+  {
+    "id": "vogue-de2",
+    "publisher": "VOGUE Germany",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Fashion",
+    "channelId": "UC3VBFypNtk9N7dgMyEfMeSA"
   },
   {
     "id": "wdr-de",
@@ -272,6 +288,30 @@
     "defaultTopic": "Politics"
   },
   {
+    "id": "cgtn",
+    "channelId": "UCgrNz-aDmcr2uuto8_DL2jg",
+    "publisher": "CGTN (EN)",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Politics"
+  },
+  {
+    "id": "cgtn-doc-zh",
+    "channelId": "UCq2Cg1w0sfmo_HcxbUMsXqA",
+    "publisher": "CGTN Documentary (EN)",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Culture"
+  },
+  {
+    "id": "china-daily",
+    "channelId": "UCahujLjSL34EPNxtwKRi_vg",
+    "publisher": "China Daily (EN)",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Business"
+  },
+  {
     "id": "cnbc",
     "channelId": "UCvJJ_dzjViJCoLf5uKUTwoA",
     "publisher": "CNBC",
@@ -368,6 +408,14 @@
     "defaultTopic": "Engineering - IT"
   },
   {
+    "id": "guanvideo-zh",
+    "channelId": "UCMSeeM3OMEbvEFVdM5_FM3Q",
+    "publisher": "观察者网 (EN)",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Politics"
+  },
+  {
     "id": "history",
     "channelId": "UC9MAhZQQd9egwWCxrwSIsJQ",
     "publisher": "HISTORY",
@@ -440,12 +488,36 @@
     "defaultTopic": "Politics"
   },
   {
+    "id": "new-china-tv-zh",
+    "channelId": "UCHBDXQDmqnaqIEPdEapEFVQ",
+    "publisher": "New China TV (新华社) (EN)",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Culture"
+  },
+  {
     "id": "pcgamer-en",
     "channelId": "UCk2ipH2l8RvLG0dr-rsBiZw",
     "publisher": "PC Gamer",
     "language": "English",
     "lang": "en",
     "defaultTopic": "Gaming"
+  },
+  {
+    "id": "pear-video-zh",
+    "channelId": "UC_9AeV5Riy9AsIJZEsnsCDw",
+    "publisher": "梨视频 (EN)",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Entertainment"
+  },
+  {
+    "id": "peoples-daily-zh",
+    "channelId": "UCK9rVTxGzOcWUR0ll18EVag",
+    "publisher": "人民日报 (EN)",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Politics"
   },
   {
     "id": "playstation-en",
@@ -584,6 +656,14 @@
     "defaultTopic": "Real Estate"
   },
   {
+    "id": "ad-es",
+    "publisher": "AD España",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Architecture",
+    "channelId": "UCy7zUReq5Qvt3huagM-1I_Q"
+  },
+  {
     "id": "antena3-es",
     "channelId": "UCMSOVP8zZq8BGwAJ2sEtOHw",
     "publisher": "Antena 3 Noticias",
@@ -630,6 +710,14 @@
     "language": "Español",
     "lang": "es",
     "defaultTopic": "Politics"
+  },
+  {
+    "id": "el-economista-es",
+    "publisher": "El Economista",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Economy",
+    "channelId": "UCP6CxNVkHhayDzDgrMAUwvg"
   },
   {
     "id": "elpais",
@@ -768,6 +856,14 @@
     "defaultTopic": "Food"
   },
   {
+    "id": "esa-fr",
+    "channelId": "UCjajQVmLr2s8TX9OvirZn9A",
+    "publisher": "European Space Agency",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Space"
+  },
+  {
     "id": "fastgoodcuisine",
     "channelId": "UCKq9JxyISqBHDd-fXfV3QtQ",
     "publisher": "FastGoodCuisine",
@@ -856,6 +952,14 @@
     "defaultTopic": "Sports"
   },
   {
+    "id": "lequipe-fr",
+    "channelId": "UCCio4yaFxDNGMHu9CE0PYJg",
+    "publisher": "L'Équipe",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Sports"
+  },
+  {
     "id": "marmiton",
     "channelId": "UCmKCpHH5ATFMURHTRC2jLyA",
     "publisher": "Marmiton",
@@ -912,6 +1016,22 @@
     "defaultTopic": "Fashion"
   },
   {
+    "id": "vogue-fr",
+    "channelId": "UCgXIDZzs8ksN7k9pl3K-50Q",
+    "publisher": "Vogue France",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Fashion"
+  },
+  {
+    "id": "ad-it",
+    "publisher": "AD Italia",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Architecture",
+    "channelId": "UCdogROUgzb7g_hNM_BVc2TA"
+  },
+  {
     "id": "ansa",
     "channelId": "UC7dCZ28JQUZYno7TSlLKNoQ",
     "publisher": "ANSA",
@@ -942,6 +1062,14 @@
     "language": "Italiano",
     "lang": "it",
     "defaultTopic": "Fashion"
+  },
+  {
+    "id": "ilsole-it",
+    "publisher": "Il Sole 24 ORE",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Economy",
+    "channelId": "UCCuZicOOisRgknWUSQArudg"
   },
   {
     "id": "la7-it",
@@ -1040,6 +1168,14 @@
     "defaultTopic": "Politics"
   },
   {
+    "id": "kari-ko",
+    "publisher": "KARI",
+    "language": "Korean",
+    "lang": "ko",
+    "defaultTopic": "Space",
+    "channelId": "UCTuXKEw5R3Qz0b53_Ushm9Q"
+  },
+  {
     "id": "korean-englishman-ko",
     "channelId": "UCOgGAfSUy5LvEyVS_LF5kdw",
     "publisher": "Korean Englishman",
@@ -1104,6 +1240,14 @@
     "defaultTopic": "Economy"
   },
   {
+    "id": "vogue-kr",
+    "publisher": "Vogue Korea",
+    "language": "Korean",
+    "lang": "ko",
+    "defaultTopic": "Fashion",
+    "channelId": "UC2DHU9RPlx9DpY0pMfL7jBg"
+  },
+  {
     "id": "ytn",
     "channelId": "UChlgI3UHCOnwUGzWzbJ3H5w",
     "publisher": "YTN",
@@ -1134,6 +1278,14 @@
     "language": "Português",
     "lang": "pt",
     "defaultTopic": "Economy"
+  },
+  {
+    "id": "exame-pt",
+    "publisher": "Exame",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Economy",
+    "channelId": "UCauE-yGwb8bJ55BswgrGxAg"
   },
   {
     "id": "globonews",
@@ -1256,12 +1408,28 @@
     "defaultTopic": "Sports"
   },
   {
+    "id": "rbc-ru",
+    "publisher": "РБК",
+    "language": "Russian",
+    "lang": "ru",
+    "defaultTopic": "Economy",
+    "channelId": "UCIw9Uib1jOiXQreQCRqCeHQ"
+  },
+  {
     "id": "ria-ru",
     "channelId": "UC2SUGBq0th33ieL6bDwOR8A",
     "publisher": "РИА Новости",
     "language": "Russian",
     "lang": "ru",
     "defaultTopic": "Business"
+  },
+  {
+    "id": "roscosmos-ru",
+    "channelId": "UCOcpUgXosMCIlOsreUfNFiA",
+    "publisher": "Роскосмос",
+    "language": "Russian",
+    "lang": "ru",
+    "defaultTopic": "Space"
   },
   {
     "id": "sport-express-ru",
@@ -1272,6 +1440,14 @@
     "defaultTopic": "Sports"
   },
   {
+    "id": "tvrain-ru",
+    "channelId": "UCdubelOloxR3wzwJG9x8YqQ",
+    "publisher": "Дождь",
+    "language": "Russian",
+    "lang": "ru",
+    "defaultTopic": "Culture"
+  },
+  {
     "id": "bbc-zh",
     "channelId": "UCb3TZ4SD_Ys3j4z0-8o6auA",
     "publisher": "BBC News 中文",
@@ -1280,28 +1456,12 @@
     "defaultTopic": "Politics"
   },
   {
-    "id": "cgtn",
-    "channelId": "UCgrNz-aDmcr2uuto8_DL2jg",
-    "publisher": "CGTN",
-    "language": "Simplified Chinese",
-    "lang": "zh-CN",
-    "defaultTopic": "Politics"
-  },
-  {
-    "id": "cgtn-doc-zh",
-    "channelId": "UCq2Cg1w0sfmo_HcxbUMsXqA",
-    "publisher": "CGTN Documentary",
+    "id": "cctv-zh",
+    "channelId": "UCcLK3j-XWdGBnt5bR9NJHaQ",
+    "publisher": "CCTV",
     "language": "Simplified Chinese",
     "lang": "zh-CN",
     "defaultTopic": "Culture"
-  },
-  {
-    "id": "china-daily",
-    "channelId": "UCahujLjSL34EPNxtwKRi_vg",
-    "publisher": "China Daily",
-    "language": "Simplified Chinese",
-    "lang": "zh-CN",
-    "defaultTopic": "Business"
   },
   {
     "id": "chinese-news-zh",
@@ -1312,36 +1472,60 @@
     "defaultTopic": "Economy"
   },
   {
-    "id": "guanvideo-zh",
-    "channelId": "UCMSeeM3OMEbvEFVdM5_FM3Q",
-    "publisher": "观察者网",
+    "id": "dianxi-cn",
+    "publisher": "滇西小哥",
+    "language": "Simplified Chinese",
+    "lang": "zh-CN",
+    "defaultTopic": "Food",
+    "channelId": "UCQG_fzADCunBTV1KwjkfAQQ"
+  },
+  {
+    "id": "dianxi-xiaoge",
+    "channelId": "UCVE5qJidksT07zPeEkY5xOQ",
+    "publisher": "滇西小哥",
+    "language": "Simplified Chinese",
+    "lang": "zh-CN",
+    "defaultTopic": "Food"
+  },
+  {
+    "id": "dongqiudi-cn",
+    "channelId": "UCEUnMDYqeZcxUeSCWlGOWKg",
+    "publisher": "懂球帝",
+    "language": "Simplified Chinese",
+    "lang": "zh-CN",
+    "defaultTopic": "Sports"
+  },
+  {
+    "id": "dongqiudi-official-cn",
+    "channelId": "UCjDO5hC5hy2b4CUxudvE-jA",
+    "publisher": "懂球帝官方频道",
+    "language": "Simplified Chinese",
+    "lang": "zh-CN",
+    "defaultTopic": "Sports"
+  },
+  {
+    "id": "dw-zh-yt",
+    "channelId": "UC99XkAM3Y82ONvdpwUYmOZg",
+    "publisher": "DW 中文",
     "language": "Simplified Chinese",
     "lang": "zh-CN",
     "defaultTopic": "Politics"
   },
   {
-    "id": "new-china-tv-zh",
-    "channelId": "UCHBDXQDmqnaqIEPdEapEFVQ",
-    "publisher": "New China TV (新华社)",
+    "id": "liziqi-cn",
+    "publisher": "李子柒",
+    "language": "Simplified Chinese",
+    "lang": "zh-CN",
+    "defaultTopic": "Food",
+    "channelId": "UCoC47do520os_4DBMEFGg4A"
+  },
+  {
+    "id": "rfi-zh-yt",
+    "channelId": "UCg0NEYEic019u0gp5UwRFmQ",
+    "publisher": "RFI 华语",
     "language": "Simplified Chinese",
     "lang": "zh-CN",
     "defaultTopic": "Culture"
-  },
-  {
-    "id": "pear-video-zh",
-    "channelId": "UC_9AeV5Riy9AsIJZEsnsCDw",
-    "publisher": "梨视频",
-    "language": "Simplified Chinese",
-    "lang": "zh-CN",
-    "defaultTopic": "Entertainment"
-  },
-  {
-    "id": "peoples-daily-zh",
-    "channelId": "UCK9rVTxGzOcWUR0ll18EVag",
-    "publisher": "人民日报",
-    "language": "Simplified Chinese",
-    "lang": "zh-CN",
-    "defaultTopic": "Politics"
   },
   {
     "id": "tasty-china",
@@ -1350,6 +1534,46 @@
     "language": "Simplified Chinese",
     "lang": "zh-CN",
     "defaultTopic": "Food"
+  },
+  {
+    "id": "voa-zh",
+    "channelId": "UCt5zpwa264A0B-gaYtv1IpA",
+    "publisher": "美国之音中文网",
+    "language": "Simplified Chinese",
+    "lang": "zh-CN",
+    "defaultTopic": "Politics"
+  },
+  {
+    "id": "cosmo-tw",
+    "channelId": "UCNYffi5-HIYcx-t3tL7X_gQ",
+    "publisher": "Cosmopolitan Taiwan",
+    "language": "Traditional Chinese",
+    "lang": "zh-TW",
+    "defaultTopic": "Fashion"
+  },
+  {
+    "id": "foodiegood-tw",
+    "channelId": "UC2nTmhLMMIkbmpEQRyCg_4g",
+    "publisher": "食貨誌x食貨集",
+    "language": "Traditional Chinese",
+    "lang": "zh-TW",
+    "defaultTopic": "Food"
+  },
+  {
+    "id": "howcook-tw",
+    "channelId": "UCkTQDYQyGSx2qBciRv8k20Q",
+    "publisher": "好餓廚房",
+    "language": "Traditional Chinese",
+    "lang": "zh-TW",
+    "defaultTopic": "Food"
+  },
+  {
+    "id": "icook-tw",
+    "publisher": "愛料理",
+    "language": "Traditional Chinese",
+    "lang": "zh-TW",
+    "defaultTopic": "Food",
+    "channelId": "UCReIdTavsve16EJlilnTPNg"
   },
   {
     "id": "juksy-tw",
@@ -1376,6 +1600,14 @@
     "defaultTopic": "Politics"
   },
   {
+    "id": "rthk-news-tw",
+    "channelId": "UCwuTCNZqSMfaiP63cGDb8LQ",
+    "publisher": "香港電台",
+    "language": "Traditional Chinese",
+    "lang": "zh-TW",
+    "defaultTopic": "Politics"
+  },
+  {
     "id": "setn",
     "channelId": "UCIU8ha-NHmLjtUwU7dFiXUA",
     "publisher": "三立新聞網 SETN",
@@ -1392,12 +1624,36 @@
     "defaultTopic": "Entertainment"
   },
   {
+    "id": "suantian-tw",
+    "publisher": "隋卞做",
+    "language": "Traditional Chinese",
+    "lang": "zh-TW",
+    "defaultTopic": "Food",
+    "channelId": "UCeCajPZ_3OCCqdfuwJaGPyg"
+  },
+  {
+    "id": "ttv-news-tw",
+    "channelId": "UC8ROUUjHzEQm-ndb69CX8Ww",
+    "publisher": "台視新聞",
+    "language": "Traditional Chinese",
+    "lang": "zh-TW",
+    "defaultTopic": "Politics"
+  },
+  {
     "id": "tvbs",
     "channelId": "UC5nwNW4KdC0SzrhF9BXEYOQ",
     "publisher": "TVBS NEWS",
     "language": "Traditional Chinese",
     "lang": "zh-TW",
     "defaultTopic": "Politics"
+  },
+  {
+    "id": "wuhappy-tw",
+    "channelId": "UCOBAQrB03CWE0LHC5w57FzQ",
+    "publisher": "吳恩文的快樂廚房",
+    "language": "Traditional Chinese",
+    "lang": "zh-TW",
+    "defaultTopic": "Food"
   },
   {
     "id": "bein-tr",
@@ -1462,6 +1718,14 @@
     "language": "Turkish",
     "lang": "tr",
     "defaultTopic": "Politics"
+  },
+  {
+    "id": "ntvspor-tr",
+    "publisher": "NTV Spor",
+    "language": "Turkish",
+    "lang": "tr",
+    "defaultTopic": "Sports",
+    "channelId": "UCGMghpDmBAqhz2p7eLHX-eg"
   },
   {
     "id": "shiftdelete-tr",
@@ -1576,6 +1840,14 @@
     "defaultTopic": "Food"
   },
   {
+    "id": "elle-jp",
+    "publisher": "ELLE Japan",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Fashion",
+    "channelId": "UCdhJWTqm6JDadOO4MJDmX5Q"
+  },
+  {
     "id": "fnn",
     "channelId": "UCoQBJMzcwmXrRSHBFAlTsIw",
     "publisher": "FNNプライムオンライン",
@@ -1598,6 +1870,14 @@
     "language": "日本語",
     "lang": "ja",
     "defaultTopic": "Entertainment"
+  },
+  {
+    "id": "kurashiru-jp",
+    "publisher": "クラシル",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Food",
+    "channelId": "UCE40kwov-UdhGikwAowjAAQ"
   },
   {
     "id": "nhk",
@@ -1662,5 +1942,13 @@
     "language": "日本語",
     "lang": "ja",
     "defaultTopic": "Sports"
+  },
+  {
+    "id": "vogue-jp",
+    "publisher": "VOGUE JAPAN",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Fashion",
+    "channelId": "UCn1qbwd476aiRH9d8RT5D0Q"
   }
 ]
