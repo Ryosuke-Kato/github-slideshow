@@ -1,19 +1,51 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { FeedCard } from "../components/FeedCard";
 import { SectionTabs } from "../components/SectionTabs";
 import { useApp } from "../context/AppContext";
-import { groupSavedByLanguage } from "../lib/flashcards";
+import {
+  groupPhrasesByLanguage,
+  groupSavedByLanguage,
+  hasAnySaves,
+  loadSavedPhrases,
+  removeSavedPhrase,
+  saveSavedPhrases,
+  type SavedPhrase,
+} from "../lib/flashcards";
 import { uiCopyFor } from "../lib/uiCopy";
 
 export function SavedPage() {
   const { savedItems, settings } = useApp();
   const copy = uiCopyFor(settings.firstLanguage);
-  const groups = groupSavedByLanguage(savedItems);
+  const [phrases, setPhrases] = useState<SavedPhrase[]>(() => loadSavedPhrases());
+  const itemGroups = groupSavedByLanguage(savedItems);
+  const phraseGroups = groupPhrasesByLanguage(phrases);
+  const languages = [
+    ...new Set([...itemGroups.map((g) => g.language), ...phraseGroups.map((g) => g.language)]),
+  ].sort((a, b) => a.localeCompare(b));
   const [openLanguage, setOpenLanguage] = useState<string | null>(null);
-  const openGroup = groups.find((group) => group.language === openLanguage) ?? null;
-  const articles = openGroup?.items.filter((item) => item.type !== "video") ?? [];
-  const videos = openGroup?.items.filter((item) => item.type === "video") ?? [];
+  const openItems = itemGroups.find((group) => group.language === openLanguage)?.items ?? [];
+  const openPhrases = phraseGroups.find((group) => group.language === openLanguage)?.phrases ?? [];
+  const articles = openItems.filter((item) => item.type !== "video");
+  const videos = openItems.filter((item) => item.type === "video");
+  const openCount = openItems.length + openPhrases.length;
+
+  useEffect(() => {
+    saveSavedPhrases(phrases);
+  }, [phrases]);
+
+  useEffect(() => {
+    const onFocus = () => setPhrases(loadSavedPhrases());
+    window.addEventListener("focus", onFocus);
+    return () => window.removeEventListener("focus", onFocus);
+  }, []);
+
+  const languageCount = (language: string) => {
+    const items = itemGroups.find((group) => group.language === language)?.items.length ?? 0;
+    const phraseCount =
+      phraseGroups.find((group) => group.language === language)?.phrases.length ?? 0;
+    return items + phraseCount;
+  };
 
   return (
     <div className="page page--saved">
@@ -31,12 +63,12 @@ export function SavedPage() {
         ]}
       />
 
-      {savedItems.length === 0 ? (
+      {!hasAnySaves(savedItems, phrases) ? (
         <div className="empty-state">
           <h2>{copy.noSaves}</h2>
           <p>{copy.noSavesHint}</p>
         </div>
-      ) : openGroup ? (
+      ) : openLanguage ? (
         <div className="saved-detail">
           <button
             type="button"
@@ -45,8 +77,34 @@ export function SavedPage() {
           >
             ← {copy.flashBack}
           </button>
-          <h2 className="saved-detail__title">{openGroup.language}</h2>
-          <p className="saved-detail__count">{openGroup.items.length}</p>
+          <h2 className="saved-detail__title">{openLanguage}</h2>
+          <p className="saved-detail__count">{openCount}</p>
+
+          {openPhrases.length > 0 ? (
+            <section className="saved-section">
+              <h3>{copy.phrases}</h3>
+              <div className="phrase-list">
+                {openPhrases.map((entry) => (
+                  <div key={entry.id} className="phrase-card">
+                    <p className="phrase-card__source">{entry.phrase}</p>
+                    {entry.translation ? (
+                      <p className="phrase-card__translation">{entry.translation}</p>
+                    ) : null}
+                    <div className="phrase-card__meta">
+                      <span>{entry.sourceTitle}</span>
+                      <button
+                        type="button"
+                        className="phrase-card__remove"
+                        onClick={() => setPhrases((prev) => removeSavedPhrase(prev, entry.id))}
+                      >
+                        {copy.removePhrase}
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          ) : null}
 
           {articles.length > 0 ? (
             <section className="saved-section">
@@ -98,17 +156,17 @@ export function SavedPage() {
         </div>
       ) : (
         <div className="lang-stat-list" role="list" aria-label={copy.saved}>
-          {groups.map((group) => (
+          {languages.map((language) => (
             <button
-              key={group.language}
+              key={language}
               type="button"
               className="lang-stat lang-stat--button"
               role="listitem"
-              onClick={() => setOpenLanguage(group.language)}
+              onClick={() => setOpenLanguage(language)}
             >
               <div className="lang-stat__text">
-                <h2>{group.language}</h2>
-                <p>{group.items.length}</p>
+                <h2>{language}</h2>
+                <p>{languageCount(language)}</p>
               </div>
               <span className="lang-stat__chevron" aria-hidden="true">
                 ›
