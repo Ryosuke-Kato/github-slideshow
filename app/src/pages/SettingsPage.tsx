@@ -263,6 +263,8 @@ export function SettingsPage() {
                       role="tab"
                       aria-selected={open}
                       className={`lang-topics-split__tab ${open ? "is-open" : ""}`}
+                      style={{ ["--lang-tab-chars" as string]: Math.max(lang.length, 4) }}
+                      title={lang}
                       onClick={() => {
                         setDraftTopicLanguage(lang);
                         focusLanguage(lang);
