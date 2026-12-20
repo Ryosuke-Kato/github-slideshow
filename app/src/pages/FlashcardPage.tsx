@@ -4,13 +4,15 @@ import { useApp } from "../context/AppContext";
 import {
   applyFlashAnswer,
   dueCardsForLanguage,
-  isMastered,
+  hasAnySaves,
   languageStats,
   loadFlashMastery,
+  loadSavedPhrases,
   masteryFor,
   saveFlashMastery,
   type FlashCard,
   type FlashMasteryMap,
+  type SavedPhrase,
 } from "../lib/flashcards";
 import { speakText, translateText } from "../lib/translate";
 import { uiCopyFor } from "../lib/uiCopy";
@@ -21,6 +23,7 @@ export function FlashcardPage() {
   const { savedItems, settings } = useApp();
   const copy = uiCopyFor(settings.firstLanguage);
   const [mastery, setMastery] = useState<FlashMasteryMap>(() => loadFlashMastery());
+  const [phrases, setPhrases] = useState<SavedPhrase[]>(() => loadSavedPhrases());
   const [mode, setMode] = useState<Mode>("home");
   const [sessionLang, setSessionLang] = useState<string | null>(null);
   const [deck, setDeck] = useState<FlashCard[]>([]);
@@ -31,7 +34,7 @@ export function FlashcardPage() {
   const [translateError, setTranslateError] = useState(false);
   const [roundMastered, setRoundMastered] = useState(0);
 
-  const stats = languageStats(savedItems, mastery);
+  const stats = languageStats(savedItems, phrases, mastery);
   const card = deck[index] ?? null;
 
   useEffect(() => {
@@ -39,7 +42,19 @@ export function FlashcardPage() {
   }, [mastery]);
 
   useEffect(() => {
+    const onFocus = () => setPhrases(loadSavedPhrases());
+    window.addEventListener("focus", onFocus);
+    return () => window.removeEventListener("focus", onFocus);
+  }, []);
+
+  useEffect(() => {
     if (!card || !flipped) return;
+    if (card.kind === "phrase" && card.translation) {
+      setTranslating(false);
+      setTranslateError(false);
+      setTranslation(card.translation);
+      return;
+    }
     if (card.language === settings.firstLanguage) {
       setTranslating(false);
       setTranslateError(false);
@@ -67,7 +82,7 @@ export function FlashcardPage() {
   }, [card, flipped, settings.firstLanguage]);
 
   const startSession = (language: string) => {
-    const nextDeck = dueCardsForLanguage(savedItems, language, mastery);
+    const nextDeck = dueCardsForLanguage(savedItems, phrases, language, mastery);
     if (nextDeck.length === 0) return;
     setSessionLang(language);
     setDeck(nextDeck);
@@ -100,8 +115,15 @@ export function FlashcardPage() {
   const dueAfterRound =
     sessionLang == null
       ? 0
-      : savedItems.filter((item) => item.language === sessionLang && !isMastered(mastery, item.id))
-          .length;
+      : languageStats(savedItems, phrases, mastery).find((row) => row.language === sessionLang)
+          ?.due ?? 0;
+
+  const kindLabel =
+    card?.kind === "video"
+      ? copy.flashVideo
+      : card?.kind === "phrase"
+        ? copy.flashPhrase
+        : copy.flashNews;
 
   return (
     <div className="page page--flash">
@@ -120,7 +142,7 @@ export function FlashcardPage() {
       />
 
       {mode === "home" ? (
-        savedItems.length === 0 ? (
+        !hasAnySaves(savedItems, phrases) ? (
           <div className="empty-state">
             <h2>{copy.noSaves}</h2>
             <p>{copy.noSavesHint}</p>
@@ -174,7 +196,7 @@ export function FlashcardPage() {
             aria-label={copy.flashFlipHint}
           >
             <span className="flash-card__chip">
-              {card.kind === "video" ? copy.flashVideo : copy.flashNews}
+              {kindLabel}
               {card.sourceLabel ? ` · ${card.sourceLabel}` : ""}
             </span>
             <span className="flash-card__mastery">
@@ -184,7 +206,7 @@ export function FlashcardPage() {
             {!flipped ? <span className="flash-card__hint">{copy.flashFlipHint}</span> : null}
             {flipped ? (
               <div className="flash-card__back">
-                {card.language === settings.firstLanguage ? (
+                {card.language === settings.firstLanguage && card.kind !== "phrase" ? (
                   <p className="flash-card__translation">{copy.flashSameLanguage}</p>
                 ) : null}
                 {card.language !== settings.firstLanguage && translating ? (
@@ -193,7 +215,7 @@ export function FlashcardPage() {
                 {card.language !== settings.firstLanguage && translateError ? (
                   <p>{copy.flashTranslateFailed}</p>
                 ) : null}
-                {card.language !== settings.firstLanguage &&
+                {(card.kind === "phrase" || card.language !== settings.firstLanguage) &&
                 !translating &&
                 !translateError &&
                 translation ? (

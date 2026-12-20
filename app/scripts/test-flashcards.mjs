@@ -5,6 +5,8 @@ import {
   dueCardsForLanguage,
   isMastered,
   languageStats,
+  makePhraseId,
+  upsertSavedPhrase,
 } from "../src/lib/flashcards.ts";
 
 const items = [
@@ -47,8 +49,21 @@ const items = [
 ];
 
 let mastery = {};
-assert.equal(languageStats(items, mastery).find((row) => row.language === "English")?.due, 2);
-assert.equal(dueCardsForLanguage(items, "English", mastery, 10).length, 2);
+let phrases = [];
+assert.equal(languageStats(items, phrases, mastery).find((row) => row.language === "English")?.due, 2);
+assert.equal(dueCardsForLanguage(items, phrases, "English", mastery, 10).length, 2);
+
+phrases = upsertSavedPhrase(phrases, {
+  phrase: "Stocks rose after the vote.",
+  translation: "Las acciones subieron después de la votación.",
+  language: "English",
+  firstLanguage: "Español",
+  sourceItemId: "a1",
+  sourceTitle: "Hello world politics",
+});
+assert.equal(phrases[0].id, makePhraseId("Stocks rose after the vote.", "English"));
+assert.equal(languageStats(items, phrases, mastery).find((row) => row.language === "English")?.saved, 3);
+assert.equal(dueCardsForLanguage(items, phrases, "English", mastery, 10)[0].kind, "phrase");
 
 mastery = applyFlashAnswer(mastery, "a1", true);
 assert.equal(mastery.a1.correctStreak, 1);

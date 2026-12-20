@@ -55,6 +55,7 @@ export const DEFAULT_TOPICS = [
   "Food",
   "Travel",
   "Education",
+  "History",
   "Art - Design - Architecture",
   "Human Rights",
 ] as const;
@@ -82,6 +83,7 @@ export const TOPIC_EMOJI: Record<DefaultTopic, string> = {
   Food: "🍽",
   Travel: "✈️",
   Education: "📚",
+  History: "📜",
   "Art - Design - Architecture": "🎨",
   "Human Rights": "✊",
 };
@@ -124,7 +126,7 @@ export const LEGACY_TOPIC_MAP: Record<string, DefaultTopic> = {
   Food: "Food",
   Travel: "Travel",
   Education: "Education",
-  History: "Education",
+  History: "History",
   Art: "Art - Design - Architecture",
   Design: "Art - Design - Architecture",
   Architecture: "Art - Design - Architecture",

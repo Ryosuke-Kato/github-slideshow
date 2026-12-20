@@ -29,6 +29,7 @@ const TOPIC_HINTS = {
   Food: ["food", "restaurant", "recipe", "cuisine", "食品", "美食"],
   Travel: ["travel", "tourism", "voyage", "旅行", "旅游"],
   Education: ["education", "school", "university", "étudiant", "教育", "学校"],
+  History: ["history", "historical", "heritage", "ancient", "histoire", "历史", "歴史"],
   "Art - Design - Architecture": ["art", "design", "architecture", "museum", "建築", "艺术"],
   "Human Rights": ["human rights", "rights", "freedom", "droits humains", "人权", "人権"],
 };

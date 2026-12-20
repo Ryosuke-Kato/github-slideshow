@@ -5,6 +5,13 @@ import feedSnapshot from "../data/feedSnapshot.json";
 import { useApp } from "../context/AppContext";
 import { ReactionButtons } from "../components/ReactionButtons";
 import { TranslatePopup } from "../components/TranslatePopup";
+import {
+  loadSavedPhrases,
+  makePhraseId,
+  saveSavedPhrases,
+  upsertSavedPhrase,
+  type SavedPhrase,
+} from "../lib/flashcards";
 import { uiCopyFor } from "../lib/uiCopy";
 
 function safeUrl(raw: string): string {
@@ -44,10 +51,15 @@ export function ArticlePage() {
     top: number;
     left: number;
   } | null>(null);
+  const [phrases, setPhrases] = useState<SavedPhrase[]>(() => loadSavedPhrases());
 
   useEffect(() => {
     markRead(id);
   }, [id, markRead]);
+
+  useEffect(() => {
+    saveSavedPhrases(phrases);
+  }, [phrases]);
 
   useEffect(() => {
     const onSelection = () => {
@@ -110,7 +122,32 @@ export function ArticlePage() {
             sourceLanguage={item.language}
             firstLanguage={settings.firstLanguage}
             anchor={selection ? { top: selection.top, left: selection.left } : null}
+            saved={Boolean(
+              selection?.text &&
+                phrases.some(
+                  (entry) =>
+                    entry.id === makePhraseId(selection.text, item.language),
+                ),
+            )}
+            onSave={({ phrase, translation }) => {
+              setPhrases((prev) =>
+                upsertSavedPhrase(prev, {
+                  phrase,
+                  translation,
+                  language: item.language,
+                  firstLanguage: settings.firstLanguage,
+                  sourceItemId: item.id,
+                  sourceTitle: item.title,
+                }),
+              );
+            }}
             onClose={() => setSelection(null)}
+            saveLabel={copy.savePhrase}
+            savedLabel={copy.phraseSaved}
+            closeLabel={copy.done}
+            translatingLabel={copy.flashTranslating}
+            errorLabel={copy.flashTranslateFailed}
+            playLabel={copy.flashSpeak}
           />
         </article>
       ) : (
