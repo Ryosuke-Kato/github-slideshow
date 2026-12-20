@@ -1,15 +1,1666 @@
 [
-  {"id": "cnn", "channelId": "UCupvZG-5ko_eiXAupbDfxWw", "publisher": "CNN", "language": "English", "lang": "en", "defaultTopic": "Politics"},
-  {"id": "sky", "channelId": "UCkFclpi8U9VJjfxLYoms7Aw", "publisher": "Sky News", "language": "English", "lang": "en", "defaultTopic": "Politics"},
-  {"id": "cbs", "channelId": "UC-SJ6nODDmufqBzPBwCvYvQ", "publisher": "CBS News", "language": "English", "lang": "en", "defaultTopic": "Politics"},
-  {"id": "ted", "channelId": "UCsT0YIqwnpJCM-mx7-gSA4Q", "publisher": "TED", "language": "English", "lang": "en", "defaultTopic": "Culture - Fashion"},
-  {"id": "bbc-earth", "channelId": "UCdsOTr6SmDrxuWE7sJFrkhQ", "publisher": "BBC Earth", "language": "English", "lang": "en", "defaultTopic": "Science - Space"},
-  {"id": "google-dev", "channelId": "UC_x5XG1OV2P6uZZ5FSM9Ttw", "publisher": "Google Developers", "language": "English", "lang": "en", "defaultTopic": "Engineering - IT"},
-  {"id": "dw", "channelId": "UCbbS1GE942k3UVqpLklyhIA", "publisher": "DW News", "language": "English", "lang": "en", "defaultTopic": "Politics"},
-  {"id": "france24", "channelId": "UCCCPCZNChQdGa9EkATeye4g", "publisher": "France 24", "language": "Français", "lang": "fr", "defaultTopic": "Politics"},
-  {"id": "elpais", "channelId": "UCnsvJeZO4RigQ898WdDNoBw", "publisher": "EL PAÍS", "language": "Español", "lang": "es", "defaultTopic": "Culture - Fashion"},
-  {"id": "lasexta", "channelId": "UCCJs5mITIqxqJGeFjt9N1Mg", "publisher": "laSexta Noticias", "language": "Español", "lang": "es", "defaultTopic": "Politics"},
-  {"id": "bbc-mundo", "channelId": "UCUBIrDsIVzRpKsClMlSlTpQ", "publisher": "BBC News Mundo", "language": "Español", "lang": "es", "defaultTopic": "Politics"},
-  {"id": "zdf", "channelId": "UCDw0K7K658-ztRuCn2mn0Kw", "publisher": "ZDFheute", "language": "Deutsch", "lang": "de", "defaultTopic": "Politics"},
-  {"id": "rtp", "channelId": "UC4fG5nWciEoORzJ9M-piWxA", "publisher": "RTP", "language": "Português", "lang": "pt", "defaultTopic": "Culture - Fashion"}
+  {
+    "id": "ams-de",
+    "channelId": "UCLINPbYQ9sy6qc-TqtBeVnw",
+    "publisher": "Auto Motor und Sport",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Automotive"
+  },
+  {
+    "id": "arte-de",
+    "channelId": "UCiGg4RVfIHMEjO0i40m-fQA",
+    "publisher": "ARTEde",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Art"
+  },
+  {
+    "id": "computerbild-de",
+    "channelId": "UCJrXOOtvmGn4CF7aYaJwuHA",
+    "publisher": "Computer Bild",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Engineering - IT"
+  },
+  {
+    "id": "dw-de",
+    "channelId": "UCMIgOXM2JEQ2Pv2d0_PVfcg",
+    "publisher": "DW Deutsch",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Politics"
+  },
+  {
+    "id": "fitbook-de",
+    "channelId": "UCis-v5kC_a-oXkBnx92rm4Q",
+    "publisher": "fitbook",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Health"
+  },
+  {
+    "id": "focus-de",
+    "channelId": "UCIExMqAgc_Ywz7YGxst2ZPg",
+    "publisher": "FOCUS online",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Health"
+  },
+  {
+    "id": "galileo-de",
+    "channelId": "UC1XrG1M_hw8103zO2x-oivg",
+    "publisher": "Galileo",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Science"
+  },
+  {
+    "id": "gamestar-de",
+    "channelId": "UCiR_qPZ5O5iI6YsFQSfIgkA",
+    "publisher": "GameStar",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Gaming"
+  },
+  {
+    "id": "mdr-de",
+    "channelId": "UCZOM0CqaJ5njZB_O-RyQSsw",
+    "publisher": "MDR",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Entertainment"
+  },
+  {
+    "id": "ntv-de",
+    "channelId": "UCSeil5V81-mEGB1-VNR7YEA",
+    "publisher": "ntv Nachrichten",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Business"
+  },
+  {
+    "id": "rocketbeans-de",
+    "channelId": "UCtSP1OA6jO4quIGLae7Fb4g",
+    "publisher": "Rocket Beans TV",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Entertainment"
+  },
+  {
+    "id": "sat1-de",
+    "channelId": "UCw09dVNSv-WmQp6r4sIncXw",
+    "publisher": "SAT.1",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Entertainment"
+  },
+  {
+    "id": "skysport-de",
+    "channelId": "UC_VsQmcsFWUhGn3DTwiO8bg",
+    "publisher": "Sky Sport Deutschland",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Sports"
+  },
+  {
+    "id": "sport1-de",
+    "channelId": "UCPj_Vtw0hKnhJapQuATBUrA",
+    "publisher": "SPORT1",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Sports"
+  },
+  {
+    "id": "stern-de",
+    "channelId": "UCr2-U_dQAyi_zBrAbMS3Jog",
+    "publisher": "stern TV",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Entertainment"
+  },
+  {
+    "id": "swr-de",
+    "channelId": "UCU2aRaPUP1FaDEya9dZombA",
+    "publisher": "SWR",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Culture"
+  },
+  {
+    "id": "tagesschau",
+    "channelId": "UC5NOEUbkLheQcaaRldYW5GA",
+    "publisher": "tagesschau",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Politics"
+  },
+  {
+    "id": "terra-x-history",
+    "channelId": "UCA3mpqm67CpJ13YfA8qAnow",
+    "publisher": "Terra X History",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "History"
+  },
+  {
+    "id": "vogue-de",
+    "channelId": "UCtvF7FkfMKxpLNERHugrngQ",
+    "publisher": "VOGUE Germany",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Fashion"
+  },
+  {
+    "id": "wdr-de",
+    "channelId": "UC0He67_3z47qsvEBCeKCZwQ",
+    "publisher": "WDR",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Education"
+  },
+  {
+    "id": "welt",
+    "channelId": "UCZMsvbAhhRblVGXmEXW8TSA",
+    "publisher": "WELT",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Politics"
+  },
+  {
+    "id": "wetter-de",
+    "channelId": "UCjIcbyvVQm_alh_Qn5OIgWQ",
+    "publisher": "WetterOnline",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Weather"
+  },
+  {
+    "id": "zdf",
+    "channelId": "UCDw0K7K658-ztRuCn2mn0Kw",
+    "publisher": "ZDFheute",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Politics"
+  },
+  {
+    "id": "zdf-de",
+    "channelId": "UCFqcNI0NaAA21NS9W3ExCRg",
+    "publisher": "ZDF",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Culture"
+  },
+  {
+    "id": "abc",
+    "channelId": "UCBi2mrWuNuyYy4gbM6fU18Q",
+    "publisher": "ABC News",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Politics"
+  },
+  {
+    "id": "aljazeera",
+    "channelId": "UCNye-wNBqNL5ZzHSJj3l8Bg",
+    "publisher": "Al Jazeera English",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "International Trade"
+  },
+  {
+    "id": "ap",
+    "channelId": "UC52X5wxOL_s5yw0dQk7NtgA",
+    "publisher": "Associated Press",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Law"
+  },
+  {
+    "id": "archdigest",
+    "channelId": "UC0k238zFx-Z8xFH0sxCrPJg",
+    "publisher": "Architectural Digest",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Architecture"
+  },
+  {
+    "id": "bbc-earth",
+    "channelId": "UCdsOTr6SmDrxuWE7sJFrkhQ",
+    "publisher": "BBC Earth",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Science"
+  },
+  {
+    "id": "bbc-news",
+    "channelId": "UC16niRr50-MSBwiO3YDb3RA",
+    "publisher": "BBC News",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Politics"
+  },
+  {
+    "id": "biggerpockets-en",
+    "channelId": "UCxDXuLvtjJ9Est8PrG3i2VA",
+    "publisher": "BiggerPockets",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Real Estate"
+  },
+  {
+    "id": "bloomberg",
+    "channelId": "UCUMZ7gohGI9HcU9VNsr2FJQ",
+    "publisher": "Bloomberg Originals",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Business"
+  },
+  {
+    "id": "bonappetit",
+    "channelId": "UCbpMy0Fg74eXXkvxJrtEn3w",
+    "publisher": "Bon Appétit",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Food"
+  },
+  {
+    "id": "cbs",
+    "channelId": "UC-SJ6nODDmufqBzPBwCvYvQ",
+    "publisher": "CBS News",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Politics"
+  },
+  {
+    "id": "cnbc",
+    "channelId": "UCvJJ_dzjViJCoLf5uKUTwoA",
+    "publisher": "CNBC",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Finance"
+  },
+  {
+    "id": "cnet-en",
+    "channelId": "UCRhADYLTpsb0JA-uaLWovGw",
+    "publisher": "CNET",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Engineering - IT"
+  },
+  {
+    "id": "cnn",
+    "channelId": "UCupvZG-5ko_eiXAupbDfxWw",
+    "publisher": "CNN",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Politics"
+  },
+  {
+    "id": "curbed-en",
+    "channelId": "UCRzPUBhXUZHclB7B5bURFXw",
+    "publisher": "Curbed",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Real Estate"
+  },
+  {
+    "id": "dw-documentary",
+    "channelId": "UCW39zufHfsuGgpLviKh297Q",
+    "publisher": "DW Documentary",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Human Rights"
+  },
+  {
+    "id": "dw-en",
+    "channelId": "UCbbS1GE942k3UVqpLklyhIA",
+    "publisher": "DW News",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Politics"
+  },
+  {
+    "id": "economist",
+    "channelId": "UC0p5jTq6Xx_DosDFxVXnWaQ",
+    "publisher": "The Economist",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Economy"
+  },
+  {
+    "id": "espn",
+    "channelId": "UCiWLfSweyRNmLpgEHekhoAg",
+    "publisher": "ESPN",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Sports"
+  },
+  {
+    "id": "formula1",
+    "channelId": "UCB_qr75-ydFVKSF9Dmo6izg",
+    "publisher": "FORMULA 1",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Automotive"
+  },
+  {
+    "id": "france24-en",
+    "channelId": "UCQfwfsi5VrQ8yKZ-UWmAEFg",
+    "publisher": "France 24 English",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Politics"
+  },
+  {
+    "id": "gamespot-en",
+    "channelId": "UC5CE6nbu1tjSGha-a_cHAFA",
+    "publisher": "GameSpot",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Gaming"
+  },
+  {
+    "id": "google-dev",
+    "channelId": "UC_x5XG1OV2P6uZZ5FSM9Ttw",
+    "publisher": "Google Developers",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Engineering - IT"
+  },
+  {
+    "id": "history",
+    "channelId": "UC9MAhZQQd9egwWCxrwSIsJQ",
+    "publisher": "HISTORY",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "History"
+  },
+  {
+    "id": "ign",
+    "channelId": "UCKy1dAqELo0zrOtPkf0eTMw",
+    "publisher": "IGN",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Gaming"
+  },
+  {
+    "id": "kotaku-en",
+    "channelId": "UCg5bOg1qVoZ2JDJ7MmjY63A",
+    "publisher": "Kotaku",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Gaming"
+  },
+  {
+    "id": "lonelyplanet",
+    "channelId": "UCPsil91i8gN0XLIbwl3vqsw",
+    "publisher": "Lonely Planet",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Travel"
+  },
+  {
+    "id": "motortrend",
+    "channelId": "UCsAegdhiYLEoaFGuJFVrqFQ",
+    "publisher": "MotorTrend Channel",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Automotive"
+  },
+  {
+    "id": "nasa",
+    "channelId": "UCLA_DiR1FfKNvjuUpBHmylQ",
+    "publisher": "NASA",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Space"
+  },
+  {
+    "id": "natgeo",
+    "channelId": "UCpVm7bg6pXKo1Pr6k5kxG9A",
+    "publisher": "National Geographic",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Environment"
+  },
+  {
+    "id": "nba",
+    "channelId": "UCWJ2lWNubArHWmf3FIHbfcQ",
+    "publisher": "NBA",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Sports"
+  },
+  {
+    "id": "nbc",
+    "channelId": "UCeY0bbntWzzVIaj2z3QigXg",
+    "publisher": "NBC News",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Politics"
+  },
+  {
+    "id": "pcgamer-en",
+    "channelId": "UCk2ipH2l8RvLG0dr-rsBiZw",
+    "publisher": "PC Gamer",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Gaming"
+  },
+  {
+    "id": "playstation-en",
+    "channelId": "UCBsbrudhKRrT9zs8iNOEjjw",
+    "publisher": "PlayStation",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Gaming"
+  },
+  {
+    "id": "reuters",
+    "channelId": "UChqUTb7kYRX8-EiaN3XFrSQ",
+    "publisher": "Reuters",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Business"
+  },
+  {
+    "id": "royal-academy-en",
+    "channelId": "UC6Z_Gbfo7xwSMs6Ahkv-m3Q",
+    "publisher": "Royal Academy of Arts",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Art"
+  },
+  {
+    "id": "sky",
+    "channelId": "UCkFclpi8U9VJjfxLYoms7Aw",
+    "publisher": "Sky News",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Politics"
+  },
+  {
+    "id": "smithsonian-en",
+    "channelId": "UCrRttZIypNTA1Mrfwo745Sg",
+    "publisher": "Smithsonian Channel",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Art"
+  },
+  {
+    "id": "stanford-en",
+    "channelId": "UC3eNlJKuJzJfNQzLphGZW7w",
+    "publisher": "Stanford",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Education"
+  },
+  {
+    "id": "techcrunch",
+    "channelId": "UCCjyq_K1Xwfg8Lndy7lKMpA",
+    "publisher": "TechCrunch",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Startups"
+  },
+  {
+    "id": "ted",
+    "channelId": "UCsT0YIqwnpJCM-mx7-gSA4Q",
+    "publisher": "TED",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Culture"
+  },
+  {
+    "id": "variety-en",
+    "channelId": "UCNYLx3nct1l7Ng9Z2h4bo4w",
+    "publisher": "Variety",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Entertainment"
+  },
+  {
+    "id": "vice",
+    "channelId": "UCn8zNIfYAQNdrFRrr8oibKw",
+    "publisher": "VICE",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Human Rights"
+  },
+  {
+    "id": "vogue",
+    "channelId": "UCRXiA3h1no_PFkb1JCP0yMA",
+    "publisher": "Vogue",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Fashion"
+  },
+  {
+    "id": "vox",
+    "channelId": "UCLXo7UDZvByw2ixzpQCufnA",
+    "publisher": "Vox",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Education"
+  },
+  {
+    "id": "weather",
+    "channelId": "UCGTUbwceCMibvpbd2NaIP7A",
+    "publisher": "The Weather Channel",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Weather"
+  },
+  {
+    "id": "wired",
+    "channelId": "UCftwRNsjfRo08xYE31tkiyw",
+    "publisher": "WIRED",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Engineering - IT"
+  },
+  {
+    "id": "xbox-en",
+    "channelId": "UCydtMNspoPAlqBjFSGnigSw",
+    "publisher": "Xbox",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Gaming"
+  },
+  {
+    "id": "ycombinator",
+    "channelId": "UCcefcZRL2oaA_uBNeo5UOWg",
+    "publisher": "Y Combinator",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Startups"
+  },
+  {
+    "id": "zillow-en",
+    "channelId": "UCOgMWJy7LM9p8hvVj19wSwQ",
+    "publisher": "Zillow",
+    "language": "English",
+    "lang": "en",
+    "defaultTopic": "Real Estate"
+  },
+  {
+    "id": "antena3-es",
+    "channelId": "UCMSOVP8zZq8BGwAJ2sEtOHw",
+    "publisher": "Antena 3 Noticias",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Business"
+  },
+  {
+    "id": "bbc-mundo",
+    "channelId": "UCUBIrDsIVzRpKsClMlSlTpQ",
+    "publisher": "BBC News Mundo",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Politics"
+  },
+  {
+    "id": "bloomberg-linea-es",
+    "channelId": "UCBc9G2aqKQDaMZbeeqgNpSA",
+    "publisher": "Bloomberg Línea",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Finance"
+  },
+  {
+    "id": "diario-as-es",
+    "channelId": "UCXISYK3xagaK5DHnhQ4X0hw",
+    "publisher": "Diario AS",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Sports"
+  },
+  {
+    "id": "directo-paladar-es",
+    "channelId": "UCUrYBZGlEOSD1_ds_HcNd6A",
+    "publisher": "Directo al Paladar",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Food"
+  },
+  {
+    "id": "dw-es",
+    "channelId": "UCT4Jg8h03dD0iN3Pb5L0PMA",
+    "publisher": "DW Español",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Politics"
+  },
+  {
+    "id": "elpais",
+    "channelId": "UCnsvJeZO4RigQ898WdDNoBw",
+    "publisher": "EL PAÍS",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Culture"
+  },
+  {
+    "id": "eom-es",
+    "channelId": "UCU4sBmrCdWKibChqSCp5Y3w",
+    "publisher": "El Orden Mundial",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "International Trade"
+  },
+  {
+    "id": "lasexta",
+    "channelId": "UCCJs5mITIqxqJGeFjt9N1Mg",
+    "publisher": "laSexta Noticias",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Politics"
+  },
+  {
+    "id": "lavanguardia-es",
+    "channelId": "UC4ht5J0lUzGmSbjLacEIXkA",
+    "publisher": "La Vanguardia",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Culture"
+  },
+  {
+    "id": "marca-es",
+    "channelId": "UCop57Z1sYHrtCyxCpE2z2Bg",
+    "publisher": "MARCA",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Sports"
+  },
+  {
+    "id": "mundo-deportivo-es",
+    "channelId": "UClLLRs_mFTsNT5U-DqTYAGg",
+    "publisher": "Mundo Deportivo",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Sports"
+  },
+  {
+    "id": "natgeo-es",
+    "channelId": "UCpyYUq9kcBMLPlfE8EzguvA",
+    "publisher": "National Geographic España",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Science"
+  },
+  {
+    "id": "natgeo-es2",
+    "channelId": "UCKVtMu6QLSEA528Li51ndPQ",
+    "publisher": "Nat Geo en Español",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Environment"
+  },
+  {
+    "id": "natgeo-es2",
+    "channelId": "UCglSd3rgDtUQuvvNIDoUYmQ",
+    "publisher": "National Geographic España",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Science"
+  },
+  {
+    "id": "rtve",
+    "channelId": "UC7QZIf0dta-XPXsp9Hv4dTw",
+    "publisher": "RTVE Noticias",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Politics"
+  },
+  {
+    "id": "arte-fr",
+    "channelId": "UCHGMBrXUzClgjEzBMei-Jdw",
+    "publisher": "ARTE",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Art"
+  },
+  {
+    "id": "bfm-fr",
+    "channelId": "UCILouUuK9WQw3M4X07ZFOFw",
+    "publisher": "BFM Business",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Business"
+  },
+  {
+    "id": "bfmtv",
+    "channelId": "UCXwDLMDV86ldKoFVc_g8P0g",
+    "publisher": "BFMTV",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Politics"
+  },
+  {
+    "id": "brut-fr",
+    "channelId": "UCSKdvgqdnj72_SLggp7BDTg",
+    "publisher": "Brut.",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Culture"
+  },
+  {
+    "id": "canal-sport-fr",
+    "channelId": "UCb4UAZwZqS4a35FrBcLlMXA",
+    "publisher": "CANAL+ Sport",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Sports"
+  },
+  {
+    "id": "cgtn-fr",
+    "channelId": "UCd94YCD7yp6d-YZSRYWyeFA",
+    "publisher": "CGTN Français",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Politics"
+  },
+  {
+    "id": "cuisine-actuelle-fr",
+    "channelId": "UCs6Xm9ZtNLh154H6NMfD0ZA",
+    "publisher": "Cuisine Actuelle",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Food"
+  },
+  {
+    "id": "fastgoodcuisine",
+    "channelId": "UCKq9JxyISqBHDd-fXfV3QtQ",
+    "publisher": "FastGoodCuisine",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Food"
+  },
+  {
+    "id": "figaro-fr",
+    "channelId": "UCvrNoLkkDgcFrLV2oX8mbEg",
+    "publisher": "Le Figaro",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Finance"
+  },
+  {
+    "id": "france24",
+    "channelId": "UCCCPCZNChQdGa9EkATeye4g",
+    "publisher": "France 24",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Politics"
+  },
+  {
+    "id": "franceinfo",
+    "channelId": "UCO6K_kkdP-lnSCiO3tPx7WA",
+    "publisher": "franceinfo",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Politics"
+  },
+  {
+    "id": "hervecuisine-fr",
+    "channelId": "UCgCEqjKOabA2_IvZ-agkQCQ",
+    "publisher": "Hervé Cuisine",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Food"
+  },
+  {
+    "id": "jeuxvideo-fr",
+    "channelId": "UCmFZVBrnMSE2PhFqoSzKqkg",
+    "publisher": "jeuxvideo.com",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Gaming"
+  },
+  {
+    "id": "konbini-alt-fr",
+    "channelId": "UCsfzsERQ5599Jx_W_AHienw",
+    "publisher": "Konbini",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Entertainment"
+  },
+  {
+    "id": "konbini-fr",
+    "channelId": "UCHQda5vLxrH0Ff0I0kMq4zw",
+    "publisher": "Konbini",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Entertainment"
+  },
+  {
+    "id": "lci",
+    "channelId": "UCewhc0fvja891XkpIPGRMxQ",
+    "publisher": "LCI",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Politics"
+  },
+  {
+    "id": "lemonde",
+    "channelId": "UCYpRDnhk5H8h16jpS84uqsA",
+    "publisher": "Le Monde",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Politics"
+  },
+  {
+    "id": "lequipe-fr",
+    "channelId": "UCyIV8rkza5Uk_sJIhqilBvQ",
+    "publisher": "L'ÉQUIPE",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Sports"
+  },
+  {
+    "id": "marmiton",
+    "channelId": "UCmKCpHH5ATFMURHTRC2jLyA",
+    "publisher": "Marmiton",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Food"
+  },
+  {
+    "id": "meteo-france",
+    "channelId": "UCnBToLuuyq7Qn5j7e5BRhaw",
+    "publisher": "Météo-France",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Weather"
+  },
+  {
+    "id": "min-fi-fr",
+    "channelId": "UCS1lRt6He-GQGhV7W6VeD8w",
+    "publisher": "Ministère de l'Économie",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Economy"
+  },
+  {
+    "id": "min-sante-fr",
+    "channelId": "UCApzB6X-04YRPq9SZ0WfEsg",
+    "publisher": "Ministère de la Santé",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Health"
+  },
+  {
+    "id": "numerama-fr",
+    "channelId": "UCgoxc-VKU0cw9BcM9z_qokg",
+    "publisher": "Numerama",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Engineering - IT"
+  },
+  {
+    "id": "rmc-fr",
+    "channelId": "UCR5V8BTvlkyYtw6T_9swNEw",
+    "publisher": "RMC",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Business"
+  },
+  {
+    "id": "vogue-fr",
+    "channelId": "UCli6Q1pd3DitknGEuMKnAVA",
+    "publisher": "Vogue France",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Fashion"
+  },
+  {
+    "id": "ansa",
+    "channelId": "UC7dCZ28JQUZYno7TSlLKNoQ",
+    "publisher": "ANSA",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Politics"
+  },
+  {
+    "id": "cookaround-it",
+    "channelId": "UC-oCQkwealZqdysnCSAgIuA",
+    "publisher": "Cookaround",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Food"
+  },
+  {
+    "id": "gazzetta-it",
+    "channelId": "UCTqO84FIYftBhoKByK54l7A",
+    "publisher": "La Gazzetta dello Sport",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Sports"
+  },
+  {
+    "id": "gq-it",
+    "channelId": "UCD8lIuVeQJ1oNch-2NapOpQ",
+    "publisher": "GQ Italia",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Fashion"
+  },
+  {
+    "id": "la7-it",
+    "channelId": "UCYj2t05uU65UrlI1f0OGhlg",
+    "publisher": "La7",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Culture"
+  },
+  {
+    "id": "rainews",
+    "channelId": "UCxqR9g_1XlnfrqwHK9viwCw",
+    "publisher": "RaiNews",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Politics"
+  },
+  {
+    "id": "skysport-it",
+    "channelId": "UCAvNr5DMVncoJnJAotXOjOQ",
+    "publisher": "Sky Sport",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Sports"
+  },
+  {
+    "id": "skytg24",
+    "channelId": "UCz6E3lF72mb6uoJ-mOlNo2A",
+    "publisher": "Sky tg24",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Politics"
+  },
+  {
+    "id": "vogue-it",
+    "channelId": "UCjV4KvCCX8eFpNroQrSjZyA",
+    "publisher": "Vogue Italia",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Fashion"
+  },
+  {
+    "id": "1thek-ko",
+    "channelId": "UCjO4StI9jjPI9xSIIixsYdw",
+    "publisher": "1theK",
+    "language": "Korean",
+    "lang": "ko",
+    "defaultTopic": "Entertainment"
+  },
+  {
+    "id": "arirang",
+    "channelId": "UCzznO4xSV8BKnUBPyswtCUw",
+    "publisher": "Arirang News",
+    "language": "Korean",
+    "lang": "ko",
+    "defaultTopic": "International Trade"
+  },
+  {
+    "id": "bbc-korea",
+    "channelId": "UCIDOGTbwTBHZ5YoR9Xjcp-w",
+    "publisher": "BBC News 코리아",
+    "language": "Korean",
+    "lang": "ko",
+    "defaultTopic": "Politics"
+  },
+  {
+    "id": "cooking-tree-ko",
+    "channelId": "UCtby6rJtBGgUm-2oD_E7bzw",
+    "publisher": "Cooking tree 쿠킹트리",
+    "language": "Korean",
+    "lang": "ko",
+    "defaultTopic": "Food"
+  },
+  {
+    "id": "ebs-ko",
+    "channelId": "UCFCtZJTuJhE18k8IXwmXTYQ",
+    "publisher": "EBS Documentary",
+    "language": "Korean",
+    "lang": "ko",
+    "defaultTopic": "Education"
+  },
+  {
+    "id": "health-food-ko",
+    "channelId": "UCDhZQmWLm5wrzQf8L62bkwA",
+    "publisher": "건강이맛있다",
+    "language": "Korean",
+    "lang": "ko",
+    "defaultTopic": "Health"
+  },
+  {
+    "id": "jtbc",
+    "channelId": "UCsU-I-vHLiaMfV_ceaYz5rQ",
+    "publisher": "JTBC News",
+    "language": "Korean",
+    "lang": "ko",
+    "defaultTopic": "Politics"
+  },
+  {
+    "id": "korean-englishman-ko",
+    "channelId": "UCOgGAfSUy5LvEyVS_LF5kdw",
+    "publisher": "Korean Englishman",
+    "language": "Korean",
+    "lang": "ko",
+    "defaultTopic": "Culture"
+  },
+  {
+    "id": "mbc",
+    "channelId": "UCF4Wxdo3inmxP-Y59wXDsFw",
+    "publisher": "MBCNEWS",
+    "language": "Korean",
+    "lang": "ko",
+    "defaultTopic": "Politics"
+  },
+  {
+    "id": "mbc-ko",
+    "channelId": "UCokgtRLAWKNPdfFMaSfLLbA",
+    "publisher": "MBC NEWS",
+    "language": "Korean",
+    "lang": "ko",
+    "defaultTopic": "Science"
+  },
+  {
+    "id": "mbc-sports-ko",
+    "channelId": "UCy2CIDKYZqqbeJ0NHNcJ9sQ",
+    "publisher": "MBC 스포츠",
+    "language": "Korean",
+    "lang": "ko",
+    "defaultTopic": "Sports"
+  },
+  {
+    "id": "sbs",
+    "channelId": "UCkinYTS9IHqOEwR1Sze2JTw",
+    "publisher": "SBS 뉴스",
+    "language": "Korean",
+    "lang": "ko",
+    "defaultTopic": "Politics"
+  },
+  {
+    "id": "sbs-ko",
+    "channelId": "UCupDOc54HJbIPtgLjhABOZw",
+    "publisher": "SBS 뉴스",
+    "language": "Korean",
+    "lang": "ko",
+    "defaultTopic": "Business"
+  },
+  {
+    "id": "spotv-ko",
+    "channelId": "UCnXNukjRxXGD8aeZGRV-lYg",
+    "publisher": "SPOTV",
+    "language": "Korean",
+    "lang": "ko",
+    "defaultTopic": "Sports"
+  },
+  {
+    "id": "syukaworld-ko",
+    "channelId": "UCsJ6RuBiTVWRX156FVbeaGg",
+    "publisher": "슈카월드",
+    "language": "Korean",
+    "lang": "ko",
+    "defaultTopic": "Economy"
+  },
+  {
+    "id": "ytn",
+    "channelId": "UChlgI3UHCOnwUGzWzbJ3H5w",
+    "publisher": "YTN",
+    "language": "Korean",
+    "lang": "ko",
+    "defaultTopic": "Politics"
+  },
+  {
+    "id": "canaltech-pt",
+    "channelId": "UC_bXJnsgwOqEPA_-6N6faKw",
+    "publisher": "Canaltech",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Engineering - IT"
+  },
+  {
+    "id": "cnn-brasil",
+    "channelId": "UCvdwhh_fDyWccR42-rReZLw",
+    "publisher": "CNN Brasil",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Politics"
+  },
+  {
+    "id": "estadao-pt",
+    "channelId": "UCBgkrzPCLuJ0l_-dE6fqULA",
+    "publisher": "Estadão",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Economy"
+  },
+  {
+    "id": "globonews",
+    "channelId": "UCp6RRaz93Pt2xYZoEye_rLA",
+    "publisher": "GloboNews",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Politics"
+  },
+  {
+    "id": "jovem-pan",
+    "channelId": "UCP391YRAjSOdM_bwievgaZA",
+    "publisher": "Jovem Pan News",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Politics"
+  },
+  {
+    "id": "rtp",
+    "channelId": "UC4fG5nWciEoORzJ9M-piWxA",
+    "publisher": "RTP",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Culture"
+  },
+  {
+    "id": "sbt-pt",
+    "channelId": "UC376n347Ob5Lwzq2WGzF1AA",
+    "publisher": "SBT",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Entertainment"
+  },
+  {
+    "id": "sic-noticias",
+    "channelId": "UCimBp0frQrASSsIFERs8vsw",
+    "publisher": "SIC Notícias",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Politics"
+  },
+  {
+    "id": "tastemade-pt",
+    "channelId": "UC-ddSPJhtaBX8Nf6DK2RFIg",
+    "publisher": "Tastemade Brasil",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Food"
+  },
+  {
+    "id": "uol-pt",
+    "channelId": "UCkXGJHtYhLh6_1QBA55aFIA",
+    "publisher": "UOL",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Culture"
+  },
+  {
+    "id": "valor-pt",
+    "channelId": "UC48mLXk1ASg1EQbaS3MheWQ",
+    "publisher": "Valor Investe",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Finance"
+  },
+  {
+    "id": "veja-pt",
+    "channelId": "UCIvQJmPaDR2lMDDNhb4--bA",
+    "publisher": "Veja",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Business"
+  },
+  {
+    "id": "vogue-pt",
+    "channelId": "UCEhkEygfrxwWPSHlSK6aM1w",
+    "publisher": "Vogue Brasil",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Fashion"
+  },
+  {
+    "id": "bbc-ru",
+    "channelId": "UC8zQiuT0m1TELequJ5sp5zw",
+    "publisher": "BBC News русская служба",
+    "language": "Russian",
+    "lang": "ru",
+    "defaultTopic": "Politics"
+  },
+  {
+    "id": "cgtn-ru",
+    "channelId": "UCA2WHG4EpVqul3TYjAF0k2A",
+    "publisher": "CGTN на русском",
+    "language": "Russian",
+    "lang": "ru",
+    "defaultTopic": "Politics"
+  },
+  {
+    "id": "championat-ru",
+    "channelId": "UCjPL5vlxJVxWRA_kdZ0BU1A",
+    "publisher": "Чемпионат",
+    "language": "Russian",
+    "lang": "ru",
+    "defaultTopic": "Sports"
+  },
+  {
+    "id": "dw-ru",
+    "channelId": "UCXoAjrdHFa2hEL3Ug8REC1w",
+    "publisher": "DW на русском",
+    "language": "Russian",
+    "lang": "ru",
+    "defaultTopic": "Politics"
+  },
+  {
+    "id": "match-tv-ru",
+    "channelId": "UCtetJiD_llxdGL4Uh5-Oe2w",
+    "publisher": "Матч ТВ",
+    "language": "Russian",
+    "lang": "ru",
+    "defaultTopic": "Sports"
+  },
+  {
+    "id": "ria-ru",
+    "channelId": "UC2SUGBq0th33ieL6bDwOR8A",
+    "publisher": "РИА Новости",
+    "language": "Russian",
+    "lang": "ru",
+    "defaultTopic": "Business"
+  },
+  {
+    "id": "sport-express-ru",
+    "channelId": "UCaPUQ2WnmAxqdl8mbgIfzng",
+    "publisher": "Sport Express",
+    "language": "Russian",
+    "lang": "ru",
+    "defaultTopic": "Sports"
+  },
+  {
+    "id": "bbc-zh",
+    "channelId": "UCb3TZ4SD_Ys3j4z0-8o6auA",
+    "publisher": "BBC News 中文",
+    "language": "Simplified Chinese",
+    "lang": "zh-CN",
+    "defaultTopic": "Politics"
+  },
+  {
+    "id": "cgtn",
+    "channelId": "UCgrNz-aDmcr2uuto8_DL2jg",
+    "publisher": "CGTN",
+    "language": "Simplified Chinese",
+    "lang": "zh-CN",
+    "defaultTopic": "Politics"
+  },
+  {
+    "id": "cgtn-doc-zh",
+    "channelId": "UCq2Cg1w0sfmo_HcxbUMsXqA",
+    "publisher": "CGTN Documentary",
+    "language": "Simplified Chinese",
+    "lang": "zh-CN",
+    "defaultTopic": "Culture"
+  },
+  {
+    "id": "china-daily",
+    "channelId": "UCahujLjSL34EPNxtwKRi_vg",
+    "publisher": "China Daily",
+    "language": "Simplified Chinese",
+    "lang": "zh-CN",
+    "defaultTopic": "Business"
+  },
+  {
+    "id": "chinese-news-zh",
+    "channelId": "UC-UFD2pRujktkSyAD999mFg",
+    "publisher": "Chinese news",
+    "language": "Simplified Chinese",
+    "lang": "zh-CN",
+    "defaultTopic": "Economy"
+  },
+  {
+    "id": "guanvideo-zh",
+    "channelId": "UCMSeeM3OMEbvEFVdM5_FM3Q",
+    "publisher": "观察者网",
+    "language": "Simplified Chinese",
+    "lang": "zh-CN",
+    "defaultTopic": "Politics"
+  },
+  {
+    "id": "new-china-tv-zh",
+    "channelId": "UCHBDXQDmqnaqIEPdEapEFVQ",
+    "publisher": "New China TV (新华社)",
+    "language": "Simplified Chinese",
+    "lang": "zh-CN",
+    "defaultTopic": "Culture"
+  },
+  {
+    "id": "pear-video-zh",
+    "channelId": "UC_9AeV5Riy9AsIJZEsnsCDw",
+    "publisher": "梨视频",
+    "language": "Simplified Chinese",
+    "lang": "zh-CN",
+    "defaultTopic": "Entertainment"
+  },
+  {
+    "id": "peoples-daily-zh",
+    "channelId": "UCK9rVTxGzOcWUR0ll18EVag",
+    "publisher": "人民日报",
+    "language": "Simplified Chinese",
+    "lang": "zh-CN",
+    "defaultTopic": "Politics"
+  },
+  {
+    "id": "tasty-china",
+    "channelId": "UCm9VVJPdCZ629FI4Up6fbKw",
+    "publisher": "美食中国 Tasty China",
+    "language": "Simplified Chinese",
+    "lang": "zh-CN",
+    "defaultTopic": "Food"
+  },
+  {
+    "id": "juksy-tw",
+    "channelId": "UCVDlbsa0hZqGTmUTPlPRvLw",
+    "publisher": "JUKSY 街星",
+    "language": "Traditional Chinese",
+    "lang": "zh-TW",
+    "defaultTopic": "Fashion"
+  },
+  {
+    "id": "pts",
+    "channelId": "UCXgIO9jJVsX5_2ideiSkfvA",
+    "publisher": "公視 PTS",
+    "language": "Traditional Chinese",
+    "lang": "zh-TW",
+    "defaultTopic": "Culture"
+  },
+  {
+    "id": "renminbao-tw",
+    "channelId": "UCpUyBw582Uit49U-zoCQFtA",
+    "publisher": "人民報",
+    "language": "Traditional Chinese",
+    "lang": "zh-TW",
+    "defaultTopic": "Politics"
+  },
+  {
+    "id": "setn",
+    "channelId": "UCIU8ha-NHmLjtUwU7dFiXUA",
+    "publisher": "三立新聞網 SETN",
+    "language": "Traditional Chinese",
+    "lang": "zh-TW",
+    "defaultTopic": "Politics"
+  },
+  {
+    "id": "settv-hd-tw",
+    "channelId": "UCPARDnYdJQBJID-qyefVKcw",
+    "publisher": "三立iNEWS",
+    "language": "Traditional Chinese",
+    "lang": "zh-TW",
+    "defaultTopic": "Entertainment"
+  },
+  {
+    "id": "tvbs",
+    "channelId": "UC5nwNW4KdC0SzrhF9BXEYOQ",
+    "publisher": "TVBS NEWS",
+    "language": "Traditional Chinese",
+    "lang": "zh-TW",
+    "defaultTopic": "Politics"
+  },
+  {
+    "id": "bein-tr",
+    "channelId": "UCPe9vNjHF1kEExT5kHwc7aw",
+    "publisher": "beIN SPORTS Türkiye",
+    "language": "Turkish",
+    "lang": "tr",
+    "defaultTopic": "Sports"
+  },
+  {
+    "id": "bloomberg-ht",
+    "channelId": "UCApLxl6oYQafxvykuoC2uxQ",
+    "publisher": "Bloomberg HT",
+    "language": "Turkish",
+    "lang": "tr",
+    "defaultTopic": "Finance"
+  },
+  {
+    "id": "chip-tr",
+    "channelId": "UCL8xohR8v7nw3b1ZKrPnWlg",
+    "publisher": "CHIP Online Türkiye",
+    "language": "Turkish",
+    "lang": "tr",
+    "defaultTopic": "Engineering - IT"
+  },
+  {
+    "id": "cnn-turk",
+    "channelId": "UCV6zcRug6Hqp1UX_FdyUeBg",
+    "publisher": "CNN TÜRK",
+    "language": "Turkish",
+    "lang": "tr",
+    "defaultTopic": "Politics"
+  },
+  {
+    "id": "haberturk-tr",
+    "channelId": "UCK3mI2lsk3LSo8PBUc8JTSw",
+    "publisher": "Habertürk",
+    "language": "Turkish",
+    "lang": "tr",
+    "defaultTopic": "Economy"
+  },
+  {
+    "id": "nefis-tr",
+    "channelId": "UCeh3XQszWO6lLdKz_SZmm1Q",
+    "publisher": "Nefis Yemek Tarifleri",
+    "language": "Turkish",
+    "lang": "tr",
+    "defaultTopic": "Food"
+  },
+  {
+    "id": "ntv-ekonomi-tr",
+    "channelId": "UCRFPZHb9xE176G77Z54zCXA",
+    "publisher": "NTV",
+    "language": "Turkish",
+    "lang": "tr",
+    "defaultTopic": "Economy"
+  },
+  {
+    "id": "ntv-tr",
+    "channelId": "UC9TDTjbOjFB9jADmPhSAPsw",
+    "publisher": "NTV",
+    "language": "Turkish",
+    "lang": "tr",
+    "defaultTopic": "Politics"
+  },
+  {
+    "id": "shiftdelete-tr",
+    "channelId": "UCek3UNSj6gq4FOPIOZkjc1g",
+    "publisher": "ShiftDelete.Net",
+    "language": "Turkish",
+    "lang": "tr",
+    "defaultTopic": "Science"
+  },
+  {
+    "id": "showtv-tr",
+    "channelId": "UCRfLDCtkSwmTdwHrbmC78Xg",
+    "publisher": "Show TV",
+    "language": "Turkish",
+    "lang": "tr",
+    "defaultTopic": "Entertainment"
+  },
+  {
+    "id": "trt-haber",
+    "channelId": "UCBgTP2LOFVPmq15W-RH-WXA",
+    "publisher": "TRT Haber",
+    "language": "Turkish",
+    "lang": "tr",
+    "defaultTopic": "Politics"
+  },
+  {
+    "id": "bbc-vi",
+    "channelId": "UCpoNfKwZbecrcFpzm0ET4uw",
+    "publisher": "BBC News Tiếng Việt",
+    "language": "Vietnamese",
+    "lang": "vi",
+    "defaultTopic": "Politics"
+  },
+  {
+    "id": "kenh14-special-vi",
+    "channelId": "UCKii76BlEdVwV1Lq-EJX_nw",
+    "publisher": "KENH14 SPECIAL",
+    "language": "Vietnamese",
+    "lang": "vi",
+    "defaultTopic": "Culture"
+  },
+  {
+    "id": "kenh14-vi",
+    "channelId": "UC6v6mGkA7SGds5YAa_5q-ZA",
+    "publisher": "KENH14 NEWS",
+    "language": "Vietnamese",
+    "lang": "vi",
+    "defaultTopic": "Entertainment"
+  },
+  {
+    "id": "schannel-vi",
+    "channelId": "UCLCnaHLXHpHz1atQkyi7ZsQ",
+    "publisher": "Schannel",
+    "language": "Vietnamese",
+    "lang": "vi",
+    "defaultTopic": "Gaming"
+  },
+  {
+    "id": "vietcetera-vi",
+    "channelId": "UCGQBjZVcqbpT24lFfebnkdA",
+    "publisher": "Vietcetera",
+    "language": "Vietnamese",
+    "lang": "vi",
+    "defaultTopic": "Business"
+  },
+  {
+    "id": "vnexpress-vi",
+    "channelId": "UCpK5nl5llhUL4QKq03qan8g",
+    "publisher": "VnExpress",
+    "language": "Vietnamese",
+    "lang": "vi",
+    "defaultTopic": "Food"
+  },
+  {
+    "id": "vtc14-vi",
+    "channelId": "UCinkijG72G87sn-mtaFJTbA",
+    "publisher": "VTC14",
+    "language": "Vietnamese",
+    "lang": "vi",
+    "defaultTopic": "Sports"
+  },
+  {
+    "id": "vtv24",
+    "channelId": "UCabsTV34JwALXKGMqHpvUiA",
+    "publisher": "VTV24",
+    "language": "Vietnamese",
+    "lang": "vi",
+    "defaultTopic": "Politics"
+  },
+  {
+    "id": "abema-jp",
+    "channelId": "UCk5a240pQsTVT9CWPnTyIJw",
+    "publisher": "ABEMAニュース",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Business"
+  },
+  {
+    "id": "ann",
+    "channelId": "UCGCZAYq5Xxojl_tSXcVJhiQ",
+    "publisher": "ANNnewsCH",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Politics"
+  },
+  {
+    "id": "cooking-dog-jp",
+    "channelId": "UCYraBfUqw2O6qeNYRowX4UA",
+    "publisher": "Cooking with Dog",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Food"
+  },
+  {
+    "id": "fnn",
+    "channelId": "UCoQBJMzcwmXrRSHBFAlTsIw",
+    "publisher": "FNNプライムオンライン",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Politics"
+  },
+  {
+    "id": "fnn-jp",
+    "channelId": "UC1ipzc08F-FjrZ5jIaZVPIw",
+    "publisher": "FNNプライムオンライン",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Business"
+  },
+  {
+    "id": "hikakin-jp",
+    "channelId": "UCX1xppLvuj03ubLio8jslyA",
+    "publisher": "HikakinTV",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Entertainment"
+  },
+  {
+    "id": "nhk",
+    "channelId": "UCip8ve30-AoX2y2OtAAmqFA",
+    "publisher": "NHK",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Politics"
+  },
+  {
+    "id": "nhk-world",
+    "channelId": "UCSPEjw8F2nQDtmUKPFNF7_A",
+    "publisher": "NHK WORLD-JAPAN",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "International Trade"
+  },
+  {
+    "id": "ntv",
+    "channelId": "UCuTAXTexrhetbOe3zgskJBQ",
+    "publisher": "日テレNEWS",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Politics"
+  },
+  {
+    "id": "ntv-sports-jp",
+    "channelId": "UCWt0yfrBaUk148rxaOp4b4w",
+    "publisher": "日テレスポーツ",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Sports"
+  },
+  {
+    "id": "sankei-jp",
+    "channelId": "UCY5z1dsuIdsMH3xbWtxhruA",
+    "publisher": "産経新聞",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Economy"
+  },
+  {
+    "id": "tbs",
+    "channelId": "UC6AG81pAkf6Lbi_1VC5NmPA",
+    "publisher": "TBS NEWS DIG",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Politics"
+  },
+  {
+    "id": "tbs-dig-jp",
+    "channelId": "UCeCmAYh1ylwIsgGrmqaklzg",
+    "publisher": "TBS NEWS DIG",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Business"
+  },
+  {
+    "id": "tvasahi-sports",
+    "channelId": "UCI-w8qGuG4PlmZ25m9x_Q_A",
+    "publisher": "テレビ朝日スポーツ",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Sports"
+  }
 ]
