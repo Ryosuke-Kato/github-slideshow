@@ -10,7 +10,7 @@ import {
 import { canonicalizeTopic, canonicalizeTopics, type FeedItem } from "../data/content";
 import feedSnapshot from "../data/feedSnapshot.json";
 import videoSnapshot from "../data/videoSnapshot.json";
-import { selectFeed } from "../lib/mixer";
+import { selectFeed, selectVideoFeed } from "../lib/mixer";
 import {
   allLanguageOptions,
   allTopicOptions,
@@ -133,7 +133,7 @@ function loadVideoItems(
   const bundled = filterVideosByLanguage(
     ((videoSnapshot as { items?: FeedItem[] }).items ?? []).filter((item) => item.type === "video"),
   );
-  return selectFeed(bundled, languages, topics, disliked, 24, topicsByLanguage);
+  return selectVideoFeed(bundled, languages, topics, disliked, topicsByLanguage);
 }
 
 async function postFeedback(itemId: string, type: string) {

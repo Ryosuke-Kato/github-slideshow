@@ -1,4 +1,9 @@
-import { canonicalizeTopics, DEFAULT_LANGUAGES, DEFAULT_TOPICS } from "../data/content";
+import {
+  canonicalizeLanguage,
+  canonicalizeTopics,
+  DEFAULT_LANGUAGES,
+  DEFAULT_TOPICS,
+} from "../data/content";
 
 export type Reaction = "like" | "dislike" | "none";
 
@@ -30,7 +35,7 @@ const NEWS_API_KEY = "currents.newsapiorg.key.v1";
 const LEGACY_NEWS_API_KEY = "currents.newsapi.key.v1";
 
 export const defaultSettings = (): UserSettings => ({
-  languages: ["English", "Français", "中文"],
+  languages: ["English", "Français", "Simplified Chinese"],
   commonTopics: ["Politics", "Engineering - IT"],
   topicsByLanguage: {},
   focusedLanguage: "English",
@@ -54,25 +59,32 @@ function stripCommonFromLanguageMap(
 
 function normalizeSettings(raw: Partial<UserSettings> & { topics?: string[] }): UserSettings {
   const defaults = defaultSettings();
-  let languages = [...(raw.languages ?? defaults.languages)];
+  let languages = [...new Set((raw.languages ?? defaults.languages).map(canonicalizeLanguage))];
   const commonTopics = canonicalizeTopics(
     raw.commonTopics ??
       raw.topics ?? // migrate v1 flat topics → common
       defaults.commonTopics,
   );
-  const topicsByLanguage = stripCommonFromLanguageMap(
-    raw.topicsByLanguage ?? {},
-    commonTopics,
-  );
-  let focusedLanguage = raw.focusedLanguage ?? languages[0] ?? null;
+  const migratedTopicsByLanguage: Record<string, string[]> = {};
+  for (const [lang, topics] of Object.entries(raw.topicsByLanguage ?? {})) {
+    const nextLang = canonicalizeLanguage(lang);
+    migratedTopicsByLanguage[nextLang] = [
+      ...(migratedTopicsByLanguage[nextLang] ?? []),
+      ...topics,
+    ];
+  }
+  const topicsByLanguage = stripCommonFromLanguageMap(migratedTopicsByLanguage, commonTopics);
+  let focusedLanguage = raw.focusedLanguage
+    ? canonicalizeLanguage(raw.focusedLanguage)
+    : languages[0] ?? null;
   if (focusedLanguage && !languages.includes(focusedLanguage)) {
     focusedLanguage = languages[0] ?? null;
   }
-  const allowed = new Set([...DEFAULT_LANGUAGES, ...(raw.customLanguages ?? [])]);
-  let firstLanguage =
-    raw.firstLanguage && allowed.has(raw.firstLanguage)
-      ? raw.firstLanguage
-      : defaults.firstLanguage;
+  const allowed = new Set([...DEFAULT_LANGUAGES, ...(raw.customLanguages ?? []).map(canonicalizeLanguage)]);
+  let firstLanguage = raw.firstLanguage
+    ? canonicalizeLanguage(raw.firstLanguage)
+    : defaults.firstLanguage;
+  if (!allowed.has(firstLanguage)) firstLanguage = defaults.firstLanguage;
   // Leftmost selected language is first language (UI + translator).
   if (languages.length > 0) {
     if (languages.includes(firstLanguage) && languages[0] !== firstLanguage) {

@@ -643,6 +643,8 @@ const PT: UiCopy = {
 const BY_LANGUAGE: Record<string, UiCopy> = {
   English: EN,
   Français: FR,
+  "Simplified Chinese": ZH,
+  "Traditional Chinese": ZH,
   中文: ZH,
   Español: ES,
   日本語: JA,

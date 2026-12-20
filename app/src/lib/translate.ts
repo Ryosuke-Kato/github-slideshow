@@ -1,12 +1,18 @@
 const LANG_PAIR: Record<string, string> = {
   English: "en",
   Français: "fr",
+  "Simplified Chinese": "zh-CN",
+  "Traditional Chinese": "zh-TW",
   中文: "zh-CN",
   Español: "es",
   日本語: "ja",
   Deutsch: "de",
   Italiano: "it",
   Português: "pt",
+  Turkish: "tr",
+  Vietnamese: "vi",
+  Russian: "ru",
+  Korean: "ko",
 };
 
 export function languageCode(name: string): string {
@@ -43,7 +49,7 @@ export async function translateText(
 export function speakText(text: string, language: string): void {
   if (typeof window === "undefined" || !window.speechSynthesis) return;
   window.speechSynthesis.cancel();
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = languageCode(language);
-  window.speechSynthesis.speak(utterance);
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = languageCode(language);
+  window.speechSynthesis.speak(utter);
 }

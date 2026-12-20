@@ -74,7 +74,7 @@ for (let i = 0; i < 20; i += 1) {
     id: `ep-${i}`,
     language: "Español",
     source: "EL PAÍS",
-    topic: "Culture - Fashion",
+    topic: "Culture",
     title: `elpais ${i}`,
     publishedAt: new Date(Date.now() - i * 1000).toISOString(),
   });
