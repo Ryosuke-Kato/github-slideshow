@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { getCatalog, ingestAgeMs, ingestAll } from "./server/ingest.mjs";
 import { mixFeed, diversifyWithinLanguage, diversifyPublishers, capPerSource } from "./server/mixer.mjs";
 import { isSafeHttpUrl } from "./server/text.mjs";
+import { getViewer, viewerKey } from "./server/viewer.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const dist = path.join(__dirname, "dist");
@@ -49,8 +50,7 @@ function touchUser(key, state) {
   }
 }
 
-function userState(userId) {
-  const key = sanitizeId(userId || "anon", 80) || "anon";
+function userState(key) {
   const existing = feedback.get(key);
   if (existing) {
     touchUser(key, existing);
@@ -66,19 +66,39 @@ function userState(userId) {
   return created;
 }
 
+function emptyState() {
+  return {
+    disliked: new Set(),
+    read: new Set(),
+    likedTopics: new Map(),
+    keywordScore: new Map(),
+  };
+}
+
+/**
+ * Refresh on schedule only. An empty catalog after a crawl must not trigger
+ * another full ingest on every request (resource exhaustion).
+ */
 async function ensureCatalog() {
-  if (getCatalog().length === 0 || ingestAgeMs() > REFRESH_MS) {
+  if (ingestAgeMs() > REFRESH_MS) {
     await ingestAll();
   }
   return getCatalog();
 }
 
 app.get("/api/health", (_req, res) => {
+  res.setHeader("Cache-Control", "private, no-store");
   res.json({ ok: true, articles: getCatalog().length });
 });
 
 app.post("/api/feed", async (req, res) => {
+  res.setHeader("Cache-Control", "private, no-store");
   try {
+    const identity = await getViewer(req);
+    const key = viewerKey(identity);
+    // Personalize only for a verified viewer; never from body.userId.
+    const state = key ? userState(key) : emptyState();
+
     const languages = Array.isArray(req.body?.languages) ? req.body.languages.slice(0, 8) : [];
     const topics = Array.isArray(req.body?.topics) ? req.body.topics.slice(0, 12) : [];
     const topicsByLanguage =
@@ -86,7 +106,6 @@ app.post("/api/feed", async (req, res) => {
         ? req.body.topicsByLanguage
         : {};
     const pageSize = Math.min(40, Math.max(1, Number(req.body?.pageSize) || 40));
-    const state = userState(req.body?.userId);
     const catalog = await ensureCatalog();
 
     const byLanguage = {};
@@ -151,6 +170,7 @@ app.post("/api/feed", async (req, res) => {
 });
 
 app.get("/api/item/:id", async (req, res) => {
+  res.setHeader("Cache-Control", "private, no-store");
   const catalog = await ensureCatalog();
   const item = catalog.find((entry) => entry.id === req.params.id);
   if (!item || !isSafeHttpUrl(item.url)) {
@@ -160,14 +180,22 @@ app.get("/api/item/:id", async (req, res) => {
   res.json({ item: publicItem(item, []) });
 });
 
-app.post("/api/feedback", (req, res) => {
+app.post("/api/feedback", async (req, res) => {
+  res.setHeader("Cache-Control", "private, no-store");
+  const identity = await getViewer(req);
+  const key = viewerKey(identity);
+  if (!key) {
+    res.status(401).json({ error: "unauthorized", reason: identity?.reason || "missing_viewer" });
+    return;
+  }
+
   const type = String(req.body?.type || "");
   const itemId = sanitizeId(req.body?.itemId);
   if (!itemId || !["save", "like", "click", "dislike", "read"].includes(type)) {
     res.status(400).json({ error: "invalid feedback" });
     return;
   }
-  const state = userState(req.body?.userId);
+  const state = userState(key);
   const item = getCatalog().find((entry) => entry.id === itemId);
   if (type === "dislike") {
     state.disliked.add(itemId);
@@ -182,9 +210,9 @@ app.post("/api/feedback", (req, res) => {
     state.likedTopics.set(item.topic, (state.likedTopics.get(item.topic) || 0) + weight);
     trimMap(state.likedTopics, MAX_SCORE_ENTRIES);
     for (const keyword of (item.keywords || []).slice(0, 12)) {
-      const key = sanitizeId(keyword, 64);
-      if (!key) continue;
-      state.keywordScore.set(key, (state.keywordScore.get(key) || 0) + weight);
+      const kw = sanitizeId(keyword, 64);
+      if (!kw) continue;
+      state.keywordScore.set(kw, (state.keywordScore.get(kw) || 0) + weight);
     }
     trimMap(state.keywordScore, MAX_SCORE_ENTRIES);
   }

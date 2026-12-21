@@ -55,16 +55,7 @@ interface AppContextValue {
 }
 
 const AppContext = createContext<AppContextValue | null>(null);
-const USER_KEY = "currents.user.v1";
 const READ_KEY = "currents.read.v1";
-
-function userId(): string {
-  const existing = localStorage.getItem(USER_KEY);
-  if (existing) return existing;
-  const created = `u-${Math.random().toString(36).slice(2, 10)}`;
-  localStorage.setItem(USER_KEY, created);
-  return created;
-}
 
 function loadRead(): string[] {
   try {
@@ -90,7 +81,6 @@ async function loadFeedItems(
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        userId: userId(),
         languages,
         topics,
         topicsByLanguage,
@@ -141,7 +131,7 @@ async function postFeedback(itemId: string, type: string) {
     await fetch("/api/feedback", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ userId: userId(), itemId, type }),
+      body: JSON.stringify({ itemId, type }),
     });
   } catch {
     // Local reactions still apply if the feed API is briefly unavailable.
