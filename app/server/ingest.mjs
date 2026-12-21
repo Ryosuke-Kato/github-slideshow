@@ -189,6 +189,8 @@ function cluster(items) {
 }
 
 export async function ingestAll() {
+  // Deduplicate while a crawl is in flight. Callers must not bypass this by
+  // re-entering when the previous crawl left an empty catalog (see ensureCatalog).
   if (ingesting) return ingesting;
   ingesting = (async () => {
     const feeds = await loadFeeds();
@@ -209,10 +211,11 @@ export async function ingestAll() {
       }
       await new Promise((resolve) => setTimeout(resolve, 400));
     }
+    // Stamp lastIngestAt even when zero articles so empty crawls cool down.
     catalog = collected;
     lastIngestAt = Date.now();
     console.log(`ingest: ${catalog.length} articles`);
-    void refineCatalog();
+    if (catalog.length > 0) void refineCatalog();
     return catalog;
   })().finally(() => {
     ingesting = null;
