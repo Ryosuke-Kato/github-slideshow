@@ -139,24 +139,26 @@ function languagePick(
   return null;
 }
 
-export function selectFeed(
+const FEED_POOL_CAP = 400;
+
+/** Build a stable, language-balanced ranking (larger than one screen) for paging. */
+export function rankFeedPool(
   catalog: FeedItem[],
   languages: string[],
   topics: string[],
   disliked: Set<string>,
-  pageSize: number,
   topicsByLanguage: Record<string, string[]> = {},
+  excludeIds: Set<string> = new Set(),
 ): FeedItem[] {
   const byLanguage: Record<string, FeedItem[]> = {};
   for (const lang of languages) byLanguage[lang] = [];
   const ranked = catalog
     .filter((item) => languages.length === 0 || languages.includes(item.language))
-    .filter((item) => !disliked.has(item.id))
+    .filter((item) => !disliked.has(item.id) && !excludeIds.has(item.id))
     .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
 
   const activeLangs =
     languages.length > 0 ? languages : [...new Set(ranked.map((item) => item.language))];
-  const perLangQuota = Math.max(1, Math.ceil(pageSize / Math.max(1, activeLangs.length)));
 
   for (const lang of activeLangs) {
     const inLang = ranked.filter((item) => item.language === lang);
@@ -173,20 +175,47 @@ export function selectFeed(
       seen.add(key);
       return [entry.item];
     });
-    // Cap only when multiple publishers compete; a sole channel may fill its language share.
+    // Soft per-source cap so the pool stays deep enough for endless scroll.
     const sourceCount = new Set(unique.map((item) => item.source || "unknown")).size;
     const maxPerSource =
-      sourceCount <= 1
-        ? perLangQuota
-        : Math.max(2, Math.ceil(perLangQuota / Math.min(3, sourceCount)));
+      sourceCount <= 1 ? unique.length : Math.max(6, Math.ceil(unique.length / Math.min(6, sourceCount)));
     byLanguage[lang] = diversifyWithinLanguage(capPerSource(unique, maxPerSource));
   }
 
-  const mixed = mixFeed(byLanguage, activeLangs, pageSize);
-  // Global publisher cap so one account cannot dominate the visible page,
-  // but never below a language's equal share when that language has only one source.
-  const globalCap = Math.max(perLangQuota, Math.ceil(pageSize / Math.max(4, activeLangs.length + 1)));
+  const mixed = mixFeed(byLanguage, activeLangs, FEED_POOL_CAP);
+  const globalCap = Math.max(8, Math.ceil(FEED_POOL_CAP / Math.max(4, activeLangs.length + 1)));
   return diversifyPublishers(capPerSource(mixed, globalCap));
+}
+
+export function selectFeed(
+  catalog: FeedItem[],
+  languages: string[],
+  topics: string[],
+  disliked: Set<string>,
+  pageSize: number,
+  topicsByLanguage: Record<string, string[]> = {},
+  page = 0,
+  excludeIds: Set<string> = new Set(),
+): FeedItem[] {
+  const pool = rankFeedPool(catalog, languages, topics, disliked, topicsByLanguage, excludeIds);
+  const start = Math.max(0, page) * pageSize;
+  return pool.slice(start, start + pageSize);
+}
+
+export function selectFeedPage(
+  catalog: FeedItem[],
+  languages: string[],
+  topics: string[],
+  disliked: Set<string>,
+  pageSize: number,
+  topicsByLanguage: Record<string, string[]> = {},
+  page = 0,
+  excludeIds: Set<string> = new Set(),
+): { items: FeedItem[]; hasMore: boolean } {
+  const pool = rankFeedPool(catalog, languages, topics, disliked, topicsByLanguage, excludeIds);
+  const start = Math.max(0, page) * pageSize;
+  const items = pool.slice(start, start + pageSize);
+  return { items, hasMore: start + pageSize < pool.length };
 }
 
 /** Target listed Shorts depth: up to `perCell` videos per language × topic. */

@@ -10,7 +10,7 @@ import {
 import { canonicalizeTopic, canonicalizeTopics, type FeedItem } from "../data/content";
 import feedSnapshot from "../data/feedSnapshot.json";
 import videoSnapshot from "../data/videoSnapshot.json";
-import { selectFeed, selectVideoFeed } from "../lib/mixer";
+import { selectFeedPage, selectVideoFeed } from "../lib/mixer";
 import {
   allLanguageOptions,
   allTopicOptions,
@@ -33,10 +33,13 @@ interface AppContextValue {
   videoFeed: FeedItem[];
   savedItems: FeedItem[];
   feedLoading: boolean;
+  feedLoadingMore: boolean;
+  feedHasMore: boolean;
   videoLoading: boolean;
   feedError: string;
   videoError: string;
   refreshFeed: () => void;
+  loadMoreFeed: () => void;
   toggleLanguage: (lang: string) => void;
   setLanguages: (languages: string[]) => void;
   setCommonTopics: (topics: string[]) => void;
@@ -65,17 +68,22 @@ function loadRead(): string[] {
   }
 }
 
-async function loadFeedItems(
+const FEED_PAGE_SIZE = 20;
+
+async function loadFeedPage(
   languages: string[],
   topics: string[],
   topicsByLanguage: Record<string, string[]>,
   reactions: UserReactions,
-): Promise<FeedItem[]> {
+  page: number,
+  excludeIds: string[] = [],
+): Promise<{ items: FeedItem[]; hasMore: boolean }> {
   const disliked = new Set(
     Object.entries(reactions)
       .filter(([, value]) => value.reaction === "dislike")
       .map(([id]) => id),
   );
+  const excluded = new Set(excludeIds);
   try {
     const res = await fetch("/api/feed", {
       method: "POST",
@@ -84,29 +92,53 @@ async function loadFeedItems(
         languages,
         topics,
         topicsByLanguage,
-        pageSize: 40,
+        pageSize: FEED_PAGE_SIZE,
+        page,
+        excludeIds,
       }),
       signal: AbortSignal.timeout(8000),
     });
     const type = res.headers.get("content-type") || "";
     if (res.ok && type.includes("application/json")) {
-      const data = (await res.json()) as { items?: FeedItem[] };
-      if (Array.isArray(data.items)) return data.items;
+      const data = (await res.json()) as { items?: FeedItem[]; hasMore?: boolean };
+      if (Array.isArray(data.items)) {
+        return {
+          items: data.items,
+          hasMore: Boolean(data.hasMore ?? data.items.length >= FEED_PAGE_SIZE),
+        };
+      }
     }
   } catch {
     // Published hosting serves the static snapshot when /api is absent.
   }
 
-  // Bundle the snapshot so a host that 404s /api/feed and /feed.json still has articles.
   const bundled = (feedSnapshot as { items?: FeedItem[] }).items ?? [];
   if (bundled.length > 0) {
-    return selectFeed(bundled, languages, topics, disliked, 40, topicsByLanguage);
+    return selectFeedPage(
+      bundled,
+      languages,
+      topics,
+      disliked,
+      FEED_PAGE_SIZE,
+      topicsByLanguage,
+      page,
+      excluded,
+    );
   }
 
   const snap = await fetch("/feed.json", { cache: "no-store" });
   if (!snap.ok) throw new Error("Feed snapshot unavailable");
   const data = (await snap.json()) as { items?: FeedItem[] };
-  return selectFeed(data.items ?? [], languages, topics, disliked, 40, topicsByLanguage);
+  return selectFeedPage(
+    data.items ?? [],
+    languages,
+    topics,
+    disliked,
+    FEED_PAGE_SIZE,
+    topicsByLanguage,
+    page,
+    excluded,
+  );
 }
 
 function loadVideoItems(
@@ -144,6 +176,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [feed, setFeed] = useState<FeedItem[]>([]);
   const [videoFeed, setVideoFeed] = useState<FeedItem[]>([]);
   const [feedLoading, setFeedLoading] = useState(true);
+  const [feedLoadingMore, setFeedLoadingMore] = useState(false);
+  const [feedHasMore, setFeedHasMore] = useState(true);
+  const [feedPage, setFeedPage] = useState(0);
   const [videoLoading, setVideoLoading] = useState(true);
   const [feedError, setFeedError] = useState("");
   const [videoError, setVideoError] = useState("");
@@ -161,21 +196,30 @@ export function AppProvider({ children }: { children: ReactNode }) {
     let cancelled = false;
     const run = async () => {
       setFeedLoading(true);
+      setFeedLoadingMore(false);
+      setFeedHasMore(true);
+      setFeedPage(0);
       setVideoLoading(true);
       setFeedError("");
       setVideoError("");
       try {
-        const items = await loadFeedItems(
+        const page = await loadFeedPage(
           settings.languages,
           settings.commonTopics,
           settings.topicsByLanguage,
           reactions,
+          0,
         );
-        if (!cancelled) setFeed(items);
+        if (!cancelled) {
+          setFeed(page.items);
+          setFeedHasMore(page.hasMore);
+          setFeedPage(0);
+        }
       } catch (error) {
         if (!cancelled) {
           setFeedError(error instanceof Error ? error.message : "Feed unavailable");
           setFeed([]);
+          setFeedHasMore(false);
         }
       } finally {
         if (!cancelled) setFeedLoading(false);
@@ -203,6 +247,45 @@ export function AppProvider({ children }: { children: ReactNode }) {
       cancelled = true;
     };
   }, [settings, reactions, refreshNonce]);
+
+  const loadMoreFeed = useCallback(() => {
+    if (feedLoading || feedLoadingMore || !feedHasMore) return;
+    const nextPage = feedPage + 1;
+    setFeedLoadingMore(true);
+    void (async () => {
+      try {
+        const page = await loadFeedPage(
+          settings.languages,
+          settings.commonTopics,
+          settings.topicsByLanguage,
+          reactions,
+          nextPage,
+          feed.map((item) => item.id),
+        );
+        setFeed((prev) => {
+          const seen = new Set(prev.map((item) => item.id));
+          const appended = page.items.filter((item) => !seen.has(item.id));
+          return appended.length ? [...prev, ...appended] : prev;
+        });
+        setFeedHasMore(page.hasMore && page.items.length > 0);
+        setFeedPage(nextPage);
+      } catch {
+        setFeedHasMore(false);
+      } finally {
+        setFeedLoadingMore(false);
+      }
+    })();
+  }, [
+    feed,
+    feedHasMore,
+    feedLoading,
+    feedLoadingMore,
+    feedPage,
+    reactions,
+    settings.commonTopics,
+    settings.languages,
+    settings.topicsByLanguage,
+  ]);
 
   const languageOptions = useMemo(() => allLanguageOptions(settings), [settings]);
   const topicOptions = useMemo(() => allTopicOptions(settings), [settings]);
@@ -378,10 +461,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
     videoFeed,
     savedItems,
     feedLoading,
+    feedLoadingMore,
+    feedHasMore,
     videoLoading,
     feedError,
     videoError,
     refreshFeed,
+    loadMoreFeed,
     toggleLanguage,
     setLanguages,
     setCommonTopics,

@@ -105,15 +105,25 @@ app.post("/api/feed", async (req, res) => {
       req.body?.topicsByLanguage && typeof req.body.topicsByLanguage === "object"
         ? req.body.topicsByLanguage
         : {};
-    const pageSize = Math.min(40, Math.max(1, Number(req.body?.pageSize) || 40));
+    const pageSize = Math.min(40, Math.max(1, Number(req.body?.pageSize) || 20));
+    const page = Math.max(0, Math.min(50, Number(req.body?.page) || 0));
+    const excludeIds = new Set(
+      Array.isArray(req.body?.excludeIds)
+        ? req.body.excludeIds.map((id) => sanitizeId(id)).filter(Boolean).slice(0, 400)
+        : [],
+    );
     const catalog = await ensureCatalog();
+    const POOL_CAP = 400;
 
     const byLanguage = {};
     for (const lang of languages) byLanguage[lang] = [];
 
     const ranked = catalog
       .filter((item) => languages.length === 0 || languages.includes(item.language))
-      .filter((item) => !state.disliked.has(item.id) && !state.read.has(item.id))
+      .filter(
+        (item) =>
+          !state.disliked.has(item.id) && !state.read.has(item.id) && !excludeIds.has(item.id),
+      )
       .map((item) => {
         let score = Date.parse(item.publishedAt) || 0;
         score += (state.likedTopics.get(item.topic) || 0) * 3_600_000;
@@ -149,21 +159,30 @@ app.post("/api/feed", async (req, res) => {
       });
       preferred.sort((a, b) => a.tier - b.tier || b.score - a.score);
       const unique = preferred.map(({ item }) => publicItem(item, []));
-      const perLangQuota = Math.max(1, Math.ceil(pageSize / Math.max(1, langs.length)));
       const sourceCount = new Set(unique.map((item) => item.source || "unknown")).size;
       const maxPerSource =
         sourceCount <= 1
-          ? perLangQuota
-          : Math.max(2, Math.ceil(perLangQuota / Math.min(3, sourceCount)));
+          ? unique.length
+          : Math.max(6, Math.ceil(unique.length / Math.min(6, sourceCount)));
       byLanguage[lang] = diversifyWithinLanguage(capPerSource(unique, maxPerSource));
     }
 
     const activeLangs = languages.length ? languages : Object.keys(byLanguage);
-    const mixed = mixFeed(byLanguage, activeLangs, pageSize, 0);
-    const perLangQuota = Math.max(1, Math.ceil(pageSize / Math.max(1, activeLangs.length)));
-    const globalCap = Math.max(perLangQuota, Math.ceil(pageSize / Math.max(4, activeLangs.length + 1)));
-    const items = diversifyPublishers(capPerSource(mixed, globalCap));
-    res.json({ items, total: catalog.length });
+    const pool = diversifyPublishers(
+      capPerSource(
+        mixFeed(byLanguage, activeLangs, POOL_CAP, 0),
+        Math.max(8, Math.ceil(POOL_CAP / Math.max(4, activeLangs.length + 1))),
+      ),
+    );
+    const start = page * pageSize;
+    const items = pool.slice(start, start + pageSize);
+    res.json({
+      items,
+      total: pool.length,
+      page,
+      pageSize,
+      hasMore: start + pageSize < pool.length,
+    });
   } catch (error) {
     res.status(500).json({ error: error instanceof Error ? error.message : "feed failed" });
   }

@@ -862,9 +862,22 @@ input {
 }
 
 .section-tabs {
+  position: sticky;
+  top: 0;
+  z-index: 30;
   display: flex;
   gap: 8px;
   margin: 0 0 16px;
+  padding: 10px 0 12px;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(243, 247, 244, 0.96) 0%,
+      rgba(243, 247, 244, 0.9) 70%,
+      rgba(243, 247, 244, 0) 100%
+    );
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .section-tab {
@@ -876,13 +889,15 @@ input {
   font-size: 0.84rem;
   font-weight: 700;
   color: var(--ink-soft);
-  background: rgba(255, 255, 255, 0.65);
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 6px 18px rgba(16, 35, 31, 0.06);
 }
 
 .section-tab.is-active {
   background: var(--ink);
   border-color: var(--ink);
   color: #f3f7f4;
+  box-shadow: 0 8px 20px rgba(16, 35, 31, 0.18);
 }
 
 .watch-grid {
@@ -944,12 +959,98 @@ input {
   overflow: hidden;
 }
 
+.feed-sentinel {
+  min-height: 48px;
+  display: grid;
+  place-items: center;
+  padding: 12px 0 24px;
+}
+
+.feed-sentinel__label {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+.feed-sentinel__label--done {
+  opacity: 0.35;
+}
+
 .player {
   position: relative;
   min-height: 70vh;
   border-radius: 16px;
   overflow: hidden;
   background: #10231f;
+}
+
+.page--reel {
+  margin: -22px -18px calc(var(--nav-h) * -1);
+  padding: 0;
+  min-height: calc(100% + 22px);
+}
+
+.reader-bar--overlay {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  right: 12px;
+  z-index: 5;
+  margin: 0;
+  color: #f3f7f4;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
+}
+
+.reader-bar--overlay a {
+  color: inherit;
+}
+
+.watch-reel {
+  height: calc(min(92vh, 860px) - var(--nav-h));
+  max-height: 100dvh;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  overscroll-behavior-y: contain;
+  scrollbar-width: none;
+}
+
+.watch-reel::-webkit-scrollbar {
+  display: none;
+}
+
+.watch-reel__slide {
+  height: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.player--reel {
+  height: 100%;
+  min-height: 100%;
+  border-radius: 0;
+}
+
+.watch-reel__hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--nav-h) + 10px);
+  margin: 0;
+  text-align: center;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: rgba(243, 247, 244, 0.72);
+  pointer-events: none;
+  z-index: 4;
+}
+
+html.native-app .watch-reel {
+  height: calc(100dvh - var(--nav-h) - env(safe-area-inset-bottom));
+}
+
+html.native-app .page--reel {
+  margin: calc(max(16px, env(safe-area-inset-top)) * -1) -18px
+    calc((var(--nav-h) + env(safe-area-inset-bottom) + 12px) * -1);
 }
 
 .player__frame {
