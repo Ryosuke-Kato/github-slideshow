@@ -1301,6 +1301,11 @@ html.native-app .bottom-nav {
   overflow: auto;
 }
 
+.onb-page--setup .onb-checklist--tall {
+  max-height: min(58vh, 520px);
+  flex: 1;
+}
+
 .onb-check {
   width: 100%;
   display: flex;
