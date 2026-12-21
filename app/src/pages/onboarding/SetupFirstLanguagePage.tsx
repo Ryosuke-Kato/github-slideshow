@@ -15,11 +15,7 @@ export function SetupFirstLanguagePage() {
   );
   const outside = allOptions.filter((l) => !feedLanguages.includes(l));
 
-  const [choice, setChoice] = useState(
-    feedLanguages.includes(settings.firstLanguage)
-      ? settings.firstLanguage
-      : feedLanguages[0] ?? "English",
-  );
+  const [choice, setChoice] = useState(feedLanguages[0] ?? "English");
   const [otherLang, setOtherLang] = useState(outside[0] ?? "English");
 
   function onNext() {
@@ -35,7 +31,7 @@ export function SetupFirstLanguagePage() {
     <div className="onb-page onb-page--setup">
       <p className="onb-kicker">Setting</p>
       <h1 className="onb-title">Which is your 1st language?</h1>
-      <p className="onb-body">Pick one — used for navigation labels and translations.</p>
+      <p className="onb-body">Pick one — it becomes your primary language for the feed.</p>
       <ul className="onb-checklist">
         {feedLanguages.map((lang) => {
           const checked = choice === lang;
