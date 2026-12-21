@@ -1,6 +1,8 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { TagPicker } from "../components/TagPicker";
 import { useApp } from "../context/AppContext";
+import { useAuth } from "../context/AuthContext";
 
 export function SettingsPage() {
   const {
@@ -17,6 +19,8 @@ export function SettingsPage() {
     refreshFeed,
     feedLoading,
   } = useApp();
+  const { session, signOut } = useAuth();
+  const navigate = useNavigate();
 
   const [pickerOpen, setPickerOpen] = useState(false);
   const [draftLanguages, setDraftLanguages] = useState<string[]>(settings.languages);
@@ -39,7 +43,9 @@ export function SettingsPage() {
       <header className="page-header page-header--center">
         <p className="brand">Currents</p>
         <h1>Setting</h1>
-        <p className="lede">Common topics apply to every language. Each language can also have its own topics.</p>
+        <p className="lede">
+          Common topics apply to every language. Each language can also have its own topics.
+        </p>
       </header>
 
       <TagPicker
@@ -78,7 +84,10 @@ export function SettingsPage() {
       <section className="lang-topics">
         <div className="tag-section__head">
           <h2>Topics for each language</h2>
-          <p>Each tab is a language. The open tab shows that language’s topics. Use + to type a topic for that language only.</p>
+          <p>
+            Each tab is a language. The open tab shows that language’s topics. Use + to type a topic
+            for that language only.
+          </p>
         </div>
         {settings.languages.length === 0 ? (
           <div className="empty-state empty-state--compact">
@@ -124,6 +133,23 @@ export function SettingsPage() {
         {feedLoading ? "Loading…" : "Refresh feed"}
       </button>
 
+      <section className="tag-section account-section">
+        <div className="tag-section__head">
+          <h2>Account</h2>
+          <p>{session ? `Signed in as ${session.email}` : "Not signed in"}</p>
+        </div>
+        <button
+          type="button"
+          className="tag-add-cancel account-signout"
+          onClick={() => {
+            signOut();
+            navigate("/auth", { replace: true });
+          }}
+        >
+          Sign out
+        </button>
+      </section>
+
       {pickerOpen ? (
         <div className="choice-backdrop" role="presentation" onClick={() => setPickerOpen(false)}>
           <div
@@ -140,11 +166,7 @@ export function SettingsPage() {
                 const checked = draftLanguages.includes(lang);
                 return (
                   <label key={lang} className={`choice-row ${checked ? "is-on" : ""}`}>
-                    <input
-                      type="checkbox"
-                      checked={checked}
-                      onChange={() => toggleDraft(lang)}
-                    />
+                    <input type="checkbox" checked={checked} onChange={() => toggleDraft(lang)} />
                     {lang}
                   </label>
                 );
