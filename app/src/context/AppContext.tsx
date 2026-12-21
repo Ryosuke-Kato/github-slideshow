@@ -34,6 +34,8 @@ interface AppContextValue {
   refreshFeed: () => void;
   toggleLanguage: (lang: string) => void;
   setLanguages: (languages: string[]) => void;
+  setCommonTopics: (topics: string[]) => void;
+  setFirstLanguage: (language: string) => void;
   focusLanguage: (lang: string) => void;
   toggleTopic: (topic: string) => void;
   toggleLanguageTopic: (topic: string) => void;
@@ -214,6 +216,31 @@ export function AppProvider({ children }: { children: ReactNode }) {
     }));
   };
 
+  const setCommonTopics = (topics: string[]) => {
+    const common = new Set(topics);
+    setSettings((prev) => ({
+      ...prev,
+      commonTopics: [...new Set(topics)],
+      topicsByLanguage: Object.fromEntries(
+        Object.entries(prev.topicsByLanguage)
+          .map(([lang, list]) => [lang, list.filter((topic) => !common.has(topic))] as const)
+          .filter(([, list]) => list.length > 0),
+      ),
+    }));
+  };
+
+  const setFirstLanguage = (language: string) => {
+    setSettings((prev) => {
+      const without = prev.languages.filter((lang) => lang !== language);
+      const languages = [language, ...without];
+      const focusedLanguage =
+        prev.focusedLanguage && languages.includes(prev.focusedLanguage)
+          ? prev.focusedLanguage
+          : language;
+      return { ...prev, languages, focusedLanguage };
+    });
+  };
+
   const focusLanguage = (lang: string) => {
     setSettings((prev) => ({ ...prev, focusedLanguage: lang }));
   };
@@ -326,6 +353,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
     refreshFeed,
     toggleLanguage,
     setLanguages,
+    setCommonTopics,
+    setFirstLanguage,
     focusLanguage,
     toggleTopic,
     toggleLanguageTopic,
