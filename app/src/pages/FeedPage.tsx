@@ -1,16 +1,40 @@
+import { useEffect, useRef } from "react";
 import { FeedCard } from "../components/FeedCard";
 import { SectionTabs } from "../components/SectionTabs";
 import { useApp } from "../context/AppContext";
 import { uiCopyFor } from "../lib/uiCopy";
 
 export function FeedPage() {
-  const { feed, settings, feedLoading, feedError } = useApp();
+  const {
+    feed,
+    settings,
+    feedLoading,
+    feedLoadingMore,
+    feedHasMore,
+    feedError,
+    loadMoreFeed,
+  } = useApp();
   const copy = uiCopyFor(settings.firstLanguage);
   const languageTopics = settings.languages.flatMap((lang) => settings.topicsByLanguage[lang] ?? []);
   const topicPreview = [...settings.commonTopics, ...languageTopics]
     .filter((topic, index, all) => all.indexOf(topic) === index)
     .slice(0, 4)
     .join(", ");
+  const sentinelRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const node = sentinelRef.current;
+    if (!node || feedLoading || !feedHasMore) return;
+    const root = node.closest(".phone__screen");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) loadMoreFeed();
+      },
+      { root: root instanceof Element ? root : null, rootMargin: "240px 0px", threshold: 0 },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [feedHasMore, feedLoading, feedLoadingMore, feed.length, loadMoreFeed]);
 
   return (
     <div className="page page--feed">
@@ -57,6 +81,10 @@ export function FeedPage() {
               <FeedCard item={item} />
             </div>
           ))}
+          <div ref={sentinelRef} className="feed-sentinel" aria-hidden={!feedLoadingMore}>
+            {feedLoadingMore ? <p className="feed-sentinel__label">{copy.loading}</p> : null}
+            {!feedHasMore ? <p className="feed-sentinel__label feed-sentinel__label--done">·</p> : null}
+          </div>
         </div>
       )}
     </div>
