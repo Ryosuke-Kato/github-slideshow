@@ -132,7 +132,7 @@ function mapArticle(
     topic: guessTopic(article, topics),
     imageUrl:
       article.urlToImage ||
-      "https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=640&h=360&fit=crop",
+      "/sample-article.svg",
     source: article.source?.name ?? "NewsAPI.org",
     publishedAt: article.publishedAt || new Date().toISOString(),
     url: article.url || "#",

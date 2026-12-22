@@ -1,6 +1,8 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import type { FeedItem } from "../data/content";
 import { useApp } from "../context/AppContext";
+import { SAMPLE_IMAGE, thumbnailSrc } from "../lib/media";
 import { ReactionButtons } from "./ReactionButtons";
 
 interface FeedCardProps {
@@ -20,6 +22,10 @@ function formatTime(iso: string): string {
 
 export function FeedCard({ item }: FeedCardProps) {
   const { markRead } = useApp();
+  const [imageSrc, setImageSrc] = useState(() => thumbnailSrc(item.imageUrl));
+  useEffect(() => {
+    setImageSrc(thumbnailSrc(item.imageUrl));
+  }, [item.imageUrl]);
   return (
     <article className="feed-card" data-type="news">
       <Link
@@ -28,7 +34,14 @@ export function FeedCard({ item }: FeedCardProps) {
         onClick={() => markRead(item.id)}
         aria-label={`Open ${item.title}`}
       >
-        <img src={item.imageUrl} alt="" loading="lazy" />
+        <img
+          src={imageSrc}
+          alt=""
+          loading="lazy"
+          onError={() => {
+            if (imageSrc !== SAMPLE_IMAGE) setImageSrc(SAMPLE_IMAGE);
+          }}
+        />
       </Link>
 
       <div className="feed-card__body">

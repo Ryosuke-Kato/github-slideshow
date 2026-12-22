@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { SAMPLE_IMAGE, thumbnailSrc } from "../lib/media";
 import { Link, useParams } from "react-router-dom";
 import type { FeedItem } from "../data/content";
 import feedSnapshot from "../data/feedSnapshot.json";
@@ -52,10 +53,16 @@ export function ArticlePage() {
     left: number;
   } | null>(null);
   const [phrases, setPhrases] = useState<SavedPhrase[]>(() => loadSavedPhrases());
+  const image = item ? thumbnailSrc(safeUrl(item.imageUrl) || item.imageUrl) : SAMPLE_IMAGE;
+  const [imageSrc, setImageSrc] = useState(image);
 
   useEffect(() => {
     markRead(id);
   }, [id, markRead]);
+
+  useEffect(() => {
+    setImageSrc(image);
+  }, [image]);
 
   useEffect(() => {
     saveSavedPhrases(phrases);
@@ -86,7 +93,6 @@ export function ArticlePage() {
   }, []);
 
   const url = item ? safeUrl(item.url) : "";
-  const image = item ? safeUrl(item.imageUrl) : "";
   const paragraphs = item?.paragraphs?.filter(Boolean).slice(0, 3) ?? [];
 
   return (
@@ -101,7 +107,14 @@ export function ArticlePage() {
       </header>
       {item ? (
         <article className="reader-article">
-          {image ? <img className="reader-image" src={image} alt="" /> : null}
+          <img
+            className="reader-image"
+            src={imageSrc}
+            alt=""
+            onError={() => {
+              if (imageSrc !== SAMPLE_IMAGE) setImageSrc(SAMPLE_IMAGE);
+            }}
+          />
           <h1>{item.title}</h1>
           <p className="reader-meta">
             {[item.author, item.source, item.publishedAt ? formatTime(item.publishedAt) : ""]
