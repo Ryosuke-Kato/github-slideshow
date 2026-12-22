@@ -198,7 +198,7 @@ export function selectFeed(
   excludeIds: Set<string> = new Set(),
 ): FeedItem[] {
   const pool = rankFeedPool(catalog, languages, topics, disliked, topicsByLanguage, excludeIds);
-  const start = Math.max(0, page) * pageSize;
+  const start = excludeIds.size > 0 ? 0 : Math.max(0, page) * pageSize;
   return pool.slice(start, start + pageSize);
 }
 
@@ -213,7 +213,7 @@ export function selectFeedPage(
   excludeIds: Set<string> = new Set(),
 ): { items: FeedItem[]; hasMore: boolean } {
   const pool = rankFeedPool(catalog, languages, topics, disliked, topicsByLanguage, excludeIds);
-  const start = Math.max(0, page) * pageSize;
+  const start = excludeIds.size > 0 ? 0 : Math.max(0, page) * pageSize;
   const items = pool.slice(start, start + pageSize);
   return { items, hasMore: start + pageSize < pool.length };
 }

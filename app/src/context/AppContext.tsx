@@ -4,6 +4,7 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
@@ -93,7 +94,9 @@ async function loadFeedPage(
         topics,
         topicsByLanguage,
         pageSize: FEED_PAGE_SIZE,
-        page,
+        // Shown ids are the cursor. Keep page at 0 so the server returns the
+        // next unseen slice instead of skipping ahead.
+        page: excludeIds.length > 0 ? 0 : page,
         excludeIds,
       }),
       signal: AbortSignal.timeout(8000),
@@ -178,7 +181,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [feedLoading, setFeedLoading] = useState(true);
   const [feedLoadingMore, setFeedLoadingMore] = useState(false);
   const [feedHasMore, setFeedHasMore] = useState(true);
-  const [feedPage, setFeedPage] = useState(0);
+  const loadMoreInFlight = useRef(false);
   const [videoLoading, setVideoLoading] = useState(true);
   const [feedError, setFeedError] = useState("");
   const [videoError, setVideoError] = useState("");
@@ -197,8 +200,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
     const run = async () => {
       setFeedLoading(true);
       setFeedLoadingMore(false);
+      loadMoreInFlight.current = false;
       setFeedHasMore(true);
-      setFeedPage(0);
       setVideoLoading(true);
       setFeedError("");
       setVideoError("");
@@ -213,7 +216,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
         if (!cancelled) {
           setFeed(page.items);
           setFeedHasMore(page.hasMore);
-          setFeedPage(0);
         }
       } catch (error) {
         if (!cancelled) {
@@ -249,8 +251,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, [settings, reactions, refreshNonce]);
 
   const loadMoreFeed = useCallback(() => {
-    if (feedLoading || feedLoadingMore || !feedHasMore) return;
-    const nextPage = feedPage + 1;
+    if (feedLoading || feedLoadingMore || !feedHasMore || loadMoreInFlight.current) return;
+    loadMoreInFlight.current = true;
     setFeedLoadingMore(true);
     void (async () => {
       try {
@@ -259,7 +261,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
           settings.commonTopics,
           settings.topicsByLanguage,
           reactions,
-          nextPage,
+          0,
           feed.map((item) => item.id),
         );
         setFeed((prev) => {
@@ -268,10 +270,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
           return appended.length ? [...prev, ...appended] : prev;
         });
         setFeedHasMore(page.hasMore && page.items.length > 0);
-        setFeedPage(nextPage);
       } catch {
         setFeedHasMore(false);
       } finally {
+        loadMoreInFlight.current = false;
         setFeedLoadingMore(false);
       }
     })();
@@ -280,7 +282,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
     feedHasMore,
     feedLoading,
     feedLoadingMore,
-    feedPage,
     reactions,
     settings.commonTopics,
     settings.languages,
