@@ -42,11 +42,19 @@ async function robotsAllows(pageUrl) {
     const url = new URL(pageUrl);
     const robotsUrl = `${url.origin}/robots.txt`;
     if (!robotsCache.has(robotsUrl)) {
-      const res = await fetch(robotsUrl, {
-        headers: { "User-Agent": "CurrentsBot/1.0" },
-        redirect: "follow",
-      });
-      const text = res.ok ? await res.text() : "";
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 5000);
+      let text = "";
+      try {
+        const res = await fetch(robotsUrl, {
+          signal: controller.signal,
+          headers: { "User-Agent": "CurrentsBot/1.0" },
+          redirect: "follow",
+        });
+        text = res.ok ? await res.text() : "";
+      } finally {
+        clearTimeout(timer);
+      }
       robotsCache.set(robotsUrl, text);
     }
     const robots = robotsCache.get(robotsUrl) || "";

@@ -80,10 +80,17 @@ function emptyState() {
  * another full ingest on every request (resource exhaustion).
  */
 async function ensureCatalog() {
-  if (ingestAgeMs() > REFRESH_MS) {
+  const catalog = getCatalog();
+  // Serve the current catalog immediately. A stale refresh must not stall
+  // Read paging: a full crawl takes longer than the client feed timeout.
+  if (catalog.length === 0) {
     await ingestAll();
+    return getCatalog();
   }
-  return getCatalog();
+  if (ingestAgeMs() > REFRESH_MS) {
+    void ingestAll();
+  }
+  return catalog;
 }
 
 app.get("/api/health", (_req, res) => {
@@ -174,7 +181,9 @@ app.post("/api/feed", async (req, res) => {
         Math.max(8, Math.ceil(POOL_CAP / Math.max(4, activeLangs.length + 1))),
       ),
     );
-    const start = page * pageSize;
+    // excludeIds already removes cards the client is showing. Combining that
+    // with page * pageSize would skip the next unseen slice of the pool.
+    const start = excludeIds.size > 0 ? 0 : page * pageSize;
     const items = pool.slice(start, start + pageSize);
     res.json({
       items,

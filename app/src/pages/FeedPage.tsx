@@ -24,16 +24,31 @@ export function FeedPage() {
 
   useEffect(() => {
     const node = sentinelRef.current;
-    if (!node || feedLoading || !feedHasMore) return;
+    if (!node || feedLoading || feedLoadingMore || !feedHasMore) return;
     const root = node.closest(".phone__screen");
+    const scrollRoot = root instanceof Element ? root : null;
+
+    const maybeLoad = () => {
+      const rootBox = scrollRoot?.getBoundingClientRect();
+      const nodeBox = node.getBoundingClientRect();
+      const visibleBottom = rootBox ? rootBox.bottom + 240 : window.innerHeight + 240;
+      const visibleTop = rootBox ? rootBox.top - 240 : -240;
+      if (nodeBox.top <= visibleBottom && nodeBox.bottom >= visibleTop) loadMoreFeed();
+    };
+
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) loadMoreFeed();
       },
-      { root: root instanceof Element ? root : null, rootMargin: "240px 0px", threshold: 0 },
+      { root: scrollRoot, rootMargin: "240px 0px", threshold: 0 },
     );
     observer.observe(node);
-    return () => observer.disconnect();
+    maybeLoad();
+    scrollRoot?.addEventListener("scroll", maybeLoad, { passive: true });
+    return () => {
+      observer.disconnect();
+      scrollRoot?.removeEventListener("scroll", maybeLoad);
+    };
   }, [feedHasMore, feedLoading, feedLoadingMore, feed.length, loadMoreFeed]);
 
   return (
