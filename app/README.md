@@ -29,16 +29,21 @@ The API listens on port 8787. Vite proxies `/api` to it.
 
 No NewsAPI key is required. YouTube videos are not shown.
 
-## Android demo (Capacitor)
+## Android test build (Capacitor)
+
+Sideload APK for device testing and quick fixes. Version lives in one file: `android-version.json`.
 
 ```bash
 cd app
 npm install
-./scripts/build-android-demo.sh
-adb install -r demo/currents-debug.apk
+npm run android:bump          # optional: raise versionCode and patch versionName
+npm run android:test          # or: npm run android:test -- --bump
+adb install -r demo/currents-test.apk
 ```
 
-The demo APK is built locally and is not committed. Rebuild before installing on a phone.
+The launcher name is **Currents Test**. `versionCode` must increase for Android to accept an update. The APK is signed with the shared test keystore `android/app/currents-test.keystore` (sideload only, not Play Store). Binaries are not committed.
+
+GitHub Actions → **Android test APK** builds the current version and uploads `currents-test.apk` as a workflow artifact.
 
 ## iOS / TestFlight (Capacitor)
 
@@ -78,5 +83,5 @@ Or run the **iOS TestFlight** GitHub Action (`workflow_dispatch`) after adding t
 ### Notes
 
 - Preferences and reactions persist in `localStorage`.
-- Debug APK is unsigned for sideload demos only.
+- Android test APKs are signed with the shared sideload test key, not a Play Store key.
 - `ITSAppUsesNonExemptEncryption` is set to false for TestFlight export compliance.

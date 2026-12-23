@@ -1528,6 +1528,13 @@ html.native-app .page--reel {
   line-height: 1.4;
 }
 
+.settings-version {
+  margin: -8px 0 16px;
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+  text-align: center;
+}
+
 .bottom-nav {
   position: absolute;
   left: 0;
