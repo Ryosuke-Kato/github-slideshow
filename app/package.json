@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "dev:api": "node --experimental-strip-types server.mjs",
-    "test:balance": "node scripts/test-language-balance.mjs && node scripts/test-mixer-balance.mjs && node --experimental-strip-types scripts/test-flashcards.mjs && node scripts/test-watch-kpi.mjs && npx --yes tsx scripts/test-feed-paging.mjs",
+    "test:balance": "node scripts/test-language-balance.mjs && node scripts/test-mixer-balance.mjs && node --experimental-strip-types scripts/test-flashcards.mjs && node scripts/test-watch-kpi.mjs && npx --yes tsx scripts/test-feed-paging.mjs && node scripts/test-extract.mjs",
     "build": "tsc -b && node scripts/write-feed.mjs && node scripts/write-videos.mjs && vite build",
     "start": "node --experimental-strip-types server.mjs",
     "lint": "oxlint",

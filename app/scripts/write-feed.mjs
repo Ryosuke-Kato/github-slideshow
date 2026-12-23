@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 process.env.CURRENTS_SNAPSHOT = "1";
 const { ingestAll } = await import("../server/ingest.mjs");
 const { fetchArticleDetails } = await import("../server/extract.mjs");
+const { isReadableBody } = await import("../server/text.mjs");
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const items = await ingestAll();
@@ -11,8 +12,12 @@ const visible = items.filter((item) => !item.hidden);
 
 async function enrich(item) {
   const details = await fetchArticleDetails(item.url);
-  const extracted = details?.paragraphs?.length ? details.paragraphs : item.paragraphs || [];
-  const paragraphs = extracted.length ? extracted : item.lead && item.lead.length >= 40 ? [item.lead] : [];
+  const extracted = (details?.paragraphs?.length ? details.paragraphs : item.paragraphs || []).filter((paragraph) =>
+    isReadableBody(paragraph),
+  );
+  const lead = item.lead && isReadableBody(item.lead) ? [item.lead] : [];
+  const paragraphs = extracted.length ? extracted : lead;
+  const imageUrl = details?.imageUrl || item.imageUrl || "/sample-article.svg";
   return {
     id: item.id,
     type: "news",
@@ -22,7 +27,7 @@ async function enrich(item) {
     topic: item.topic,
     topics: item.topics || [item.topic],
     keywords: item.keywords || [],
-    imageUrl: details?.imageUrl || item.imageUrl,
+    imageUrl,
     source: details?.publisher || item.source,
     author: (() => {
       const author = details?.author || item.author || "";

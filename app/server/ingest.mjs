@@ -10,20 +10,28 @@ import {
   cleanHeadline,
   decodeEntities,
   extractKeywordsFallback,
-  isSafeHttpUrl,
+  isReadableBody,
   matchesExpectedLanguage,
   cosine,
 } from "./text.mjs";
 import { embedItem, extractKeywords } from "./keywords.mjs";
-import { paragraphsFromHtml } from "./extract.mjs";
+import {
+  SAMPLE_IMAGE,
+  fetchArticleDetails,
+  paragraphsFromHtml,
+  paragraphsFromText,
+  resolveImageUrl,
+} from "./extract.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const parser = new Parser({
   timeout: 15000,
   headers: { "User-Agent": "CurrentsBot/1.0 (+https://currents-e6bf.apps.grok.bot)" },
+  customFields: {
+    item: ["media:content", "media:thumbnail", "media:group", "content:encoded", "itunes:image"],
+  },
 });
 
-const robotsCache = new Map();
 let catalog = [];
 let lastIngestAt = 0;
 let ingesting = null;
@@ -37,75 +45,51 @@ async function loadFeeds() {
   return JSON.parse(raw);
 }
 
-async function robotsAllows(pageUrl) {
-  try {
-    const url = new URL(pageUrl);
-    const robotsUrl = `${url.origin}/robots.txt`;
-    if (!robotsCache.has(robotsUrl)) {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 5000);
-      let text = "";
-      try {
-        const res = await fetch(robotsUrl, {
-          signal: controller.signal,
-          headers: { "User-Agent": "CurrentsBot/1.0" },
-          redirect: "follow",
-        });
-        text = res.ok ? await res.text() : "";
-      } finally {
-        clearTimeout(timer);
-      }
-      robotsCache.set(robotsUrl, text);
+function mediaUrl(value) {
+  if (!value) return "";
+  if (typeof value === "string") return value.trim();
+  if (Array.isArray(value)) {
+    for (const entry of value) {
+      const url = mediaUrl(entry);
+      if (url) return url;
     }
-    const robots = robotsCache.get(robotsUrl) || "";
-    const lines = robots.split(/\r?\n/);
-    let active = false;
-    for (const line of lines) {
-      const trimmed = line.trim();
-      if (/^user-agent:\s*\*/i.test(trimmed) || /^user-agent:\s*currentsbot/i.test(trimmed)) {
-        active = true;
-        continue;
-      }
-      if (/^user-agent:/i.test(trimmed)) active = false;
-      if (active && /^disallow:\s*\/\s*$/i.test(trimmed)) return false;
-    }
-    return true;
-  } catch {
-    return true;
+    return "";
   }
+  return String(value.url || value.href || value.$?.url || value.$?.href || "").trim();
 }
 
-function rssImage(item) {
-  const media = item.enclosure?.url || item["media:content"]?.url || item["media:thumbnail"]?.url;
-  if (media && isSafeHttpUrl(media)) return media;
-  const html = String(item.content || item["content:encoded"] || "");
-  const match = html.match(/<img[^>]+src=["']([^"']+)["']/i);
-  if (match && isSafeHttpUrl(match[1])) return match[1];
+function upgradeThumb(url) {
+  return String(url || "").replace(/\/ace\/(?:standard|branded_news)\/\d+\//, "/ace/standard/976/");
+}
+
+function rssImage(item, pageUrl) {
+  const enclosureType = String(item.enclosure?.type || "");
+  const enclosureUrl =
+    !enclosureType || enclosureType.startsWith("image/") ? mediaUrl(item.enclosure) : "";
+  const candidates = [
+    enclosureUrl,
+    mediaUrl(item["media:content"]),
+    mediaUrl(item["media:thumbnail"]),
+    mediaUrl(item["media:group"]?.["media:content"]),
+    mediaUrl(item["media:group"]?.["media:thumbnail"]),
+    mediaUrl(item["itunes:image"]),
+    mediaUrl(item.itunes?.image),
+  ];
+  const html = String(item["content:encoded"] || item.content || item.summary || "");
+  const fromHtml =
+    html.match(/<img[^>]+(?:src|data-src)=["']([^"']+)["']/i)?.[1] ||
+    html.match(/https?:\/\/(?:cdn-images|miro\.medium|imgu\.web\.nhk)[^"'\\\s>]+\.(?:jpg|jpeg|png|webp)/i)?.[0] ||
+    "";
+  candidates.push(fromHtml);
+  for (const candidate of candidates) {
+    const resolved = resolveImageUrl(upgradeThumb(candidate), pageUrl);
+    if (resolved) return resolved;
+  }
   return "";
 }
 
-async function fetchOgImage(pageUrl) {
-  if (!(await robotsAllows(pageUrl))) return "";
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 8000);
-  try {
-    const res = await fetch(pageUrl, {
-      signal: controller.signal,
-      headers: { "User-Agent": "CurrentsBot/1.0" },
-      redirect: "follow",
-    });
-    if (!res.ok) return "";
-    const html = (await res.text()).slice(0, 120_000);
-    const og =
-      html.match(/property=["']og:image["'][^>]*content=["']([^"']+)["']/i) ||
-      html.match(/content=["']([^"']+)["'][^>]*property=["']og:image["']/i);
-    const image = og?.[1] || "";
-    return isSafeHttpUrl(image) ? image : "";
-  } catch {
-    return "";
-  } finally {
-    clearTimeout(timer);
-  }
+function isSampleImage(url) {
+  return !url || url === SAMPLE_IMAGE || /unsplash\.com\/photo-1504711434969/i.test(url);
 }
 
 function leadFrom(item) {
@@ -129,7 +113,9 @@ function leadForReader(item, fallback) {
 
 function rssParagraphs(item) {
   const html = String(item["content:encoded"] || item.content || "");
-  return paragraphsFromHtml(html);
+  const fromHtml = paragraphsFromHtml(html).filter((paragraph) => isReadableBody(paragraph));
+  if (fromHtml.length > 0) return fromHtml;
+  return paragraphsFromText(item.contentSnippet || item.summary || item.content || html);
 }
 
 async function mapItem(feed, item) {
@@ -143,8 +129,8 @@ async function mapItem(feed, item) {
   if (!matchesExpectedLanguage(sample, feed.lang, guessed)) return null;
   const categories = (item.categories || []).map((c) => String(c));
   const topics = classifyTopics(title, lead, categories, feed.defaultTopic);
-  let imageUrl = rssImage(item);
-  if (!imageUrl && process.env.CURRENTS_SNAPSHOT !== "1") imageUrl = await fetchOgImage(url);
+  // Keep the crawl fast: RSS media first, article-page images during enrich.
+  const imageUrl = rssImage(item, url);
   const keywords = extractKeywordsFallback(title, lead);
   const embedding = null;
   const publishedAt = item.isoDate || item.pubDate || new Date().toISOString();
@@ -157,9 +143,7 @@ async function mapItem(feed, item) {
     topic: topics[0],
     topics,
     keywords,
-    imageUrl:
-      imageUrl ||
-      "https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=640&h=360&fit=crop",
+    imageUrl: imageUrl || SAMPLE_IMAGE,
     source: feed.publisher,
     author: String(item.creator || item.author || "").replace(/^https?:\/\/\S+$/, "").slice(0, 80),
     publishedAt: new Date(publishedAt).toISOString(),
@@ -223,7 +207,12 @@ export async function ingestAll() {
     catalog = collected;
     lastIngestAt = Date.now();
     console.log(`ingest: ${catalog.length} articles`);
-    if (catalog.length > 0) void refineCatalog();
+    if (catalog.length > 0) {
+      void (async () => {
+        await refineCatalog();
+        if (process.env.CURRENTS_SNAPSHOT !== "1") await enrichCatalog();
+      })();
+    }
     return catalog;
   })().finally(() => {
     ingesting = null;
@@ -249,6 +238,48 @@ async function refineCatalog() {
   }
   catalog = cluster(snapshot).filter((item) => !item.hidden);
   console.log(`refine: ${catalog.length} visible articles`);
+}
+
+async function enrichCatalog() {
+  const snapshot = catalog;
+  const pending = snapshot
+    .filter((item) => isSampleImage(item.imageUrl) || !(item.paragraphs || []).length)
+    .concat(snapshot.filter((item) => !isSampleImage(item.imageUrl) && (item.paragraphs || []).length));
+  const concurrency = 6;
+  let filledImages = 0;
+  let filledText = 0;
+  for (let i = 0; i < pending.length; i += concurrency) {
+    if (catalog !== snapshot) return;
+    const batch = pending.slice(i, i + concurrency);
+    await Promise.all(
+      batch.map(async (item) => {
+        try {
+          const details = await fetchArticleDetails(item.url);
+          if (!details) return;
+          if (details.imageUrl && isSampleImage(item.imageUrl)) {
+            item.imageUrl = details.imageUrl;
+            filledImages += 1;
+          } else if (details.imageUrl && /\/ace\/(?:standard|ws)\/240\//.test(item.imageUrl || "")) {
+            item.imageUrl = details.imageUrl;
+          }
+          const paragraphs = (details.paragraphs || []).filter((paragraph) => isReadableBody(paragraph));
+          if (paragraphs.length > (item.paragraphs || []).length) {
+            item.paragraphs = paragraphs;
+            filledText += 1;
+          }
+          if (details.author && !item.author) item.author = details.author;
+        } catch {
+          // Keep the RSS fields when the article page cannot be read.
+        }
+      }),
+    );
+    if (i === 0 || (i / concurrency) % 20 === 0) {
+      console.log(`enrich: ${Math.min(i + concurrency, pending.length)}/${pending.length}`);
+    }
+  }
+  if (catalog === snapshot) {
+    console.log(`enrich: images+${filledImages} text+${filledText} of ${snapshot.length}`);
+  }
 }
 
 export function ingestAgeMs() {

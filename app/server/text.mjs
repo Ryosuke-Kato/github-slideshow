@@ -39,17 +39,52 @@ const TOPIC_HINTS = {
   "Human Rights": ["human rights", "rights", "freedom", "droits humains", "人权", "人権", "인권", "права человека", "insan hakları", "nhân quyền"],
 };
 
+const NAMED_ENTITIES = {
+  amp: "&",
+  lt: "<",
+  gt: ">",
+  quot: '"',
+  apos: "'",
+  nbsp: " ",
+  hellip: "…",
+  mdash: "—",
+  ndash: "–",
+  rsquo: "’",
+  lsquo: "‘",
+  rdquo: "”",
+  ldquo: "“",
+  bull: "•",
+};
+
 export function decodeEntities(value) {
   return String(value ?? "")
     .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/&#x27;/gi, "'")
-    .replace(/&#(\d+);/g, (_, code) => String.fromCharCode(Number(code)))
-    .replace(/&nbsp;/g, " ");
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => {
+      const code = Number.parseInt(hex, 16);
+      return Number.isFinite(code) ? String.fromCodePoint(code) : "";
+    })
+    .replace(/&#(\d+);/g, (_, code) => {
+      const value = Number(code);
+      return Number.isFinite(value) ? String.fromCodePoint(value) : "";
+    })
+    .replace(/&([a-z]+);/gi, (match, name) => NAMED_ENTITIES[name.toLowerCase()] ?? match);
+}
+
+export function isReadableBody(text) {
+  const value = String(text || "").replace(/\s+/g, " ").trim();
+  if (value.length < 24) return false;
+  if (/\uFFFD/.test(value)) return false;
+  if (/&#x?[0-9a-f]+;/i.test(value)) return false;
+  if (/https?:\/\/\S+\.(?:jpg|jpeg|png|gif|webp|svg)(?:\?\S*)?/i.test(value) && value.length < 80) {
+    return false;
+  }
+  const letters = value.match(/\p{L}/gu) || [];
+  if (letters.length < 16) return false;
+  if (letters.length / value.length < 0.45) return false;
+  const cjk = /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/u.test(value);
+  if (!cjk && !/\s/.test(value) && value.length > 32) return false;
+  if (/^[A-Za-z0-9+/=_-]{32,}$/.test(value)) return false;
+  return true;
 }
 
 export function cleanHeadline(raw) {

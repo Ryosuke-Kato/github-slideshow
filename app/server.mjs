@@ -3,7 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { getCatalog, ingestAgeMs, ingestAll } from "./server/ingest.mjs";
 import { mixFeed, diversifyWithinLanguage, diversifyPublishers, capPerSource } from "./server/mixer.mjs";
-import { isSafeHttpUrl } from "./server/text.mjs";
+import { isReadableBody, isSafeHttpUrl } from "./server/text.mjs";
 import { getViewer, viewerKey } from "./server/viewer.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -259,12 +259,12 @@ function publicItem(item, selectedTopics) {
     language: item.language,
     topic,
     keywords: item.keywords || [],
-    imageUrl: item.imageUrl,
+    imageUrl: item.imageUrl || "/sample-article.svg",
     source: item.source,
     author: item.author || "",
     publishedAt: item.publishedAt,
     url: item.url,
-    paragraphs: item.paragraphs || [],
+    paragraphs: (item.paragraphs || []).filter((paragraph) => isReadableBody(paragraph)),
   };
 }
 
