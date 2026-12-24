@@ -1,4 +1,6 @@
+import { Capacitor } from "@capacitor/core";
 import { useState } from "react";
+import { appVersionCode, appVersionName } from "../appVersion";
 import { SortableLanguageCloud } from "../components/SortableLanguageCloud";
 import { topicLabel } from "../data/content";
 import { useApp } from "../context/AppContext";
@@ -145,6 +147,11 @@ export function SettingsPage() {
       </section>
 
       <p className="settings-note">{copy.settingsNote}</p>
+      {Capacitor.isNativePlatform() ? (
+        <p className="settings-version">
+          Test build {appVersionName}-test ({appVersionCode})
+        </p>
+      ) : null}
 
       <button type="button" className="tag-add-confirm" onClick={() => refreshFeed()} disabled={feedLoading}>
         {feedLoading ? copy.loading : copy.refreshFeed}

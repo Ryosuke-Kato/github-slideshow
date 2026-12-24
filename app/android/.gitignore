@@ -5,8 +5,7 @@
 *.aar
 *.ap_
 *.aab
-# Sideload demo APK lives outside android/ under app/demo/
-!../demo/currents-debug.apk
+# Sideload test APKs are built locally under app/demo/ and are not committed.
 
 # Files for the ART/Dalvik VM
 *.dex
@@ -58,6 +57,8 @@ captures/
 # Uncomment the following lines if you do not want to check your keystore files in.
 #*.jks
 #*.keystore
+# Shared sideload test key is committed so rebuilt APKs can update in place.
+!app/currents-test.keystore
 
 # External native build folder generated in Android Studio 2.2 and later
 .externalNativeBuild

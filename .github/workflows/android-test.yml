@@ -1,0 +1,44 @@
+# Build a sideload test APK. Download the artifact from the Actions run.
+# Bump app/android-version.json (or npm run android:bump) before re-running
+# so phones accept the new APK as an update.
+name: Android test APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Install npm deps
+        run: npm ci
+
+      - name: Build test APK
+        run: bash scripts/build-android-test.sh
+
+      - name: Upload test APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: currents-test-apk
+          path: |
+            app/demo/currents-test.apk
+            app/demo/currents-test-*.apk
+          if-no-files-found: error

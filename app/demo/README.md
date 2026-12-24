@@ -1,11 +1,17 @@
-# Currents Android demo APK
+# Currents Android test APK
 
-Build a **debug** APK locally for sideloading onto Android devices or emulators. The binary is not committed (it goes stale quickly and should not ship with the web app).
+Build a sideload **test** APK for phones and emulators. The binary is not committed.
+
+Version is stored in `../android-version.json`. Bump it before each new test build so Android treats the APK as an update.
 
 ```bash
 cd ..
-./scripts/build-android-demo.sh
-adb install -r demo/currents-debug.apk
+npm run android:bump
+npm run android:test
+adb install -r demo/currents-test.apk
 ```
 
-Package id: `com.currents.news`. Not signed for Play Store distribution.
+- Package id: `com.currents.news`
+- Launcher name: Currents Test
+- Signed with the shared test keystore (not Play Store)
+- Settings shows the installed test version on device

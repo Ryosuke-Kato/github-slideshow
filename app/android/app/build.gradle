@@ -1,5 +1,10 @@
 apply plugin: 'com.android.application'
 
+def currentsVersionFile = rootProject.file("../android-version.json")
+def currentsVersion = new groovy.json.JsonSlurper().parse(currentsVersionFile)
+def currentsVersionCode = currentsVersion.versionCode as int
+def currentsVersionName = currentsVersion.versionName as String
+
 android {
     namespace = "com.currents.news"
     compileSdk = rootProject.ext.compileSdkVersion
@@ -7,8 +12,8 @@ android {
         applicationId "com.currents.news"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0"
+        versionCode currentsVersionCode
+        versionName currentsVersionName
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -16,10 +21,25 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    signingConfigs {
+        // Shared sideload key so local and CI test APKs can update each other.
+        // Not a Play Store upload key.
+        test {
+            storeFile file("currents-test.keystore")
+            storePassword "currents-test"
+            keyAlias "currents-test"
+            keyPassword "currents-test"
+        }
+    }
     buildTypes {
+        debug {
+            signingConfig signingConfigs.test
+            versionNameSuffix "-test"
+        }
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            signingConfig signingConfigs.test
         }
     }
 }

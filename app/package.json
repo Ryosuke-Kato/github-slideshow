@@ -14,7 +14,9 @@
     "cap:sync": "npm run build && npx cap sync",
     "cap:sync:android": "npm run build && npx cap sync android",
     "cap:sync:ios": "npm run build && npx cap sync ios",
-    "android:build": "npm run cap:sync:android && cd android && ./gradlew assembleDebug",
+    "android:build": "bash scripts/build-android-test.sh",
+    "android:test": "bash scripts/build-android-test.sh",
+    "android:bump": "node scripts/android-version.mjs bump",
     "android:open": "npx cap open android",
     "ios:prepare": "bash scripts/prepare-ios-testflight.sh",
     "ios:open": "npx cap open ios"
