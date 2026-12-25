@@ -344,6 +344,101 @@ input {
   margin-top: 10px;
 }
 
+.ad-tag {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 1;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(16, 35, 31, 0.82);
+  color: #fff;
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.ad-tag--inline {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+}
+
+.feed-card--ad {
+  border-style: dashed;
+}
+
+.watch-card__media {
+  position: relative;
+}
+
+.watch-card__play {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: rgba(16, 35, 31, 0.72);
+  color: #fff;
+  font-size: 0.8rem;
+}
+
+.watch-card__avatar--ad {
+  display: grid;
+  place-items: center;
+  background: #10352f;
+  color: #fff;
+  font-size: 0.58rem;
+  font-weight: 800;
+}
+
+.page--promo {
+  padding-bottom: 24px;
+}
+
+.promo-card {
+  display: grid;
+  gap: 10px;
+}
+
+.promo-card__media {
+  overflow: hidden;
+  border-radius: 16px;
+  background: #10211d;
+}
+
+.promo-card__media img,
+.promo-card__media video {
+  display: block;
+  width: 100%;
+  max-height: 62vh;
+  object-fit: cover;
+  background: #10211d;
+}
+
+.promo-card__meta {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+}
+
+.promo-card h1 {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+.promo-card__advertiser {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
 .feed-card__desc {
   margin: 0;
   font-size: 0.8rem;
@@ -946,6 +1041,12 @@ input {
   font-size: 0.72rem;
   font-weight: 700;
   color: var(--accent);
+}
+
+.watch-card--ad .watch-card__account {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .watch-card__title {

@@ -1,7 +1,9 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
+import { StaticAdCard } from "../components/AdCards";
 import { FeedCard } from "../components/FeedCard";
 import { SectionTabs } from "../components/SectionTabs";
 import { useApp } from "../context/AppContext";
+import { insertAds, selectAds } from "../lib/ads";
 import { uiCopyFor } from "../lib/uiCopy";
 
 export function FeedPage() {
@@ -21,6 +23,10 @@ export function FeedPage() {
     .slice(0, 4)
     .join(", ");
   const sentinelRef = useRef<HTMLDivElement | null>(null);
+  const slots = useMemo(
+    () => insertAds(feed, selectAds("static", settings)),
+    [feed, settings],
+  );
 
   useEffect(() => {
     const node = sentinelRef.current;
@@ -87,13 +93,17 @@ export function FeedPage() {
         </div>
       ) : (
         <div className="feed-list">
-          {feed.map((item, index) => (
+          {slots.map((slot, index) => (
             <div
-              key={item.id}
+              key={slot.kind === "ad" ? `${slot.ad.id}-${index}` : slot.item.id}
               className="feed-list__item"
               style={{ animationDelay: `${Math.min(index, 8) * 45}ms` }}
             >
-              <FeedCard item={item} />
+              {slot.kind === "ad" ? (
+                <StaticAdCard ad={slot.ad} firstLanguage={settings.firstLanguage} />
+              ) : (
+                <FeedCard item={slot.item} />
+              )}
             </div>
           ))}
           <div ref={sentinelRef} className="feed-sentinel" aria-hidden={!feedLoadingMore}>

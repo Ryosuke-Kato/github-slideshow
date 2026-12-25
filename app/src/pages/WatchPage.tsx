@@ -1,12 +1,19 @@
+import { useMemo } from "react";
 import { Link } from "react-router-dom";
+import { VideoAdCard } from "../components/AdCards";
 import { SectionTabs } from "../components/SectionTabs";
 import { useApp } from "../context/AppContext";
+import { insertAds, selectAds } from "../lib/ads";
 import { uiCopyFor } from "../lib/uiCopy";
 
 export function WatchPage() {
   const { videoFeed, settings, videoLoading, videoError } = useApp();
   const copy = uiCopyFor(settings.firstLanguage);
   const topicPreview = settings.commonTopics.slice(0, 2).join(", ");
+  const slots = useMemo(
+    () => insertAds(videoFeed, selectAds("video", settings)),
+    [settings, videoFeed],
+  );
 
   return (
     <div className="page page--watch">
@@ -44,30 +51,39 @@ export function WatchPage() {
         </div>
       ) : (
         <div className="watch-grid">
-          {videoFeed.map((item, index) => (
-            <Link
-              key={item.id}
-              to={`/watch/${encodeURIComponent(item.id)}`}
-              className="watch-card"
-              style={{ animationDelay: `${Math.min(index, 8) * 40}ms` }}
-            >
-              <div className="watch-card__media">
-                <img src={item.imageUrl} alt="" loading="lazy" />
+          {slots.map((slot, index) =>
+            slot.kind === "ad" ? (
+              <div
+                key={`${slot.ad.id}-${index}`}
+                style={{ animationDelay: `${Math.min(index, 8) * 40}ms` }}
+              >
+                <VideoAdCard ad={slot.ad} firstLanguage={settings.firstLanguage} />
               </div>
-              <div className="watch-card__meta">
-                <img
-                  className="watch-card__avatar"
-                  src={item.accountIcon || item.imageUrl}
-                  alt=""
-                  loading="lazy"
-                />
-                <div>
-                  <p className="watch-card__account">{item.author || item.source}</p>
-                  <h2 className="watch-card__title">{item.title}</h2>
+            ) : (
+              <Link
+                key={slot.item.id}
+                to={`/watch/${encodeURIComponent(slot.item.id)}`}
+                className="watch-card"
+                style={{ animationDelay: `${Math.min(index, 8) * 40}ms` }}
+              >
+                <div className="watch-card__media">
+                  <img src={slot.item.imageUrl} alt="" loading="lazy" />
                 </div>
-              </div>
-            </Link>
-          ))}
+                <div className="watch-card__meta">
+                  <img
+                    className="watch-card__avatar"
+                    src={slot.item.accountIcon || slot.item.imageUrl}
+                    alt=""
+                    loading="lazy"
+                  />
+                  <div>
+                    <p className="watch-card__account">{slot.item.author || slot.item.source}</p>
+                    <h2 className="watch-card__title">{slot.item.title}</h2>
+                  </div>
+                </div>
+              </Link>
+            ),
+          )}
         </div>
       )}
     </div>
