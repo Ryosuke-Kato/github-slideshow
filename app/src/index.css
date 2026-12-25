@@ -1043,6 +1043,12 @@ input {
   color: var(--accent);
 }
 
+.watch-card--ad .watch-card__account {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
 .watch-card__title {
   margin: 2px 0 0;
   font-size: 0.78rem;

@@ -13,7 +13,6 @@ export function StaticAdCard({
     <article className="feed-card feed-card--ad" data-type="ad" data-ad-kind="static">
       <Link className="feed-card__media" to={`/promo/${encodeURIComponent(ad.id)}`} aria-label={`Open ${title}`}>
         <img src={ad.thumbnail} alt="" />
-        <span className="ad-tag">PR</span>
       </Link>
       <div className="feed-card__body">
         <div className="feed-card__meta">
@@ -46,15 +45,17 @@ export function VideoAdCard({
     >
       <div className="watch-card__media">
         <img src={ad.thumbnail} alt="" />
-        <span className="ad-tag">PR</span>
         <span className="watch-card__play" aria-hidden="true">
           ▶
         </span>
       </div>
       <div className="watch-card__meta">
-        <span className="watch-card__avatar watch-card__avatar--ad">PR</span>
+        <span className="watch-card__avatar watch-card__avatar--ad" aria-hidden="true" />
         <div>
-          <p className="watch-card__account">{ad.advertiser}</p>
+          <p className="watch-card__account">
+            <span className="ad-tag ad-tag--inline">PR</span>
+            {ad.advertiser}
+          </p>
           <h2 className="watch-card__title">{title}</h2>
         </div>
       </div>
