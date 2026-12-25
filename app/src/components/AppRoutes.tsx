@@ -3,6 +3,7 @@ import { BottomNav } from "./BottomNav";
 import { ArticlePage } from "../pages/ArticlePage";
 import { FeedPage } from "../pages/FeedPage";
 import { FlashcardPage } from "../pages/FlashcardPage";
+import { PromoPage } from "../pages/PromoPage";
 import { SavedPage } from "../pages/SavedPage";
 import { SettingsPage } from "../pages/SettingsPage";
 import { VideoPage } from "../pages/VideoPage";
@@ -28,6 +29,7 @@ export function AppRoutes() {
           <Route path="/settings" element={<SettingsPage />} />
           <Route path="/read/:id" element={<ArticlePage />} />
           <Route path="/watch/:id" element={<VideoPage />} />
+          <Route path="/promo/:id" element={<PromoPage />} />
           <Route path="*" element={<Navigate to={FEED_PATH} replace />} />
         </Routes>
       </main>
