@@ -12,6 +12,7 @@ import {
   extractKeywordsFallback,
   isReadableBody,
   matchesExpectedLanguage,
+  detectLanguage,
   cosine,
 } from "./text.mjs";
 import { embedItem, extractKeywords } from "./keywords.mjs";
@@ -118,16 +119,47 @@ function rssParagraphs(item) {
   return paragraphsFromText(item.contentSnippet || item.summary || item.content || html);
 }
 
+function rssText(value) {
+  if (value == null) return "";
+  if (typeof value === "string" || typeof value === "number") return String(value);
+  if (typeof value === "object") {
+    if (typeof value._ === "string") return value._;
+    if (typeof value.href === "string") return value.href;
+    if (value.$ && typeof value.$.href === "string") return value.$.href;
+  }
+  return "";
+}
+
+function alignBbcChineseUrl(url, language) {
+  if (!/bbc\.com\/zhongwen\/articles\//i.test(url)) return url;
+  const target = language === "繁體中文" ? "trad" : "simp";
+  if (/\/(trad|simp)(?=\/|$|\?)/i.test(url)) {
+    return url.replace(/\/(trad|simp)(?=\/|$|\?)/i, `/${target}`);
+  }
+  return url.replace(/\/articles\/([^/?#]+)/i, `/articles/$1/${target}`);
+}
+
+function chineseLanguageFor(feed, sample) {
+  if (feed.language !== "简体中文" && feed.language !== "繁體中文") return feed.language;
+  // Trust the feed label. BBC Simplified and Traditional feeds can share a /trad URL.
+  const detected = detectLanguage(sample, "");
+  if (feed.language === "繁體中文" && detected === "zh-cn") return "繁體中文";
+  if (feed.language === "简体中文" && detected === "zh-tw") return "简体中文";
+  return feed.language;
+}
+
 async function mapItem(feed, item) {
-  const url = canonicalUrl(item.link || item.guid || "");
-  if (!url) return null;
-  const title = cleanHeadline(item.title || "");
+  const rawUrl = canonicalUrl(rssText(item.link) || rssText(item.guid) || "");
+  if (!rawUrl) return null;
+  const title = cleanHeadline(rssText(item.title) || "");
   if (!title) return null;
   const lead = leadFrom(item);
   const sample = `${title} ${lead}`;
   const guessed = franc(sample, { minLength: 20 });
   if (!matchesExpectedLanguage(sample, feed.lang, guessed)) return null;
-  const categories = (item.categories || []).map((c) => String(c));
+  const language = chineseLanguageFor(feed, sample);
+  const url = canonicalUrl(alignBbcChineseUrl(rawUrl, language)) || rawUrl;
+  const categories = (item.categories || []).map((c) => rssText(c) || String(c));
   const topics = classifyTopics(title, lead, categories, feed.defaultTopic);
   // Keep the crawl fast: RSS media first, article-page images during enrich.
   const imageUrl = rssImage(item, url);
@@ -139,13 +171,13 @@ async function mapItem(feed, item) {
     type: "news",
     title,
     description: "",
-    language: feed.language,
+    language,
     topic: topics[0],
     topics,
     keywords,
     imageUrl: imageUrl || SAMPLE_IMAGE,
     source: feed.publisher,
-    author: String(item.creator || item.author || "").replace(/^https?:\/\/\S+$/, "").slice(0, 80),
+    author: rssText(item.creator || item.author || "").replace(/^https?:\/\/\S+$/, "").slice(0, 80),
     publishedAt: new Date(publishedAt).toISOString(),
     url,
     paragraphs: rssParagraphs(item),
@@ -194,8 +226,9 @@ export async function ingestAll() {
         const entries = (parsed.items || []).slice(0, 30);
         for (const entry of entries) {
           const mapped = await mapItem(feed, entry);
-          if (!mapped || seen.has(mapped.url)) continue;
-          seen.add(mapped.url);
+          const seenKey = `${mapped?.language || ""}::${mapped?.url || ""}`;
+          if (!mapped || seen.has(seenKey)) continue;
+          seen.add(seenKey);
           collected.push(mapped);
         }
       } catch (error) {

@@ -2,7 +2,7 @@ import express from "express";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { getCatalog, ingestAgeMs, ingestAll } from "./server/ingest.mjs";
-import { mixFeed, diversifyWithinLanguage, diversifyPublishers, capPerSource } from "./server/mixer.mjs";
+import { rankFeedPool } from "./server/mixer.mjs";
 import { isReadableBody, isSafeHttpUrl } from "./server/text.mjs";
 import { getViewer, viewerKey } from "./server/viewer.mjs";
 
@@ -122,9 +122,6 @@ app.post("/api/feed", async (req, res) => {
     const catalog = await ensureCatalog();
     const POOL_CAP = 400;
 
-    const byLanguage = {};
-    for (const lang of languages) byLanguage[lang] = [];
-
     const ranked = catalog
       .filter((item) => languages.length === 0 || languages.includes(item.language))
       .filter(
@@ -137,50 +134,12 @@ app.post("/api/feed", async (req, res) => {
         for (const keyword of item.keywords || []) {
           score += (state.keywordScore.get(keyword) || 0) * 60_000;
         }
-        return { item, score };
+        return { item: publicItem(item, []), score };
       })
-      .sort((a, b) => b.score - a.score);
+      .sort((a, b) => b.score - a.score)
+      .map(({ item }) => item);
 
-    const langs = languages.length ? languages : [...new Set(ranked.map(({ item }) => item.language))];
-    for (const lang of langs) {
-      const inLang = ranked.filter(({ item }) => item.language === lang);
-      const extra = Array.isArray(topicsByLanguage[lang]) ? topicsByLanguage[lang].slice(0, 12) : [];
-      const preferred = inLang.flatMap(({ item, score }) => {
-        const tags = new Set([item.topic, ...(item.topics || [])]);
-        const commonHits = topics.filter((topic) => tags.has(topic));
-        const specificHits = extra.filter((topic) => tags.has(topic));
-        let tier = 2;
-        let topic = commonHits[0] || item.topic;
-        if (extra.length > 0 && commonHits.length > 0 && specificHits.length > 0) {
-          tier = 0;
-          topic = specificHits[0];
-        } else if (specificHits.length > 0) {
-          tier = 1;
-          topic = specificHits[0];
-        } else if (extra.length === 0 && (topics.length === 0 || commonHits.length > 0)) {
-          tier = 0;
-        } else if (commonHits.length === 0) {
-          return [];
-        }
-        return [{ item: { ...item, topic }, score, tier }];
-      });
-      preferred.sort((a, b) => a.tier - b.tier || b.score - a.score);
-      const unique = preferred.map(({ item }) => publicItem(item, []));
-      const sourceCount = new Set(unique.map((item) => item.source || "unknown")).size;
-      const maxPerSource =
-        sourceCount <= 1
-          ? unique.length
-          : Math.max(6, Math.ceil(unique.length / Math.min(6, sourceCount)));
-      byLanguage[lang] = diversifyWithinLanguage(capPerSource(unique, maxPerSource));
-    }
-
-    const activeLangs = languages.length ? languages : Object.keys(byLanguage);
-    const pool = diversifyPublishers(
-      capPerSource(
-        mixFeed(byLanguage, activeLangs, POOL_CAP, 0),
-        Math.max(8, Math.ceil(POOL_CAP / Math.max(4, activeLangs.length + 1))),
-      ),
-    );
+    const pool = rankFeedPool(ranked, languages, topics, topicsByLanguage, POOL_CAP);
     // excludeIds already removes cards the client is showing. Combining that
     // with page * pageSize would skip the next unseen slice of the pool.
     const start = excludeIds.size > 0 ? 0 : page * pageSize;

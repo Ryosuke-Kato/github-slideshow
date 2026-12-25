@@ -148,9 +148,9 @@ const SUPPORTED_LANGS = new Set([
 ]);
 
 /** Traditional-leaning Han characters often absent from Simplified text. */
-const TRAD_MARKERS = /[國語臺灣門東車來時長馬魚鳥龍麼為這說過還會開關風發經條見從對體個們時後開關]/u;
+const TRAD_MARKERS = /[國語臺灣門東車來時長馬魚鳥龍麼為這說過還會開關風發經條見從對體個們時後與無點實發現進應當於並從後裡麼]/u;
 /** Simplified-leaning Han characters often absent from Traditional text. */
-const SIMP_MARKERS = /[国语台湾门东车来时长马鱼鸟龙么为这说过还会开关风发经条见从对体个们时后]/u;
+const SIMP_MARKERS = /[国语台湾门东车来时长马鱼鸟龙么为这说过还会开关风发经条见从对体个们时后与无点实发现进应当于并后里]/u;
 
 export function languageFromCode(code) {
   const raw = String(code || "").toLowerCase();

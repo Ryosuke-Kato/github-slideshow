@@ -122,3 +122,77 @@ export function countByLanguage(items) {
   }
   return counts;
 }
+
+function itemTopics(item) {
+  return new Set([item.topic, ...(item.topics || [])].filter(Boolean));
+}
+
+function topicCycle(languages, commonTopics, topicsByLanguage) {
+  const steps = [];
+  for (const topic of commonTopics) steps.push({ kind: "common", topic });
+  for (const language of languages) {
+    const extra = Array.isArray(topicsByLanguage[language]) ? topicsByLanguage[language] : [];
+    for (const topic of extra) steps.push({ kind: "language", language, topic });
+  }
+  if (steps.length === 0) steps.push({ kind: "any" });
+  return steps;
+}
+
+function takeMatching(queue, topic) {
+  const index =
+    topic == null ? 0 : queue.findIndex((item) => itemTopics(item).has(topic));
+  if (index < 0 || index >= queue.length) return null;
+  const [item] = queue.splice(index, 1);
+  return item ? { ...item, topic: topic || item.topic } : null;
+}
+
+/** Same Read rotation as the client: language order, then topic cycle, no skips. */
+export function rankFeedPool(
+  catalog,
+  languages,
+  topics,
+  topicsByLanguage = {},
+  poolCap = 400,
+) {
+  const activeLangs =
+    languages.length > 0 ? languages : [...new Set(catalog.map((item) => item.language))];
+  const byLanguage = {};
+  for (const lang of activeLangs) {
+    const seen = new Set();
+    byLanguage[lang] = catalog.filter((item) => {
+      if (item.language !== lang) return false;
+      const key = String(item.title || "")
+        .trim()
+        .toLowerCase();
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  }
+
+  const steps = topicCycle(activeLangs, topics, topicsByLanguage);
+  const mixed = [];
+  let progressed = true;
+  while (mixed.length < poolCap && progressed) {
+    progressed = false;
+    for (const step of steps) {
+      if (mixed.length >= poolCap) break;
+      if (step.kind === "language") {
+        const item = takeMatching(byLanguage[step.language] || [], step.topic);
+        if (!item) continue;
+        mixed.push(item);
+        progressed = true;
+        continue;
+      }
+      const topic = step.kind === "common" ? step.topic : null;
+      for (const lang of activeLangs) {
+        if (mixed.length >= poolCap) break;
+        const item = takeMatching(byLanguage[lang] || [], topic);
+        if (!item) continue;
+        mixed.push(item);
+        progressed = true;
+      }
+    }
+  }
+  return mixed;
+}

@@ -141,7 +141,48 @@ function languagePick(
 
 const FEED_POOL_CAP = 400;
 
-/** Build a stable, language-balanced ranking (larger than one screen) for paging. */
+type TopicStep =
+  | { kind: "common"; topic: string }
+  | { kind: "language"; language: string; topic: string }
+  | { kind: "any" };
+
+/** Common topics, then each language's topics, then common topics again. */
+export function topicCycle(
+  languages: string[],
+  commonTopics: string[],
+  topicsByLanguage: Record<string, string[]> = {},
+): TopicStep[] {
+  const steps: TopicStep[] = [];
+  for (const topic of commonTopics) steps.push({ kind: "common", topic });
+  for (const language of languages) {
+    for (const topic of topicsByLanguage[language] ?? []) {
+      steps.push({ kind: "language", language, topic });
+    }
+  }
+  if (steps.length === 0) steps.push({ kind: "any" });
+  return steps;
+}
+
+function takeMatching(
+  queue: FeedItem[],
+  topic: string | null,
+): FeedItem | null {
+  const index =
+    topic == null
+      ? 0
+      : queue.findIndex((item) => matchedSelectedTopics(item, [topic]).length > 0);
+  if (index < 0 || index >= queue.length) return null;
+  const [item] = queue.splice(index, 1);
+  return item ? { ...item, topic: topic || item.topic } : null;
+}
+
+/**
+ * Balanced Read pool:
+ * - languages stay in the order chosen in Settings
+ * - each selected topic is visited in turn; a thin language or topic is not skipped
+ *   in favor of a larger language or topic
+ * - cycle is common topics → per-language topics → common topics again
+ */
 export function rankFeedPool(
   catalog: FeedItem[],
   languages: string[],
@@ -150,8 +191,6 @@ export function rankFeedPool(
   topicsByLanguage: Record<string, string[]> = {},
   excludeIds: Set<string> = new Set(),
 ): FeedItem[] {
-  const byLanguage: Record<string, FeedItem[]> = {};
-  for (const lang of languages) byLanguage[lang] = [];
   const ranked = catalog
     .filter((item) => languages.length === 0 || languages.includes(item.language))
     .filter((item) => !disliked.has(item.id) && !excludeIds.has(item.id))
@@ -160,31 +199,44 @@ export function rankFeedPool(
   const activeLangs =
     languages.length > 0 ? languages : [...new Set(ranked.map((item) => item.language))];
 
+  const byLanguage: Record<string, FeedItem[]> = {};
   for (const lang of activeLangs) {
-    const inLang = ranked.filter((item) => item.language === lang);
-    const specific = topicsByLanguage[lang] ?? [];
-    const picked = inLang.flatMap((item) => {
-      const pick = languagePick(item, topics, specific);
-      return pick ? [{ item: { ...item, topic: pick.topic }, tier: pick.tier }] : [];
-    });
-    picked.sort((a, b) => a.tier - b.tier || Date.parse(b.item.publishedAt) - Date.parse(a.item.publishedAt));
     const seen = new Set<string>();
-    const unique = picked.flatMap((entry) => {
-      const key = entry.item.title.trim().toLowerCase();
-      if (seen.has(key)) return [];
+    const unique = ranked.filter((item) => {
+      if (item.language !== lang) return false;
+      const key = item.title.trim().toLowerCase();
+      if (seen.has(key)) return false;
       seen.add(key);
-      return [entry.item];
+      return true;
     });
-    // Soft per-source cap so the pool stays deep enough for endless scroll.
-    const sourceCount = new Set(unique.map((item) => item.source || "unknown")).size;
-    const maxPerSource =
-      sourceCount <= 1 ? unique.length : Math.max(6, Math.ceil(unique.length / Math.min(6, sourceCount)));
-    byLanguage[lang] = diversifyWithinLanguage(capPerSource(unique, maxPerSource));
+    byLanguage[lang] = unique;
   }
 
-  const mixed = mixFeed(byLanguage, activeLangs, FEED_POOL_CAP);
-  const globalCap = Math.max(8, Math.ceil(FEED_POOL_CAP / Math.max(4, activeLangs.length + 1)));
-  return diversifyPublishers(capPerSource(mixed, globalCap));
+  const steps = topicCycle(activeLangs, topics, topicsByLanguage);
+  const mixed: FeedItem[] = [];
+  let progressed = true;
+  while (mixed.length < FEED_POOL_CAP && progressed) {
+    progressed = false;
+    for (const step of steps) {
+      if (mixed.length >= FEED_POOL_CAP) break;
+      if (step.kind === "language") {
+        const item = takeMatching(byLanguage[step.language] ?? [], step.topic);
+        if (!item) continue;
+        mixed.push(item);
+        progressed = true;
+        continue;
+      }
+      const topic = step.kind === "common" ? step.topic : null;
+      for (const lang of activeLangs) {
+        if (mixed.length >= FEED_POOL_CAP) break;
+        const item = takeMatching(byLanguage[lang] ?? [], topic);
+        if (!item) continue;
+        mixed.push(item);
+        progressed = true;
+      }
+    }
+  }
+  return mixed;
 }
 
 export function selectFeed(

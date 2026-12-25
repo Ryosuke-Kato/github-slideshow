@@ -73,7 +73,11 @@ export function TranslatePopup({
             type="button"
             className="translate-popup__audio"
             aria-label={playLabel}
-            onClick={() => speakText(selectedText, sourceLanguage)}
+            onClick={(event) => {
+              event.preventDefault();
+              event.stopPropagation();
+              speakText(selectedText, sourceLanguage);
+            }}
           >
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M3 10v4h4l5 4V6L7 10H3zm13.5 2a3.5 3.5 0 0 0-1.5-2.8v5.6A3.5 3.5 0 0 0 16.5 12zM15 5.2v1.7a6 6 0 0 1 0 10.2v1.7a7.7 7.7 0 0 0 0-13.6z" />
