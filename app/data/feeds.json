@@ -641,10 +641,50 @@
   },
   {
     "id": "cna-tw",
-    "url": "https://www.cna.com.tw/rss/aall.xml",
+    "url": "https://feeds.feedburner.com/rsscna/politics",
     "language": "繁體中文",
     "lang": "zh-TW",
     "defaultTopic": "Politics",
+    "publisher": "中央社"
+  },
+  {
+    "id": "cna-tw-world",
+    "url": "https://feeds.feedburner.com/rsscna/intworld",
+    "language": "繁體中文",
+    "lang": "zh-TW",
+    "defaultTopic": "Politics",
+    "publisher": "中央社"
+  },
+  {
+    "id": "cna-tw-finance",
+    "url": "https://feeds.feedburner.com/rsscna/finance",
+    "language": "繁體中文",
+    "lang": "zh-TW",
+    "defaultTopic": "Business",
+    "publisher": "中央社"
+  },
+  {
+    "id": "cna-tw-tech",
+    "url": "https://feeds.feedburner.com/rsscna/technology",
+    "language": "繁體中文",
+    "lang": "zh-TW",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "中央社"
+  },
+  {
+    "id": "cna-tw-culture",
+    "url": "https://feeds.feedburner.com/rsscna/culture",
+    "language": "繁體中文",
+    "lang": "zh-TW",
+    "defaultTopic": "Culture",
+    "publisher": "中央社"
+  },
+  {
+    "id": "cna-tw-life",
+    "url": "https://feeds.feedburner.com/rsscna/lifehealth",
+    "language": "繁體中文",
+    "lang": "zh-TW",
+    "defaultTopic": "Health",
     "publisher": "中央社"
   }
 ]
