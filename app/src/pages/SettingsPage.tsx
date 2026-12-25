@@ -4,7 +4,6 @@ import { appVersionCode, appVersionName } from "../appVersion";
 import { SortableLanguageCloud } from "../components/SortableLanguageCloud";
 import { topicLabel } from "../data/content";
 import { useApp } from "../context/AppContext";
-import { useAuth } from "../context/AuthContext";
 import { uiCopyFor } from "../lib/uiCopy";
 
 type PickerKind = "languages" | "commonTopics" | "languageTopics" | null;
@@ -22,8 +21,6 @@ export function SettingsPage() {
     refreshFeed,
     feedLoading,
   } = useApp();
-  const { session, signOut } = useAuth();
-
   const [picker, setPicker] = useState<PickerKind>(null);
   const [draftLanguages, setDraftLanguages] = useState<string[]>(settings.languages);
   const [draftCommonTopics, setDraftCommonTopics] = useState<string[]>(settings.commonTopics);
@@ -158,15 +155,6 @@ export function SettingsPage() {
       <button type="button" className="tag-add-confirm" onClick={() => refreshFeed()} disabled={feedLoading}>
         {feedLoading ? copy.loading : copy.refreshFeed}
       </button>
-
-      {session ? (
-        <section className="account-section">
-          <p className="settings-note">{session.email}</p>
-          <button type="button" className="tag-add-confirm account-signout" onClick={() => signOut()}>
-            Sign out
-          </button>
-        </section>
-      ) : null}
 
       {picker === "languages" ? (
         <div className="choice-backdrop" role="presentation" onClick={() => setPicker(null)}>
