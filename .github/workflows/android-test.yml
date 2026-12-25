@@ -31,7 +31,22 @@ jobs:
       - name: Install npm deps
         run: npm ci
 
+      - name: Restore test signing material
+        env:
+          CURRENTS_TEST_KEYSTORE_BASE64: ${{ secrets.CURRENTS_TEST_KEYSTORE_BASE64 }}
+          CURRENTS_TEST_STORE_PASSWORD: ${{ secrets.CURRENTS_TEST_STORE_PASSWORD }}
+          CURRENTS_TEST_KEY_PASSWORD: ${{ secrets.CURRENTS_TEST_KEY_PASSWORD }}
+        run: |
+          if [[ -z "${CURRENTS_TEST_KEYSTORE_BASE64}" || -z "${CURRENTS_TEST_STORE_PASSWORD}" || -z "${CURRENTS_TEST_KEY_PASSWORD}" ]]; then
+            echo "Set CURRENTS_TEST_KEYSTORE_BASE64, CURRENTS_TEST_STORE_PASSWORD, and CURRENTS_TEST_KEY_PASSWORD as repository secrets." >&2
+            exit 1
+          fi
+          echo "$CURRENTS_TEST_KEYSTORE_BASE64" | base64 -d > android/app/currents-test.keystore
+
       - name: Build test APK
+        env:
+          CURRENTS_TEST_STORE_PASSWORD: ${{ secrets.CURRENTS_TEST_STORE_PASSWORD }}
+          CURRENTS_TEST_KEY_PASSWORD: ${{ secrets.CURRENTS_TEST_KEY_PASSWORD }}
         run: bash scripts/build-android-test.sh
 
       - name: Upload test APK

@@ -15,6 +15,10 @@ dist-ssr
 # Build sideload APKs locally; do not ship binaries with the web app
 demo/*.apk
 
+# Android test signing material stays local
+android/app/*.keystore
+android/keystore.properties
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

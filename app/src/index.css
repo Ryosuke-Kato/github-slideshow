@@ -1220,6 +1220,13 @@ html.native-app .page--reel {
   fill: none;
 }
 
+.translate-popup__disclosure {
+  margin: 8px 0 0;
+  color: var(--ink-soft);
+  font-size: 0.68rem;
+  line-height: 1.3;
+}
+
 .translate-popup__close {
   margin-top: 8px;
   border: 0;

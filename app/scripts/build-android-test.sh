@@ -20,6 +20,18 @@ fi
 export ANDROID_HOME="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
 echo "sdk.dir=$ANDROID_HOME" > android/local.properties
 
+KEYSTORE_PATH="android/app/currents-test.keystore"
+if [[ ! -f "$KEYSTORE_PATH" ]]; then
+  echo "Missing $KEYSTORE_PATH. Place the sideload test keystore there before building." >&2
+  exit 1
+fi
+if [[ -z "${CURRENTS_TEST_STORE_PASSWORD:-}" || -z "${CURRENTS_TEST_KEY_PASSWORD:-}" ]]; then
+  if [[ ! -f android/keystore.properties ]]; then
+    echo "Set CURRENTS_TEST_STORE_PASSWORD and CURRENTS_TEST_KEY_PASSWORD, or create android/keystore.properties." >&2
+    exit 1
+  fi
+fi
+
 if [[ "${1:-}" == "--bump" ]]; then
   echo "==> Bumping Android test version"
   node scripts/android-version.mjs bump

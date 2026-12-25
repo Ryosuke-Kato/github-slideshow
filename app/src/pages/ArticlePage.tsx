@@ -161,6 +161,7 @@ export function ArticlePage() {
             translatingLabel={copy.flashTranslating}
             errorLabel={copy.flashTranslateFailed}
             playLabel={copy.flashSpeak}
+            disclosureLabel={copy.translateDisclosure}
           />
         </article>
       ) : (

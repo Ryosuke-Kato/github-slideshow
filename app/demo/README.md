@@ -13,5 +13,5 @@ adb install -r demo/currents-test.apk
 
 - Package id: `com.currents.news`
 - Launcher name: Currents Test
-- Signed with the shared test keystore (not Play Store)
+- Signed with a local sideload test keystore (not Play Store); the keystore and passwords are not committed
 - Settings shows the installed test version on device
