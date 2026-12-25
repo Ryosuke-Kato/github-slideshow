@@ -5,6 +5,26 @@ def currentsVersion = new groovy.json.JsonSlurper().parse(currentsVersionFile)
 def currentsVersionCode = currentsVersion.versionCode as int
 def currentsVersionName = currentsVersion.versionName as String
 
+def keystoreProperties = new Properties()
+def keystorePropertiesFile = rootProject.file("keystore.properties")
+if (keystorePropertiesFile.exists()) {
+    keystorePropertiesFile.withInputStream { keystoreProperties.load(it) }
+}
+
+def signingValue = { String envName, String propertyName ->
+    def fromEnv = System.getenv(envName)
+    if (fromEnv != null && !fromEnv.trim().isEmpty()) return fromEnv
+    def fromFile = keystoreProperties.getProperty(propertyName)
+    return fromFile == null ? "" : fromFile
+}
+
+def testStoreFile = signingValue("CURRENTS_TEST_STORE_FILE", "storeFile") ?: "currents-test.keystore"
+def testStorePassword = signingValue("CURRENTS_TEST_STORE_PASSWORD", "storePassword")
+def testKeyAlias = signingValue("CURRENTS_TEST_KEY_ALIAS", "keyAlias") ?: "currents-test"
+def testKeyPassword = signingValue("CURRENTS_TEST_KEY_PASSWORD", "keyPassword")
+def testKeystore = file(testStoreFile)
+def hasTestSigning = testKeystore.exists() && testStorePassword && testKeyPassword
+
 android {
     namespace = "com.currents.news"
     compileSdk = rootProject.ext.compileSdkVersion
@@ -22,24 +42,30 @@ android {
         }
     }
     signingConfigs {
-        // Shared sideload key so local and CI test APKs can update each other.
-        // Not a Play Store upload key.
-        test {
-            storeFile file("currents-test.keystore")
-            storePassword "currents-test"
-            keyAlias "currents-test"
-            keyPassword "currents-test"
+        // Sideload test key. Passwords come from the environment or a gitignored
+        // android/keystore.properties file, never from committed source.
+        if (hasTestSigning) {
+            test {
+                storeFile testKeystore
+                storePassword testStorePassword
+                keyAlias testKeyAlias
+                keyPassword testKeyPassword
+            }
         }
     }
     buildTypes {
         debug {
-            signingConfig signingConfigs.test
+            if (hasTestSigning) {
+                signingConfig signingConfigs.test
+            }
             versionNameSuffix "-test"
         }
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
-            signingConfig signingConfigs.test
+            if (hasTestSigning) {
+                signingConfig signingConfigs.test
+            }
         }
     }
 }

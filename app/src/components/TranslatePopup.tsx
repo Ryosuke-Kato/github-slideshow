@@ -15,6 +15,7 @@ interface Props {
   translatingLabel: string;
   errorLabel: string;
   playLabel: string;
+  disclosureLabel: string;
 }
 
 export function TranslatePopup({
@@ -31,6 +32,7 @@ export function TranslatePopup({
   translatingLabel,
   errorLabel,
   playLabel,
+  disclosureLabel,
 }: Props) {
   const [translation, setTranslation] = useState("");
   const [error, setError] = useState("");
@@ -111,6 +113,7 @@ export function TranslatePopup({
         {error ? <p>{error}</p> : null}
         {!loading && !error ? <p>{translation}</p> : null}
       </div>
+      <p className="translate-popup__disclosure">{disclosureLabel}</p>
       <button type="button" className="translate-popup__close" onClick={onClose}>
         {closeLabel}
       </button>

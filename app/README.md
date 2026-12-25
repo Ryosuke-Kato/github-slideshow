@@ -41,9 +41,9 @@ npm run android:test          # or: npm run android:test -- --bump
 adb install -r demo/currents-test.apk
 ```
 
-The launcher name is **Currents Test**. `versionCode` must increase for Android to accept an update. The APK is signed with the shared test keystore `android/app/currents-test.keystore` (sideload only, not Play Store). Binaries are not committed.
+The launcher name is **Currents Test**. `versionCode` must increase for Android to accept an update. The APK is signed with a local sideload test keystore at `android/app/currents-test.keystore` (not Play Store). The keystore, its passwords, and APK binaries are not committed. Put the passwords in `android/keystore.properties` or in `CURRENTS_TEST_STORE_PASSWORD` and `CURRENTS_TEST_KEY_PASSWORD`.
 
-GitHub Actions → **Android test APK** builds the current version and uploads `currents-test.apk` as a workflow artifact.
+GitHub Actions → **Android test APK** builds the current version and uploads `currents-test.apk` as a workflow artifact. That workflow reads `CURRENTS_TEST_KEYSTORE_BASE64`, `CURRENTS_TEST_STORE_PASSWORD`, and `CURRENTS_TEST_KEY_PASSWORD` from repository secrets.
 
 ## iOS / TestFlight (Capacitor)
 
