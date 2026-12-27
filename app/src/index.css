@@ -2411,8 +2411,8 @@ html.native-app .bottom-nav {
 }
 
 .notify-meridiem__btn.is-on {
-  background: #2563eb;
-  border-color: #2563eb;
+  background: var(--accent);
+  border-color: var(--accent);
   color: #fff;
 }
 
@@ -2449,8 +2449,8 @@ html.native-app .bottom-nav {
 }
 
 .notify-day.is-on {
-  background: #2563eb;
-  border-color: #2563eb;
+  background: var(--accent);
+  border-color: var(--accent);
 }
 
 .notify-days__labels {
