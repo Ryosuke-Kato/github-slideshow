@@ -1,6 +1,7 @@
 import { Capacitor } from "@capacitor/core";
 import { useState } from "react";
 import { appVersionCode, appVersionName } from "../appVersion";
+import { NotificationSettings } from "../components/NotificationSettings";
 import { SortableLanguageCloud } from "../components/SortableLanguageCloud";
 import { topicLabel } from "../data/content";
 import { useApp } from "../context/AppContext";
@@ -144,6 +145,8 @@ export function SettingsPage() {
           </div>
         ) : null}
       </section>
+
+      <NotificationSettings />
 
       <p className="settings-note">{copy.settingsNote}</p>
       {Capacitor.isNativePlatform() ? (

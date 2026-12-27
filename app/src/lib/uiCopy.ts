@@ -69,6 +69,25 @@ export type UiCopy = {
   selectToTranslate: string;
   translateDisclosure: string;
   settingsNote: string;
+  notification: string;
+  notificationHint: string;
+  notificationOn: string;
+  notificationOff: string;
+  notificationMeridiem: string;
+  notificationAm: string;
+  notificationPm: string;
+  notificationHour: string;
+  notificationMinute: string;
+  notificationDays: string;
+  notificationTitle: string;
+  notificationBody: string;
+  monday: string;
+  tuesday: string;
+  wednesday: string;
+  thursday: string;
+  friday: string;
+  saturday: string;
+  sunday: string;
 };
 
 const EN: UiCopy = {
@@ -144,6 +163,25 @@ const EN: UiCopy = {
   translateDisclosure: "Selected text is sent to MyMemory for translation.",
   settingsNote:
     "Watch uses free YouTube Shorts channel feeds ranked like Read. Instagram is not included because Meta has no free commercial open API for Reels.",
+  notification: "Notification",
+  notificationHint: "Set a routine reminder to read articles.",
+  notificationOn: "On",
+  notificationOff: "Off",
+  notificationMeridiem: "AM or PM",
+  notificationAm: "AM",
+  notificationPm: "PM",
+  notificationHour: "Hour",
+  notificationMinute: "Minute",
+  notificationDays: "Days",
+  notificationTitle: "Time to read",
+  notificationBody: "Your Currents reading routine is ready.",
+  monday: "Monday",
+  tuesday: "Tuesday",
+  wednesday: "Wednesday",
+  thursday: "Thursday",
+  friday: "Friday",
+  saturday: "Saturday",
+  sunday: "Sunday",
 };
 
 const FR: UiCopy = {
@@ -216,6 +254,23 @@ const FR: UiCopy = {
   translateDisclosure: "Le texte sélectionné est envoyé à MyMemory pour traduction.",
   settingsNote:
     "Regarder utilise des flux YouTube Shorts gratuits, classés comme Lire. Instagram n’est pas inclus : Meta n’offre pas d’API ouverte et gratuite pour les Reels.",
+  notification: "Notification",
+  notificationHint: "Réglez un rappel pour lire des articles.",
+  notificationOn: "Activé",
+  notificationOff: "Désactivé",
+  notificationMeridiem: "AM ou PM",
+  notificationHour: "Heure",
+  notificationMinute: "Minute",
+  notificationDays: "Jours",
+  notificationTitle: "C’est l’heure de lire",
+  notificationBody: "Votre routine de lecture Currents est prête.",
+  monday: "Lundi",
+  tuesday: "Mardi",
+  wednesday: "Mercredi",
+  thursday: "Jeudi",
+  friday: "Vendredi",
+  saturday: "Samedi",
+  sunday: "Dimanche",
 };
 
 const ZH: UiCopy = {
@@ -287,6 +342,25 @@ const ZH: UiCopy = {
   translateDisclosure: "所选文字会发送到 MyMemory 进行翻译。",
   settingsNote:
     "观看使用免费的 YouTube Shorts 频道源，排序方式与阅读相同。未包含 Instagram：Meta 没有可商用的免费开放 Reels API。",
+  notification: "通知",
+  notificationHint: "设置阅读文章的例行提醒。",
+  notificationOn: "开",
+  notificationOff: "关",
+  notificationMeridiem: "上午或下午",
+  notificationAm: "上午",
+  notificationPm: "下午",
+  notificationHour: "小时",
+  notificationMinute: "分钟",
+  notificationDays: "星期",
+  notificationTitle: "该阅读了",
+  notificationBody: "你的 Currents 阅读计划已到时间。",
+  monday: "星期一",
+  tuesday: "星期二",
+  wednesday: "星期三",
+  thursday: "星期四",
+  friday: "星期五",
+  saturday: "星期六",
+  sunday: "星期日",
 };
 
 const ES: UiCopy = {
@@ -359,6 +433,25 @@ const ES: UiCopy = {
   translateDisclosure: "El texto seleccionado se envía a MyMemory para traducirlo.",
   settingsNote:
     "Ver usa feeds gratuitos de YouTube Shorts, clasificados como Leer. Instagram no está incluido: Meta no ofrece una API abierta y gratuita para Reels.",
+  notification: "Notificación",
+  notificationHint: "Configura un recordatorio para leer artículos.",
+  notificationOn: "Activado",
+  notificationOff: "Desactivado",
+  notificationMeridiem: "a. m. o p. m.",
+  notificationAm: "a. m.",
+  notificationPm: "p. m.",
+  notificationHour: "Hora",
+  notificationMinute: "Minuto",
+  notificationDays: "Días",
+  notificationTitle: "Hora de leer",
+  notificationBody: "Tu rutina de lectura de Currents está lista.",
+  monday: "Lunes",
+  tuesday: "Martes",
+  wednesday: "Miércoles",
+  thursday: "Jueves",
+  friday: "Viernes",
+  saturday: "Sábado",
+  sunday: "Domingo",
 };
 
 const JA: UiCopy = {
@@ -431,6 +524,25 @@ const JA: UiCopy = {
   translateDisclosure: "選択したテキストは翻訳のため MyMemory に送信されます。",
   settingsNote:
     "見るは無料の YouTube Shorts チャンネルフィードを、読むと同じ順位付けで使います。Instagram は含まれません。Meta には Reels 向けの無料商用オープン API がありません。",
+  notification: "通知",
+  notificationHint: "記事を読むルーティン通知を設定します。",
+  notificationOn: "オン",
+  notificationOff: "オフ",
+  notificationMeridiem: "午前または午後",
+  notificationAm: "午前",
+  notificationPm: "午後",
+  notificationHour: "時",
+  notificationMinute: "分",
+  notificationDays: "曜日",
+  notificationTitle: "読む時間です",
+  notificationBody: "Currents の読書ルーティンの時間です。",
+  monday: "月曜日",
+  tuesday: "火曜日",
+  wednesday: "水曜日",
+  thursday: "木曜日",
+  friday: "金曜日",
+  saturday: "土曜日",
+  sunday: "日曜日",
 };
 
 const DE: UiCopy = {
@@ -503,6 +615,23 @@ const DE: UiCopy = {
   translateDisclosure: "Der ausgewählte Text wird zur Übersetzung an MyMemory gesendet.",
   settingsNote:
     "Schauen nutzt kostenlose YouTube-Shorts-Kanäle, gerankt wie Lesen. Instagram fehlt: Meta bietet keine freie kommerzielle offene API für Reels.",
+  notification: "Benachrichtigung",
+  notificationHint: "Legen Sie eine Erinnerung zum Lesen von Artikeln fest.",
+  notificationOn: "Ein",
+  notificationOff: "Aus",
+  notificationMeridiem: "AM oder PM",
+  notificationHour: "Stunde",
+  notificationMinute: "Minute",
+  notificationDays: "Tage",
+  notificationTitle: "Zeit zum Lesen",
+  notificationBody: "Ihre Currents-Leseroutine ist bereit.",
+  monday: "Montag",
+  tuesday: "Dienstag",
+  wednesday: "Mittwoch",
+  thursday: "Donnerstag",
+  friday: "Freitag",
+  saturday: "Samstag",
+  sunday: "Sonntag",
 };
 
 const IT: UiCopy = {
@@ -575,6 +704,23 @@ const IT: UiCopy = {
   translateDisclosure: "Il testo selezionato viene inviato a MyMemory per la traduzione.",
   settingsNote:
     "Guarda usa feed gratuiti di YouTube Shorts, classificati come Leggi. Instagram non è incluso: Meta non offre un’API aperta e gratuita per i Reels.",
+  notification: "Notifica",
+  notificationHint: "Imposta un promemoria per leggere gli articoli.",
+  notificationOn: "On",
+  notificationOff: "Off",
+  notificationMeridiem: "AM o PM",
+  notificationHour: "Ora",
+  notificationMinute: "Minuto",
+  notificationDays: "Giorni",
+  notificationTitle: "È ora di leggere",
+  notificationBody: "La tua routine di lettura Currents è pronta.",
+  monday: "Lunedì",
+  tuesday: "Martedì",
+  wednesday: "Mercoledì",
+  thursday: "Giovedì",
+  friday: "Venerdì",
+  saturday: "Sabato",
+  sunday: "Domenica",
 };
 
 const PT: UiCopy = {
@@ -647,6 +793,23 @@ const PT: UiCopy = {
   translateDisclosure: "O texto selecionado é enviado ao MyMemory para tradução.",
   settingsNote:
     "Ver usa feeds gratuitos de YouTube Shorts, classificados como Ler. O Instagram não está incluído: a Meta não oferece uma API aberta e gratuita para Reels.",
+  notification: "Notificação",
+  notificationHint: "Defina um lembrete para ler artigos.",
+  notificationOn: "Ligado",
+  notificationOff: "Desligado",
+  notificationMeridiem: "AM ou PM",
+  notificationHour: "Hora",
+  notificationMinute: "Minuto",
+  notificationDays: "Dias",
+  notificationTitle: "Hora de ler",
+  notificationBody: "A sua rotina de leitura Currents está pronta.",
+  monday: "Segunda-feira",
+  tuesday: "Terça-feira",
+  wednesday: "Quarta-feira",
+  thursday: "Quinta-feira",
+  friday: "Sexta-feira",
+  saturday: "Sábado",
+  sunday: "Domingo",
 };
 
 const BY_LANGUAGE: Record<string, UiCopy> = {
