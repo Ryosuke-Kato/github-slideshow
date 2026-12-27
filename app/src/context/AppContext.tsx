@@ -19,6 +19,7 @@ import {
   loadSettings,
   saveReactions,
   saveSettings,
+  type NotificationRoutine,
   type Reaction,
   type UserReactions,
   type UserSettings,
@@ -46,6 +47,7 @@ interface AppContextValue {
   setCommonTopics: (topics: string[]) => void;
   setLanguageTopics: (language: string, topics: string[]) => void;
   setFirstLanguage: (language: string) => void;
+  setNotification: (notification: NotificationRoutine) => void;
   focusLanguage: (lang: string) => void;
   toggleTopic: (topic: string) => void;
   toggleLanguageTopic: (topic: string) => void;
@@ -248,7 +250,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
     return () => {
       cancelled = true;
     };
-  }, [settings, reactions, refreshNonce]);
+  }, [
+    settings.languages,
+    settings.commonTopics,
+    settings.topicsByLanguage,
+    reactions,
+    refreshNonce,
+  ]);
 
   const loadMoreFeed = useCallback(() => {
     if (feedLoading || feedLoadingMore || !feedHasMore || loadMoreInFlight.current) return;
@@ -367,6 +375,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setSettings((prev) => ({ ...prev, focusedLanguage: lang }));
   };
 
+  const setNotification = (notification: NotificationRoutine) => {
+    setSettings((prev) => ({ ...prev, notification }));
+  };
+
   const setFirstLanguage = (language: string) => {
     setSettings((prev) => {
       const without = prev.languages.filter((lang) => lang !== language);
@@ -474,6 +486,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setCommonTopics,
     setLanguageTopics,
     setFirstLanguage,
+    setNotification,
     focusLanguage,
     toggleTopic,
     toggleLanguageTopic,

@@ -7,6 +7,34 @@ import {
 
 export type Reaction = "like" | "dislike" | "none";
 
+export const NOTIFICATION_MINUTES = [0, 15, 30, 45] as const;
+export type NotificationMinute = (typeof NOTIFICATION_MINUTES)[number];
+
+export const NOTIFICATION_HOURS = [12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] as const;
+export type NotificationHour = (typeof NOTIFICATION_HOURS)[number];
+
+export const NOTIFICATION_MERIDIEMS = ["AM", "PM"] as const;
+export type NotificationMeridiem = (typeof NOTIFICATION_MERIDIEMS)[number];
+
+export const NOTIFICATION_DAYS = [
+  "monday",
+  "tuesday",
+  "wednesday",
+  "thursday",
+  "friday",
+  "saturday",
+  "sunday",
+] as const;
+export type NotificationDay = (typeof NOTIFICATION_DAYS)[number];
+
+export interface NotificationRoutine {
+  enabled: boolean;
+  meridiems: NotificationMeridiem[];
+  hour: NotificationHour;
+  minute: NotificationMinute;
+  days: NotificationDay[];
+}
+
 export interface UserSettings {
   languages: string[];
   /** Topics applied to every selected language. */
@@ -19,6 +47,7 @@ export interface UserSettings {
   firstLanguage: string;
   customLanguages: string[];
   customTopics: string[];
+  notification: NotificationRoutine;
 }
 
 export interface UserReactions {
@@ -34,6 +63,14 @@ const REACTIONS_KEY = "currents.reactions.v1";
 const NEWS_API_KEY = "currents.newsapiorg.key.v1";
 const LEGACY_NEWS_API_KEY = "currents.newsapi.key.v1";
 
+export const defaultNotification = (): NotificationRoutine => ({
+  enabled: false,
+  meridiems: ["AM"],
+  hour: 8,
+  minute: 0,
+  days: [],
+});
+
 export const defaultSettings = (): UserSettings => ({
   languages: ["English", "Français", "简体中文"],
   commonTopics: ["Politics", "Engineering - IT"],
@@ -42,7 +79,35 @@ export const defaultSettings = (): UserSettings => ({
   firstLanguage: "English",
   customLanguages: [],
   customTopics: [],
+  notification: defaultNotification(),
 });
+
+function isNotificationMinute(value: unknown): value is NotificationMinute {
+  return NOTIFICATION_MINUTES.includes(value as NotificationMinute);
+}
+
+function isNotificationHour(value: unknown): value is NotificationHour {
+  return NOTIFICATION_HOURS.includes(value as NotificationHour);
+}
+
+export function normalizeNotification(raw: unknown): NotificationRoutine {
+  const defaults = defaultNotification();
+  if (!raw || typeof raw !== "object") return defaults;
+  const value = raw as Partial<NotificationRoutine>;
+  const meridiems = NOTIFICATION_MERIDIEMS.filter((item) =>
+    Array.isArray(value.meridiems) ? value.meridiems.includes(item) : false,
+  );
+  const days = NOTIFICATION_DAYS.filter((item) =>
+    Array.isArray(value.days) ? value.days.includes(item) : false,
+  );
+  return {
+    enabled: Boolean(value.enabled),
+    meridiems: meridiems.length > 0 ? meridiems : defaults.meridiems,
+    hour: isNotificationHour(value.hour) ? value.hour : defaults.hour,
+    minute: isNotificationMinute(value.minute) ? value.minute : defaults.minute,
+    days,
+  };
+}
 
 function stripCommonFromLanguageMap(
   topicsByLanguage: Record<string, string[]>,
@@ -102,6 +167,7 @@ function normalizeSettings(raw: Partial<UserSettings> & { topics?: string[] }): 
     customLanguages: raw.customLanguages ?? [],
     // Custom free-text topics are no longer supported.
     customTopics: [],
+    notification: normalizeNotification(raw.notification),
   };
 }
 
