@@ -1,9 +1,17 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import type { FeedItem } from "../data/content";
 import feedSnapshot from "../data/feedSnapshot.json";
+import { ArticleTranslateTab } from "../components/ArticleTranslateTab";
 import { useApp } from "../context/AppContext";
 import { loadArticleDocument } from "../lib/articleView";
+import {
+  loadSavedPhrases,
+  makePhraseId,
+  saveSavedPhrases,
+  upsertSavedPhrase,
+  type SavedPhrase,
+} from "../lib/flashcards";
 import { uiCopyFor } from "../lib/uiCopy";
 
 function safeUrl(raw: string): string {
@@ -37,10 +45,30 @@ export function ArticlePage() {
     null,
   );
   const [failed, setFailed] = useState(false);
+  const [selectedText, setSelectedText] = useState("");
+  const [phrases, setPhrases] = useState<SavedPhrase[]>(() => loadSavedPhrases());
+  const [selectionArticleId, setSelectionArticleId] = useState(id);
+  const frameRef = useRef<HTMLIFrameElement>(null);
+  const boundDocument = useRef<Document | null>(null);
+
+  if (selectionArticleId !== id) {
+    setSelectionArticleId(id);
+    setSelectedText("");
+  }
 
   useEffect(() => {
     markRead(id);
   }, [id, markRead]);
+
+  useEffect(() => {
+    saveSavedPhrases(phrases);
+  }, [phrases]);
+
+  useEffect(() => {
+    const reload = () => setPhrases(loadSavedPhrases());
+    window.addEventListener("currents:phrases-changed", reload);
+    return () => window.removeEventListener("currents:phrases-changed", reload);
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -63,6 +91,39 @@ export function ArticlePage() {
     };
   }, [item, url]);
 
+  useEffect(() => {
+    const onMessage = (event: MessageEvent) => {
+      if (event.source !== frameRef.current?.contentWindow) return;
+      if (!event.data || event.data.type !== "currents:selection") return;
+      const text = String(event.data.text || "").trim().slice(0, 480);
+      if (text.length >= 2) setSelectedText(text);
+    };
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, []);
+
+  const readFrameSelection = () => {
+    try {
+      const frame = frameRef.current;
+      const win = frame?.contentWindow;
+      const doc = frame?.contentDocument;
+      const text = win?.getSelection()?.toString().trim().slice(0, 480) || "";
+      if (text.length >= 2) setSelectedText(text);
+      if (!doc || !win || boundDocument.current === doc) return;
+      boundDocument.current = doc;
+      const send = () => {
+        const next = win.getSelection()?.toString().trim().slice(0, 480) || "";
+        if (next.length >= 2) setSelectedText(next);
+      };
+      doc.addEventListener("mouseup", send);
+      doc.addEventListener("touchend", send);
+      doc.addEventListener("keyup", send);
+      doc.addEventListener("selectionchange", send);
+    } catch {
+      // Cross-origin publisher pages report selection through the injected bridge.
+    }
+  };
+
   return (
     <div className="page page--article-web">
       <header className="article-web__bar">
@@ -76,11 +137,14 @@ export function ArticlePage() {
       </header>
       {item && frame ? (
         <iframe
+          ref={frameRef}
           className="article-web__frame"
           title={item.title}
           src={frame.kind === "src" ? frame.src : undefined}
           srcDoc={frame.kind === "srcdoc" ? frame.srcdoc : undefined}
           referrerPolicy="no-referrer"
+          sandbox="allow-scripts allow-forms"
+          onLoad={readFrameSelection}
         />
       ) : (
         <div className="empty-state">
@@ -92,6 +156,36 @@ export function ArticlePage() {
           </p>
         </div>
       )}
+      {item ? (
+        <ArticleTranslateTab
+          key={selectedText}
+          selectedText={selectedText}
+          sourceLanguage={item.language}
+          firstLanguage={settings.firstLanguage}
+          translatingLabel={copy.flashTranslating}
+          errorLabel={copy.flashTranslateFailed}
+          playLabel={copy.flashSpeak}
+          saveLabel={copy.savePhrase}
+          savedLabel={copy.phraseSaved}
+          saved={phrases.some((entry) => entry.id === makePhraseId(selectedText, item.language))}
+          disclosureLabel={copy.translateDisclosure}
+          onSave={({ phrase, translation }) => {
+            setPhrases((prev) => {
+              const next = upsertSavedPhrase(prev, {
+                phrase,
+                translation,
+                language: item.language,
+                firstLanguage: settings.firstLanguage,
+                sourceItemId: item.id,
+                sourceTitle: item.title,
+              });
+              saveSavedPhrases(next);
+              return next;
+            });
+            window.dispatchEvent(new Event("currents:phrases-changed"));
+          }}
+        />
+      ) : null}
     </div>
   );
 }

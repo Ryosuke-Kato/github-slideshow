@@ -4,13 +4,49 @@ function escapeAttr(value: string): string {
   return value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 }
 
+const SELECTION_BRIDGE = `<script>(function(){function send(){var text=String(window.getSelection&&window.getSelection().toString()||"").trim().slice(0,480);if(text.length<2)return;parent.postMessage({type:"currents:selection",text:text},"*");}document.addEventListener("mouseup",send);document.addEventListener("touchend",send);document.addEventListener("keyup",send);document.addEventListener("selectionchange",send);})();</script>`;
+
+// Sandboxed publisher pages cannot touch cookies or storage. A memory shim keeps those pages rendering.
+const STORAGE_SHIM = `<script>(function(){
+function memory(){
+  var data = {};
+  return {
+    getItem: function(k){ k = String(k); return Object.prototype.hasOwnProperty.call(data, k) ? data[k] : null; },
+    setItem: function(k, v){ data[String(k)] = String(v); },
+    removeItem: function(k){ delete data[String(k)]; },
+    clear: function(){ data = {}; },
+    key: function(i){ return Object.keys(data)[i] || null; },
+    get length(){ return Object.keys(data).length; }
+  };
+}
+["localStorage","sessionStorage"].forEach(function(name){
+  try { window[name].getItem("__currents__"); }
+  catch (e) {
+    try { Object.defineProperty(window, name, { configurable: true, value: memory() }); } catch (err) {}
+  }
+});
+try { void document.cookie; }
+catch (e) {
+  var cookie = "";
+  try {
+    Object.defineProperty(document, "cookie", {
+      configurable: true,
+      get: function(){ return cookie; },
+      set: function(v){ cookie = String(v).split(";")[0]; }
+    });
+  } catch (err) {}
+}
+})();</script>`;
+
 export function prepareArticleHtml(html: string, pageUrl: string): string {
   let next = html;
   next = next.replace(/<meta[^>]+http-equiv=["']?Content-Security-Policy["']?[^>]*>/gi, "");
   next = next.replace(/<meta[^>]+http-equiv=["']?X-Frame-Options["']?[^>]*>/gi, "");
-  const base = `<base href="${escapeAttr(pageUrl)}">`;
-  if (/<head[^>]*>/i.test(next)) return next.replace(/<head[^>]*>/i, (tag) => `${tag}${base}`);
-  return `${base}${next}`;
+  const head = `<meta http-equiv="Content-Security-Policy" content="sandbox allow-scripts allow-forms"><base href="${escapeAttr(pageUrl)}">${STORAGE_SHIM}`;
+  if (/<head[^>]*>/i.test(next)) next = next.replace(/<head[^>]*>/i, (tag) => `${tag}${head}`);
+  else next = `${head}${next}`;
+  if (/<\/body>/i.test(next)) return next.replace(/<\/body>/i, `${SELECTION_BRIDGE}</body>`);
+  return `${next}${SELECTION_BRIDGE}`;
 }
 
 function looksLikeAppShell(html: string): boolean {

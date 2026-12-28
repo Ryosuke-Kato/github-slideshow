@@ -5,12 +5,58 @@ import { getCatalog, ingestAgeMs, ingestAll } from "./server/ingest.mjs";
 import { rankFeedPool } from "./server/mixer.mjs";
 import { isReadableBody, isSafeHttpUrl } from "./server/text.mjs";
 import { getViewer, viewerKey } from "./server/viewer.mjs";
-import { fetchArticleHtml, findArticleUrl } from "./server/articleView.mjs";
+import { ARTICLE_FRAME_CSP, fetchArticleHtml, findArticleUrl } from "./server/articleView.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const dist = path.join(__dirname, "dist");
 const port = Number(process.env.PORT || 8787);
 const REFRESH_MS = 15 * 60 * 1000;
+const EMPTY_RETRY_MS = 60 * 1000;
+const RATE_WINDOW_MS = 60 * 1000;
+const rateHits = new Map();
+const articleCache = new Map();
+const ARTICLE_CACHE_MS = 10 * 60 * 1000;
+const ARTICLE_CACHE_MAX = 40;
+
+function clientKey(req) {
+  return String(req.socket?.remoteAddress || "unknown");
+}
+
+function allowRequest(req, bucket, limit) {
+  const key = `${bucket}:${clientKey(req)}`;
+  const now = Date.now();
+  const recent = (rateHits.get(key) || []).filter((stamp) => now - stamp < RATE_WINDOW_MS);
+  if (recent.length >= limit) {
+    rateHits.set(key, recent);
+    return false;
+  }
+  recent.push(now);
+  rateHits.set(key, recent);
+  if (rateHits.size > 2000) {
+    const oldest = rateHits.keys().next().value;
+    rateHits.delete(oldest);
+  }
+  return true;
+}
+
+function readArticleCache(id) {
+  const cached = articleCache.get(id);
+  if (!cached) return null;
+  if (Date.now() - cached.at > ARTICLE_CACHE_MS) {
+    articleCache.delete(id);
+    return null;
+  }
+  return cached.page;
+}
+
+function writeArticleCache(id, page) {
+  articleCache.delete(id);
+  articleCache.set(id, { page, at: Date.now() });
+  while (articleCache.size > ARTICLE_CACHE_MAX) {
+    const oldest = articleCache.keys().next().value;
+    articleCache.delete(oldest);
+  }
+}
 
 const app = express();
 app.use(express.json({ limit: "32kb" }));
@@ -85,7 +131,9 @@ async function ensureCatalog() {
   // Serve the current catalog immediately. A stale refresh must not stall
   // Read paging: a full crawl takes longer than the client feed timeout.
   if (catalog.length === 0) {
-    await ingestAll();
+    // An empty crawl must cool down. Otherwise every feed request starts
+    // another full ingest and enrichment pass.
+    if (ingestAgeMs() > EMPTY_RETRY_MS) await ingestAll();
     return getCatalog();
   }
   if (ingestAgeMs() > REFRESH_MS) {
@@ -101,6 +149,10 @@ app.get("/api/health", (_req, res) => {
 
 app.post("/api/feed", async (req, res) => {
   res.setHeader("Cache-Control", "private, no-store");
+  if (!allowRequest(req, "feed", 60)) {
+    res.status(429).json({ error: "too many requests" });
+    return;
+  }
   try {
     const identity = await getViewer(req);
     const key = viewerKey(identity);
@@ -159,22 +211,32 @@ app.post("/api/feed", async (req, res) => {
 
 app.get("/api/article-view/:id", async (req, res) => {
   res.setHeader("Cache-Control", "private, no-store");
-  const pageUrl = findArticleUrl(sanitizeId(req.params.id), getCatalog());
+  if (!allowRequest(req, "article", 30)) {
+    res.status(429).type("text/plain").send("Too many requests");
+    return;
+  }
+  const id = sanitizeId(req.params.id);
+  const pageUrl = findArticleUrl(id, getCatalog());
   if (!pageUrl) {
     res.status(404).type("text/plain").send("Article unavailable");
     return;
   }
-  const page = await fetchArticleHtml(pageUrl);
+  const page = readArticleCache(id) || (await fetchArticleHtml(pageUrl));
   if (!page) {
     res.status(502).type("text/plain").send("Publisher page unavailable");
     return;
   }
-  res.setHeader("Content-Security-Policy", "frame-ancestors 'self'");
+  writeArticleCache(id, page);
+  res.setHeader("Content-Security-Policy", ARTICLE_FRAME_CSP);
   res.type("html").send(page.html);
 });
 
 app.get("/api/item/:id", async (req, res) => {
   res.setHeader("Cache-Control", "private, no-store");
+  if (!allowRequest(req, "item", 60)) {
+    res.status(429).json({ error: "too many requests" });
+    return;
+  }
   const catalog = await ensureCatalog();
   const item = catalog.find((entry) => entry.id === req.params.id);
   if (!item || !isSafeHttpUrl(item.url)) {
