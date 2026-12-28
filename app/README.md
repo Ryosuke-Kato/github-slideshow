@@ -18,6 +18,10 @@ npm run dev
 
 The API listens on port 8787. Vite proxies `/api` to it.
 
+## Chrome extension
+
+Load the unpacked extension in `chrome-extension/`. Select text on a webpage, right-click, and choose **save to Current**. Open Currents to see the text in Saved phrases. Details are in `chrome-extension/README.md`.
+
 ## Content pipeline
 
 - RSS registry: `data/feeds.json`

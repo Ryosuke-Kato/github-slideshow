@@ -69,6 +69,12 @@ export function ArticlePage() {
   }, [phrases]);
 
   useEffect(() => {
+    const reload = () => setPhrases(loadSavedPhrases());
+    window.addEventListener("currents:phrases-changed", reload);
+    return () => window.removeEventListener("currents:phrases-changed", reload);
+  }, []);
+
+  useEffect(() => {
     const onSelection = () => {
       const current = window.getSelection();
       const text = current?.toString().trim() || "";

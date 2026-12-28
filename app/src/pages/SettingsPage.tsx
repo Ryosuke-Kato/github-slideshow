@@ -148,7 +148,6 @@ export function SettingsPage() {
 
       <NotificationSettings />
 
-      <p className="settings-note">{copy.settingsNote}</p>
       {Capacitor.isNativePlatform() ? (
         <p className="settings-version">
           Test build {appVersionName}-test ({appVersionCode})

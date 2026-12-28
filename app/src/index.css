@@ -1628,15 +1628,6 @@ html.native-app .page--reel {
   margin-top: 16px;
 }
 
-.settings-note {
-  margin: 0 0 16px;
-  padding: 12px 14px;
-  border-radius: 12px;
-  background: rgba(15, 118, 110, 0.08);
-  color: var(--ink-soft);
-  font-size: 0.82rem;
-  line-height: 1.4;
-}
 
 .settings-version {
   margin: -8px 0 16px;
