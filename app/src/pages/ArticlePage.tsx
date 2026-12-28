@@ -125,6 +125,7 @@ export function ArticlePage() {
           src={frame.kind === "src" ? frame.src : undefined}
           srcDoc={frame.kind === "srcdoc" ? frame.srcdoc : undefined}
           referrerPolicy="no-referrer"
+          sandbox="allow-scripts allow-forms"
           onLoad={readFrameSelection}
         />
       ) : (
