@@ -1,3 +1,5 @@
+import { Capacitor } from "@capacitor/core";
+import { LocalNotifications } from "@capacitor/local-notifications";
 import {
   NOTIFICATION_DAYS,
   type NotificationDay,
@@ -17,6 +19,19 @@ const JS_DAY_TO_WEEKDAY: NotificationDay[] = [
   "friday",
   "saturday",
 ];
+
+/** Capacitor weekday values: Sunday = 1 … Saturday = 7. */
+const NATIVE_WEEKDAY: Record<NotificationDay, number> = {
+  sunday: 1,
+  monday: 2,
+  tuesday: 3,
+  wednesday: 4,
+  thursday: 5,
+  friday: 6,
+  saturday: 7,
+};
+
+const NATIVE_ID_BASE = 4100;
 
 export function to24Hour(hour12: number, meridiem: NotificationMeridiem): number {
   if (meridiem === "AM") return hour12 === 12 ? 0 : hour12;
@@ -62,12 +77,24 @@ export function saveFiredSlot(slot: string): void {
 }
 
 export function notificationsSupported(): boolean {
+  if (Capacitor.isNativePlatform()) return true;
   return typeof window !== "undefined" && "Notification" in window;
 }
 
 export async function ensureNotificationPermission(): Promise<
   NotificationPermission | "unsupported"
 > {
+  if (Capacitor.isNativePlatform()) {
+    try {
+      const current = await LocalNotifications.checkPermissions();
+      if (current.display === "granted") return "granted";
+      if (current.display === "denied") return "denied";
+      const next = await LocalNotifications.requestPermissions();
+      return next.display === "granted" ? "granted" : "denied";
+    } catch {
+      return "unsupported";
+    }
+  }
   if (!notificationsSupported()) return "unsupported";
   if (Notification.permission === "granted" || Notification.permission === "denied") {
     return Notification.permission;
@@ -77,6 +104,94 @@ export async function ensureNotificationPermission(): Promise<
   } catch {
     return Notification.permission;
   }
+}
+
+export function nativeReminderPayloads(
+  routine: NotificationRoutine,
+  title: string,
+  body: string,
+): Array<{
+  id: number;
+  title: string;
+  body: string;
+  weekday: number;
+  hour: number;
+  minute: number;
+}> {
+  if (!routine.enabled || routine.days.length === 0 || routine.meridiems.length === 0) {
+    return [];
+  }
+  const payloads = [];
+  let offset = 0;
+  for (const day of routine.days) {
+    for (const meridiem of routine.meridiems) {
+      payloads.push({
+        id: NATIVE_ID_BASE + offset,
+        title,
+        body,
+        weekday: NATIVE_WEEKDAY[day],
+        hour: to24Hour(routine.hour, meridiem),
+        minute: routine.minute,
+      });
+      offset += 1;
+    }
+  }
+  return payloads;
+}
+
+export async function syncNativeReadReminders(
+  routine: NotificationRoutine,
+  title: string,
+  body: string,
+): Promise<void> {
+  if (!Capacitor.isNativePlatform()) return;
+  try {
+    const pending = await LocalNotifications.getPending();
+    const ours = pending.notifications.filter((item) => item.id >= NATIVE_ID_BASE);
+    if (ours.length > 0) {
+      await LocalNotifications.cancel({
+        notifications: ours.map((item) => ({ id: item.id })),
+      });
+    }
+    const payloads = nativeReminderPayloads(routine, title, body);
+    if (payloads.length === 0) return;
+    const permission = await ensureNotificationPermission();
+    if (permission !== "granted") return;
+    await LocalNotifications.schedule({
+      notifications: payloads.map((item) => ({
+        id: item.id,
+        title: item.title,
+        body: item.body,
+        schedule: {
+          on: {
+            weekday: item.weekday,
+            hour: item.hour,
+            minute: item.minute,
+          },
+          repeats: true,
+          allowWhileIdle: true,
+        },
+        extra: { url: READ_PATH },
+      })),
+    });
+  } catch {
+    // The Settings routine still saves if the device cannot schedule yet.
+  }
+}
+
+export async function listenForNativeReminderOpen(): Promise<() => void> {
+  if (!Capacitor.isNativePlatform()) return () => {};
+  const handle = await LocalNotifications.addListener(
+    "localNotificationActionPerformed",
+    () => {
+      if (window.location.pathname !== READ_PATH) {
+        window.location.assign(READ_PATH);
+      }
+    },
+  );
+  return () => {
+    void handle.remove();
+  };
 }
 
 async function showViaServiceWorker(title: string, body: string): Promise<boolean> {
@@ -94,9 +209,9 @@ async function showViaServiceWorker(title: string, body: string): Promise<boolea
   }
 }
 
-export async function showReadReminder(title: string, body: string): Promise<void> {
-  if (!notificationsSupported() || Notification.permission !== "granted") return;
-  if (await showViaServiceWorker(title, body)) return;
+export async function showReadReminder(title: string, body: string): Promise<boolean> {
+  if (!notificationsSupported() || Notification.permission !== "granted") return false;
+  if (await showViaServiceWorker(title, body)) return true;
   const notice = new Notification(title, {
     body,
     tag: "currents-read-routine",
@@ -109,6 +224,7 @@ export async function showReadReminder(title: string, body: string): Promise<voi
     }
     notice.close();
   };
+  return true;
 }
 
 export async function registerNotificationWorker(): Promise<void> {

@@ -4,6 +4,7 @@
 import assert from "node:assert/strict";
 import {
   fireSlotKey,
+  nativeReminderPayloads,
   routineMatches,
   to24Hour,
   weekdayForDate,
@@ -47,5 +48,26 @@ assert.equal(normalized.hour, 8);
 assert.equal(normalized.minute, 0);
 assert.deepEqual(normalized.days, ["monday"]);
 assert.deepEqual(normalizeNotification(null), defaultNotification());
+
+const native = nativeReminderPayloads(
+  {
+    ...routine,
+    meridiems: ["AM", "PM"],
+    days: ["monday", "sunday"],
+  },
+  "Currents",
+  "Hi! Your newsfeed is ready.",
+);
+assert.equal(native.length, 4);
+assert.deepEqual(
+  native.map((item) => [item.weekday, item.hour, item.minute, item.body]),
+  [
+    [2, 8, 0, "Hi! Your newsfeed is ready."],
+    [2, 20, 0, "Hi! Your newsfeed is ready."],
+    [1, 8, 0, "Hi! Your newsfeed is ready."],
+    [1, 20, 0, "Hi! Your newsfeed is ready."],
+  ],
+);
+assert.equal(nativeReminderPayloads({ ...routine, enabled: false }, "Currents", "Hi!").length, 0);
 
 console.log("notification routine checks passed");

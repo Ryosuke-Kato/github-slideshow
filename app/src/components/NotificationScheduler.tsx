@@ -1,12 +1,15 @@
+import { Capacitor } from "@capacitor/core";
 import { useEffect } from "react";
 import { useApp } from "../context/AppContext";
 import {
   fireSlotKey,
+  listenForNativeReminderOpen,
   loadFiredSlot,
   registerNotificationWorker,
   routineMatches,
   saveFiredSlot,
   showReadReminder,
+  syncNativeReadReminders,
 } from "../lib/notifications";
 import { uiCopyFor } from "../lib/uiCopy";
 
@@ -17,16 +20,28 @@ export function NotificationScheduler() {
 
   useEffect(() => {
     void registerNotificationWorker();
+    let stop: (() => void) | undefined;
+    void listenForNativeReminderOpen().then((unsubscribe) => {
+      stop = unsubscribe;
+    });
+    return () => stop?.();
   }, []);
 
   useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return;
+    void syncNativeReadReminders(routine, copy.notificationTitle, copy.notificationBody);
+  }, [copy.notificationBody, copy.notificationTitle, routine]);
+
+  useEffect(() => {
+    if (Capacitor.isNativePlatform()) return;
     const tick = () => {
       const now = new Date();
       if (!routineMatches(routine, now)) return;
       const slot = fireSlotKey(now);
       if (loadFiredSlot() === slot) return;
-      saveFiredSlot(slot);
-      void showReadReminder(copy.notificationTitle, copy.notificationBody);
+      void showReadReminder(copy.notificationTitle, copy.notificationBody).then((shown) => {
+        if (shown) saveFiredSlot(slot);
+      });
     };
 
     tick();
