@@ -32,13 +32,17 @@ function escapeAttr(value) {
     .replace(/</g, "&lt;");
 }
 
+const SELECTION_BRIDGE = `<script>(function(){function send(){var text=String(window.getSelection&&window.getSelection().toString()||"").trim().slice(0,480);if(text.length<2)return;parent.postMessage({type:"currents:selection",text:text},"*");}document.addEventListener("mouseup",send);document.addEventListener("touchend",send);document.addEventListener("keyup",send);document.addEventListener("selectionchange",send);})();</script>`;
+
 export function prepareArticleHtml(html, pageUrl) {
   let next = String(html || "");
   next = next.replace(/<meta[^>]+http-equiv=["']?Content-Security-Policy["']?[^>]*>/gi, "");
   next = next.replace(/<meta[^>]+http-equiv=["']?X-Frame-Options["']?[^>]*>/gi, "");
   const base = `<base href="${escapeAttr(pageUrl)}">`;
-  if (/<head[^>]*>/i.test(next)) return next.replace(/<head[^>]*>/i, (tag) => `${tag}${base}`);
-  return `${base}${next}`;
+  if (/<head[^>]*>/i.test(next)) next = next.replace(/<head[^>]*>/i, (tag) => `${tag}${base}`);
+  else next = `${base}${next}`;
+  if (/<\/body>/i.test(next)) return next.replace(/<\/body>/i, `${SELECTION_BRIDGE}</body>`);
+  return `${next}${SELECTION_BRIDGE}`;
 }
 
 function snapshotItems() {
