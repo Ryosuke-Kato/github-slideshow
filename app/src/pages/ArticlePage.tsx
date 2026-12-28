@@ -5,6 +5,13 @@ import feedSnapshot from "../data/feedSnapshot.json";
 import { ArticleTranslateTab } from "../components/ArticleTranslateTab";
 import { useApp } from "../context/AppContext";
 import { loadArticleDocument } from "../lib/articleView";
+import {
+  loadSavedPhrases,
+  makePhraseId,
+  saveSavedPhrases,
+  upsertSavedPhrase,
+  type SavedPhrase,
+} from "../lib/flashcards";
 import { uiCopyFor } from "../lib/uiCopy";
 
 function safeUrl(raw: string): string {
@@ -39,6 +46,7 @@ export function ArticlePage() {
   );
   const [failed, setFailed] = useState(false);
   const [selectedText, setSelectedText] = useState("");
+  const [phrases, setPhrases] = useState<SavedPhrase[]>(() => loadSavedPhrases());
   const [selectionArticleId, setSelectionArticleId] = useState(id);
   const frameRef = useRef<HTMLIFrameElement>(null);
   const boundDocument = useRef<Document | null>(null);
@@ -51,6 +59,16 @@ export function ArticlePage() {
   useEffect(() => {
     markRead(id);
   }, [id, markRead]);
+
+  useEffect(() => {
+    saveSavedPhrases(phrases);
+  }, [phrases]);
+
+  useEffect(() => {
+    const reload = () => setPhrases(loadSavedPhrases());
+    window.addEventListener("currents:phrases-changed", reload);
+    return () => window.removeEventListener("currents:phrases-changed", reload);
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -147,7 +165,25 @@ export function ArticlePage() {
           translatingLabel={copy.flashTranslating}
           errorLabel={copy.flashTranslateFailed}
           playLabel={copy.flashSpeak}
+          saveLabel={copy.savePhrase}
+          savedLabel={copy.phraseSaved}
+          saved={phrases.some((entry) => entry.id === makePhraseId(selectedText, item.language))}
           disclosureLabel={copy.translateDisclosure}
+          onSave={({ phrase, translation }) => {
+            setPhrases((prev) => {
+              const next = upsertSavedPhrase(prev, {
+                phrase,
+                translation,
+                language: item.language,
+                firstLanguage: settings.firstLanguage,
+                sourceItemId: item.id,
+                sourceTitle: item.title,
+              });
+              saveSavedPhrases(next);
+              return next;
+            });
+            window.dispatchEvent(new Event("currents:phrases-changed"));
+          }}
         />
       ) : null}
     </div>

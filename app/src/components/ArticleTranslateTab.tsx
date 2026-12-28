@@ -8,7 +8,11 @@ interface Props {
   translatingLabel: string;
   errorLabel: string;
   playLabel: string;
+  saveLabel: string;
+  savedLabel: string;
+  saved: boolean;
   disclosureLabel: string;
+  onSave: (payload: { phrase: string; translation: string }) => void;
 }
 
 export function ArticleTranslateTab({
@@ -18,7 +22,11 @@ export function ArticleTranslateTab({
   translatingLabel,
   errorLabel,
   playLabel,
+  saveLabel,
+  savedLabel,
+  saved,
   disclosureLabel,
+  onSave,
 }: Props) {
   const [open, setOpen] = useState(true);
   const [translation, setTranslation] = useState("");
@@ -63,16 +71,39 @@ export function ArticleTranslateTab({
         <div className="article-translate__body">
           <div className="article-translate__selected">
             <p>{selectedText}</p>
-            <button
-              type="button"
-              className="article-translate__audio"
-              aria-label={playLabel}
-              onClick={() => speakText(selectedText, sourceLanguage)}
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M3 10v4h4l5 4V6L7 10H3zm13.5 2a3.5 3.5 0 0 0-1.5-2.8v5.6A3.5 3.5 0 0 0 16.5 12zM15 5.2v1.7a6 6 0 0 1 0 10.2v1.7a7.7 7.7 0 0 0 0-13.6z" />
-              </svg>
-            </button>
+            <div className="article-translate__icons">
+              <button
+                type="button"
+                className="article-translate__audio"
+                aria-label={playLabel}
+                onClick={() => speakText(selectedText, sourceLanguage)}
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 10v4h4l5 4V6L7 10H3zm13.5 2a3.5 3.5 0 0 0-1.5-2.8v5.6A3.5 3.5 0 0 0 16.5 12zM15 5.2v1.7a6 6 0 0 1 0 10.2v1.7a7.7 7.7 0 0 0 0-13.6z" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                className={`article-translate__save ${saved ? "is-on" : ""}`}
+                aria-label={saved ? savedLabel : saveLabel}
+                aria-pressed={saved}
+                disabled={saved || loading || Boolean(error) || !translation.trim()}
+                onClick={() => onSave({ phrase: selectedText, translation })}
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  {saved ? (
+                    <path d="M6 4h12a1 1 0 0 1 1 1v16l-7-4-7 4V5a1 1 0 0 1 1-1z" />
+                  ) : (
+                    <path
+                      d="M6 4h12a1 1 0 0 1 1 1v16l-7-4-7 4V5a1 1 0 0 1 1-1z"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                    />
+                  )}
+                </svg>
+              </button>
+            </div>
           </div>
           <div className="article-translate__result">
             {loading ? <p>{translatingLabel}</p> : null}
