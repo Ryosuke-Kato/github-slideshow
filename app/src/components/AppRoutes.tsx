@@ -1,4 +1,4 @@
-import { Navigate, Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { BottomNav } from "./BottomNav";
 import { ArticlePage } from "../pages/ArticlePage";
 import { FeedPage } from "../pages/FeedPage";
@@ -12,10 +12,12 @@ import { WatchPage } from "../pages/WatchPage";
 const FEED_PATH = "/explore/read";
 
 export function AppRoutes() {
+  const location = useLocation();
+  const articleView = location.pathname.startsWith("/read/");
   return (
-    <div className="phone">
+    <div className={articleView ? "phone phone--article" : "phone"}>
       <div className="phone__glow" aria-hidden="true" />
-      <main className="phone__screen">
+      <main className={articleView ? "phone__screen phone__screen--article" : "phone__screen"}>
         <Routes>
           <Route path="/" element={<Navigate to={FEED_PATH} replace />} />
           <Route path="/explore" element={<Navigate to={FEED_PATH} replace />} />
@@ -33,7 +35,7 @@ export function AppRoutes() {
           <Route path="*" element={<Navigate to={FEED_PATH} replace />} />
         </Routes>
       </main>
-      <BottomNav />
+      {articleView ? null : <BottomNav />}
     </div>
   );
 }

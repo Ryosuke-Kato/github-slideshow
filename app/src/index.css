@@ -1249,6 +1249,77 @@ html.native-app .page--reel {
   position: relative;
 }
 
+.phone--article .phone__screen--article {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+
+.page--article-web {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+  background: #fff;
+}
+
+.article-web__bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  background: #f7faf8;
+}
+
+.article-web__back {
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.article-web__heading {
+  min-width: 0;
+}
+
+.article-web__title,
+.article-web__host {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.article-web__title {
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.article-web__host {
+  color: var(--ink-soft);
+  font-size: 0.75rem;
+}
+
+.article-web__frame {
+  flex: 1;
+  width: 100%;
+  border: 0;
+  background: #fff;
+}
+
+.page--article-web .empty-state {
+  margin: 24px 18px;
+}
+
 .translate-popup {
   position: absolute;
   z-index: 4;

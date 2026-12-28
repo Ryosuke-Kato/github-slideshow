@@ -1,0 +1,83 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { isSafeHttpUrl } from "./text.mjs";
+
+const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
+const PAGE_HEADERS = {
+  "User-Agent":
+    "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Mobile Safari/537.36",
+  Accept: "text/html,application/xhtml+xml",
+};
+const MAX_HTML = 1_800_000;
+
+export function isPublicHttpUrl(raw) {
+  if (!isSafeHttpUrl(raw)) return false;
+  try {
+    const url = new URL(raw);
+    const host = url.hostname.toLowerCase();
+    if (host === "localhost" || host.endsWith(".localhost") || host.endsWith(".local")) return false;
+    if (host === "::1" || host === "[::1]") return false;
+    if (/^(127\.|10\.|0\.|169\.254\.|192\.168\.|172\.(1[6-9]|2\d|3[0-1])\.)/.test(host)) return false;
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function escapeAttr(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;");
+}
+
+export function prepareArticleHtml(html, pageUrl) {
+  let next = String(html || "");
+  next = next.replace(/<meta[^>]+http-equiv=["']?Content-Security-Policy["']?[^>]*>/gi, "");
+  next = next.replace(/<meta[^>]+http-equiv=["']?X-Frame-Options["']?[^>]*>/gi, "");
+  const base = `<base href="${escapeAttr(pageUrl)}">`;
+  if (/<head[^>]*>/i.test(next)) return next.replace(/<head[^>]*>/i, (tag) => `${tag}${base}`);
+  return `${base}${next}`;
+}
+
+function snapshotItems() {
+  try {
+    const raw = readFileSync(path.join(root, "src", "data", "feedSnapshot.json"), "utf8");
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed.items) ? parsed.items : [];
+  } catch {
+    return [];
+  }
+}
+
+export function findArticleUrl(id, catalog) {
+  const item =
+    catalog.find((entry) => entry.id === id) || snapshotItems().find((entry) => entry.id === id);
+  const url = item?.url || "";
+  return isPublicHttpUrl(url) ? url : "";
+}
+
+export async function fetchArticleHtml(pageUrl) {
+  if (!isPublicHttpUrl(pageUrl)) return null;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 12000);
+  try {
+    const res = await fetch(pageUrl, {
+      signal: controller.signal,
+      headers: PAGE_HEADERS,
+      redirect: "follow",
+    });
+    const finalUrl = res.url || pageUrl;
+    if (!res.ok || !isPublicHttpUrl(finalUrl)) return null;
+    const type = res.headers.get("content-type") || "";
+    if (type && !/html|xml|text\/plain/i.test(type)) return null;
+    const html = (await res.text()).slice(0, MAX_HTML);
+    if (!html.trim()) return null;
+    return { html: prepareArticleHtml(html, finalUrl), url: finalUrl };
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}

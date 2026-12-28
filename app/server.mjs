@@ -5,6 +5,7 @@ import { getCatalog, ingestAgeMs, ingestAll } from "./server/ingest.mjs";
 import { rankFeedPool } from "./server/mixer.mjs";
 import { isReadableBody, isSafeHttpUrl } from "./server/text.mjs";
 import { getViewer, viewerKey } from "./server/viewer.mjs";
+import { fetchArticleHtml, findArticleUrl } from "./server/articleView.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const dist = path.join(__dirname, "dist");
@@ -154,6 +155,22 @@ app.post("/api/feed", async (req, res) => {
   } catch (error) {
     res.status(500).json({ error: error instanceof Error ? error.message : "feed failed" });
   }
+});
+
+app.get("/api/article-view/:id", async (req, res) => {
+  res.setHeader("Cache-Control", "private, no-store");
+  const pageUrl = findArticleUrl(sanitizeId(req.params.id), getCatalog());
+  if (!pageUrl) {
+    res.status(404).type("text/plain").send("Article unavailable");
+    return;
+  }
+  const page = await fetchArticleHtml(pageUrl);
+  if (!page) {
+    res.status(502).type("text/plain").send("Publisher page unavailable");
+    return;
+  }
+  res.setHeader("Content-Security-Policy", "frame-ancestors 'self'");
+  res.type("html").send(page.html);
 });
 
 app.get("/api/item/:id", async (req, res) => {
