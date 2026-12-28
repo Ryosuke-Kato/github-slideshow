@@ -68,7 +68,6 @@ export type UiCopy = {
   watchUnavailable: string;
   selectToTranslate: string;
   translateDisclosure: string;
-  settingsNote: string;
   notification: string;
   notificationHint: string;
   notificationOn: string;
@@ -161,8 +160,6 @@ const EN: UiCopy = {
   watchUnavailable: "Watch unavailable",
   selectToTranslate: "Select any sentence to translate it into your first language.",
   translateDisclosure: "Selected text is sent to MyMemory for translation.",
-  settingsNote:
-    "Watch uses free YouTube Shorts channel feeds ranked like Read. Instagram is not included because Meta has no free commercial open API for Reels.",
   notification: "Notification",
   notificationHint: "Set a routine reminder to read articles.",
   notificationOn: "On",
@@ -252,8 +249,6 @@ const FR: UiCopy = {
   watchUnavailable: "Vidéos indisponibles",
   selectToTranslate: "Sélectionnez une phrase pour la traduire dans votre première langue.",
   translateDisclosure: "Le texte sélectionné est envoyé à MyMemory pour traduction.",
-  settingsNote:
-    "Regarder utilise des flux YouTube Shorts gratuits, classés comme Lire. Instagram n’est pas inclus : Meta n’offre pas d’API ouverte et gratuite pour les Reels.",
   notification: "Notification",
   notificationHint: "Réglez un rappel pour lire des articles.",
   notificationOn: "Activé",
@@ -340,8 +335,6 @@ const ZH: UiCopy = {
   watchUnavailable: "观看不可用",
   selectToTranslate: "选中任意句子，即可翻译成你的第一语言。",
   translateDisclosure: "所选文字会发送到 MyMemory 进行翻译。",
-  settingsNote:
-    "观看使用免费的 YouTube Shorts 频道源，排序方式与阅读相同。未包含 Instagram：Meta 没有可商用的免费开放 Reels API。",
   notification: "通知",
   notificationHint: "设置阅读文章的例行提醒。",
   notificationOn: "开",
@@ -431,8 +424,6 @@ const ES: UiCopy = {
   watchUnavailable: "Ver no disponible",
   selectToTranslate: "Selecciona cualquier frase para traducirla a tu primera lengua.",
   translateDisclosure: "El texto seleccionado se envía a MyMemory para traducirlo.",
-  settingsNote:
-    "Ver usa feeds gratuitos de YouTube Shorts, clasificados como Leer. Instagram no está incluido: Meta no ofrece una API abierta y gratuita para Reels.",
   notification: "Notificación",
   notificationHint: "Configura un recordatorio para leer artículos.",
   notificationOn: "Activado",
@@ -522,8 +513,6 @@ const JA: UiCopy = {
   watchUnavailable: "視聴を利用できません",
   selectToTranslate: "文を選択すると、第一言語に翻訳されます。",
   translateDisclosure: "選択したテキストは翻訳のため MyMemory に送信されます。",
-  settingsNote:
-    "見るは無料の YouTube Shorts チャンネルフィードを、読むと同じ順位付けで使います。Instagram は含まれません。Meta には Reels 向けの無料商用オープン API がありません。",
   notification: "通知",
   notificationHint: "記事を読むルーティン通知を設定します。",
   notificationOn: "オン",
@@ -613,8 +602,6 @@ const DE: UiCopy = {
   watchUnavailable: "Schauen nicht verfügbar",
   selectToTranslate: "Markieren Sie einen Satz, um ihn in Ihre Erstsprache zu übersetzen.",
   translateDisclosure: "Der ausgewählte Text wird zur Übersetzung an MyMemory gesendet.",
-  settingsNote:
-    "Schauen nutzt kostenlose YouTube-Shorts-Kanäle, gerankt wie Lesen. Instagram fehlt: Meta bietet keine freie kommerzielle offene API für Reels.",
   notification: "Benachrichtigung",
   notificationHint: "Legen Sie eine Erinnerung zum Lesen von Artikeln fest.",
   notificationOn: "Ein",
@@ -702,8 +689,6 @@ const IT: UiCopy = {
   watchUnavailable: "Guarda non disponibile",
   selectToTranslate: "Seleziona una frase per tradurla nella tua prima lingua.",
   translateDisclosure: "Il testo selezionato viene inviato a MyMemory per la traduzione.",
-  settingsNote:
-    "Guarda usa feed gratuiti di YouTube Shorts, classificati come Leggi. Instagram non è incluso: Meta non offre un’API aperta e gratuita per i Reels.",
   notification: "Notifica",
   notificationHint: "Imposta un promemoria per leggere gli articoli.",
   notificationOn: "On",
@@ -791,8 +776,6 @@ const PT: UiCopy = {
   watchUnavailable: "Ver indisponível",
   selectToTranslate: "Selecione qualquer frase para a traduzir para a sua primeira língua.",
   translateDisclosure: "O texto selecionado é enviado ao MyMemory para tradução.",
-  settingsNote:
-    "Ver usa feeds gratuitos de YouTube Shorts, classificados como Ler. O Instagram não está incluído: a Meta não oferece uma API aberta e gratuita para Reels.",
   notification: "Notificação",
   notificationHint: "Defina um lembrete para ler artigos.",
   notificationOn: "Ligado",

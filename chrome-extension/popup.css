@@ -1,0 +1,35 @@
+body {
+  margin: 0;
+  width: 280px;
+  padding: 14px;
+  font: 13px/1.4 system-ui, sans-serif;
+  color: #14302c;
+  background: #f3f7f4;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+p {
+  margin: 0 0 10px;
+  color: #3d5c56;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  padding: 8px 0;
+  border-top: 1px solid #d5e3de;
+}
+
+li span {
+  display: block;
+  color: #5b746e;
+  font-size: 11px;
+}

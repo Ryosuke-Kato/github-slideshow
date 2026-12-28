@@ -42,9 +42,13 @@ export function FlashcardPage() {
   }, [mastery]);
 
   useEffect(() => {
-    const onFocus = () => setPhrases(loadSavedPhrases());
-    window.addEventListener("focus", onFocus);
-    return () => window.removeEventListener("focus", onFocus);
+    const reload = () => setPhrases(loadSavedPhrases());
+    window.addEventListener("focus", reload);
+    window.addEventListener("currents:phrases-changed", reload);
+    return () => {
+      window.removeEventListener("focus", reload);
+      window.removeEventListener("currents:phrases-changed", reload);
+    };
   }, []);
 
   useEffect(() => {
