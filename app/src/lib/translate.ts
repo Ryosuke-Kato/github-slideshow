@@ -24,7 +24,9 @@ const LANG_PAIR: Record<string, string> = {
 };
 
 export function languageCode(name: string): string {
-  return LANG_PAIR[name] || "en";
+  if (LANG_PAIR[name]) return LANG_PAIR[name];
+  if (/^[a-z]{2}(?:-[A-Za-z]{2})?$/.test(name)) return name;
+  return "en";
 }
 
 export async function translateText(
@@ -97,6 +99,22 @@ function unlockPlayer(): void {
   void audio.play().catch(() => {});
 }
 
+const SPEAK_LOCALE: Record<string, string> = {
+  en: "en-US",
+  fr: "fr-FR",
+  "zh-CN": "zh-CN",
+  "zh-TW": "zh-TW",
+  es: "es-ES",
+  ja: "ja-JP",
+  de: "de-DE",
+  it: "it-IT",
+  pt: "pt-BR",
+  tr: "tr-TR",
+  vi: "vi-VN",
+  ru: "ru-RU",
+  ko: "ko-KR",
+};
+
 function googleSpeechUrl(text: string, lang: string): string {
   const url = new URL("https://translate.google.com/translate_tts");
   url.searchParams.set("ie", "UTF-8");
@@ -106,28 +124,81 @@ function googleSpeechUrl(text: string, lang: string): string {
   return url.toString();
 }
 
+/** Browser-readable speech audio. Google Translate blocks cross-origin reads. */
+function corsSpeechUrl(text: string, lang: string): string {
+  const url = new URL("https://code.responsivevoice.org/getvoice.php");
+  url.searchParams.set("t", text);
+  url.searchParams.set("tl", SPEAK_LOCALE[lang] || "en-US");
+  return url.toString();
+}
+
+function headerValue(headers: Record<string, string> | undefined, name: string): string {
+  if (!headers) return "";
+  const want = name.toLowerCase();
+  for (const [key, value] of Object.entries(headers)) {
+    if (key.toLowerCase() === want) return String(value || "");
+  }
+  return "";
+}
+
 function blobFromNativeData(data: unknown): Blob {
   if (data instanceof Blob) return data;
-  const base64 = String(data || "");
+  let base64 = String(data || "");
+  const comma = base64.indexOf(",");
+  if (base64.startsWith("data:") && comma >= 0) base64 = base64.slice(comma + 1);
   const binary = atob(base64);
   const bytes = new Uint8Array(binary.length);
   for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
   return new Blob([bytes], { type: "audio/mpeg" });
 }
 
+async function blobUrlFromResponse(response: Response): Promise<string> {
+  const type = response.headers.get("content-type") || "";
+  if (!response.ok || !type.includes("audio")) throw new Error("Speech unavailable");
+  const blob = await response.blob();
+  if (!blob.size) throw new Error("Speech unavailable");
+  return URL.createObjectURL(blob);
+}
+
+async function nativeSpeechClip(url: string, headers: Record<string, string> = {}): Promise<string> {
+  const response = await CapacitorHttp.get({
+    url,
+    headers: { Accept: "audio/mpeg", ...headers },
+    responseType: "blob",
+  });
+  const type = headerValue(response.headers as Record<string, string> | undefined, "content-type");
+  if (response.status < 200 || response.status >= 300) throw new Error("Speech unavailable");
+  if (type && !type.includes("audio") && !type.includes("octet-stream")) {
+    throw new Error("Speech unavailable");
+  }
+  const blob = blobFromNativeData(response.data);
+  if (!blob.size) throw new Error("Speech unavailable");
+  return URL.createObjectURL(blob);
+}
+
 async function loadSpeechClip(text: string, lang: string): Promise<string> {
   if (Capacitor.isNativePlatform()) {
-    const response = await CapacitorHttp.get({
-      url: googleSpeechUrl(text, lang),
-      headers: { Accept: "audio/mpeg" },
-      responseType: "blob",
-    });
-    if (response.status < 200 || response.status >= 300) throw new Error("Speech unavailable");
-    return URL.createObjectURL(blobFromNativeData(response.data));
+    try {
+      return await nativeSpeechClip(googleSpeechUrl(text, lang));
+    } catch {
+      return nativeSpeechClip(corsSpeechUrl(text, lang), {
+        Referer: "https://responsivevoice.org/",
+      });
+    }
   }
-  const response = await fetch(`/api/speak?lang=${encodeURIComponent(lang)}&q=${encodeURIComponent(text)}`);
-  if (!response.ok) throw new Error("Speech unavailable");
-  return URL.createObjectURL(await response.blob());
+
+  // Local and self-hosted servers can proxy Google speech. Published static
+  // hosting has no /api/speak, and the browser cannot read Google's audio.
+  try {
+    const proxied = await fetch(
+      `/api/speak?lang=${encodeURIComponent(lang)}&q=${encodeURIComponent(text)}`,
+      { signal: AbortSignal.timeout(8000) },
+    );
+    return await blobUrlFromResponse(proxied);
+  } catch {
+    const direct = await fetch(corsSpeechUrl(text, lang), { signal: AbortSignal.timeout(8000) });
+    return blobUrlFromResponse(direct);
+  }
 }
 
 function playClip(src: string, generation: number): Promise<void> {
@@ -197,7 +268,7 @@ function speakWithSynthesis(phrase: string, lang: string, generation: number): P
   });
 }
 
-/** Speak from a click. Uses the device voice when it works, otherwise plays speech audio. */
+/** Speak from a click. Plays speech audio first, then the device voice if audio fails. */
 export function speakText(text: string, language: string): void {
   if (typeof window === "undefined") return;
   const phrase = text.trim();
@@ -208,16 +279,13 @@ export function speakText(text: string, language: string): void {
   window.speechSynthesis?.cancel();
 
   void (async () => {
-    const spoke = await speakWithSynthesis(phrase, lang, generation);
-    if (spoke || generation !== speakGeneration) {
-      if (spoke) player().pause();
-      return;
-    }
-    window.speechSynthesis?.cancel();
     try {
       await speakWithAudio(phrase, lang, generation);
+      return;
     } catch {
-      // The click already tried both speech paths.
+      // Fall through to the device voice when speech audio cannot be loaded.
     }
+    if (generation !== speakGeneration) return;
+    await speakWithSynthesis(phrase, lang, generation);
   })();
 }
