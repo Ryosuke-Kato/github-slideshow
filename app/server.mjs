@@ -209,6 +209,51 @@ app.post("/api/feed", async (req, res) => {
   }
 });
 
+const SPEAK_LANGS = new Set(["en", "fr", "zh-CN", "zh-TW", "es", "ja", "de", "it", "pt", "tr", "vi", "ru", "ko"]);
+
+app.get("/api/speak", async (req, res) => {
+  res.setHeader("Cache-Control", "private, no-store");
+  if (!allowRequest(req, "speak", 40)) {
+    res.status(429).type("text/plain").send("Too many requests");
+    return;
+  }
+  const lang = String(req.query.lang || "");
+  const text = String(req.query.q || "").trim().slice(0, 180);
+  if (!text || !SPEAK_LANGS.has(lang)) {
+    res.status(400).type("text/plain").send("Speech unavailable");
+    return;
+  }
+  const upstream = new URL("https://translate.google.com/translate_tts");
+  upstream.searchParams.set("ie", "UTF-8");
+  upstream.searchParams.set("client", "tw-ob");
+  upstream.searchParams.set("tl", lang);
+  upstream.searchParams.set("q", text);
+  try {
+    const response = await fetch(upstream, {
+      headers: {
+        Accept: "audio/mpeg",
+        "User-Agent":
+          "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Mobile Safari/537.36",
+        Referer: "https://translate.google.com/",
+      },
+      redirect: "follow",
+    });
+    const type = response.headers.get("content-type") || "";
+    if (!response.ok || !type.includes("audio")) {
+      res.status(502).type("text/plain").send("Speech unavailable");
+      return;
+    }
+    const audio = Buffer.from(await response.arrayBuffer());
+    if (!audio.length || audio.length > 400_000) {
+      res.status(502).type("text/plain").send("Speech unavailable");
+      return;
+    }
+    res.type("audio/mpeg").send(audio);
+  } catch {
+    res.status(502).type("text/plain").send("Speech unavailable");
+  }
+});
+
 app.get("/api/article-view/:id", async (req, res) => {
   res.setHeader("Cache-Control", "private, no-store");
   if (!allowRequest(req, "article", 30)) {
