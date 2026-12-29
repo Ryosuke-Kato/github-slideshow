@@ -55,7 +55,7 @@ const native = nativeReminderPayloads(
     meridiems: ["AM", "PM"],
     days: ["monday", "sunday"],
   },
-  "Currents",
+  "Polyjournal",
   "Hi! Your newsfeed is ready.",
 );
 assert.equal(native.length, 4);
@@ -68,6 +68,6 @@ assert.deepEqual(
     [1, 20, 0, "Hi! Your newsfeed is ready."],
   ],
 );
-assert.equal(nativeReminderPayloads({ ...routine, enabled: false }, "Currents", "Hi!").length, 0);
+assert.equal(nativeReminderPayloads({ ...routine, enabled: false }, "Polyjournal", "Hi!").length, 0);
 
 console.log("notification routine checks passed");

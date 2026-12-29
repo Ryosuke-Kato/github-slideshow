@@ -50,7 +50,7 @@ export function prepareArticleHtml(html: string, pageUrl: string): string {
 }
 
 function looksLikeAppShell(html: string): boolean {
-  return html.includes('id="root"') && html.includes("Currents");
+  return html.includes('id="root"') && (html.includes("Polyjournal") || html.includes("Currents"));
 }
 
 export async function loadArticleDocument(

@@ -4,8 +4,8 @@ import { OnboardingVisual } from "./OnboardingVisual";
 const STEPS = [
   {
     path: "/onboarding/a/1",
-    title: "Welcome to Currents!",
-    body: "With Currents, you can enjoy newsfeeds in multiple languages.",
+    title: "Welcome to Polyjournal!",
+    body: "With Polyjournal, you can enjoy newsfeeds in multiple languages.",
     visual: "welcome" as const,
     next: "/onboarding/a/2",
     cta: "Continue",

@@ -18,7 +18,7 @@ export function WatchPage() {
   return (
     <div className="page page--watch">
       <header className="page-header">
-        <p className="brand">Currents</p>
+        <p className="brand">Polyjournal</p>
         <h1>{copy.explore}</h1>
         <p className="lede">
           {copy.shortVideos} · {settings.languages.length ? settings.languages.join(", ") : ""}
