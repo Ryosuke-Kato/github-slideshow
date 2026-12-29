@@ -151,7 +151,7 @@ export function ArticlePage() {
           <h2>{failed ? "Article unavailable" : copy.loading}</h2>
           <p>
             {failed
-              ? "This publisher page could not be opened in Currents."
+              ? "This publisher page could not be opened in Polyjournal."
               : "Opening the publisher page."}
           </p>
         </div>

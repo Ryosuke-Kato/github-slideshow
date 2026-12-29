@@ -60,7 +60,7 @@ export function FeedPage() {
   return (
     <div className="page page--feed">
       <header className="page-header">
-        <p className="brand">Currents</p>
+        <p className="brand">Polyjournal</p>
         <h1>{copy.explore}</h1>
         <p className="lede">
           {settings.languages.length ? settings.languages.join(", ") : copy.yourFeedLede}

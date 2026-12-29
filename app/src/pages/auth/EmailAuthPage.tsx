@@ -37,7 +37,7 @@ export function EmailAuthPage() {
       <Link to="/auth" className="auth-back">
         ← Back
       </Link>
-      <p className="auth-brand">Currents</p>
+      <p className="auth-brand">Polyjournal</p>
       <h1 className="auth-title">{mode === "create" ? "Create account" : "Sign in"}</h1>
       <p className="auth-lede">
         {mode === "create"

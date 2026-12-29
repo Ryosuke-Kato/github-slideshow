@@ -1,4 +1,4 @@
-# Currents
+# Polyjournal
 
 Mobile-first multilingual news feed. Articles come from curated public RSS feeds. Settings choose languages and shared topics. The feed mixes languages evenly and uses like, save, dislike, and read signals.
 
@@ -20,7 +20,7 @@ The API listens on port 8787. Vite proxies `/api` to it.
 
 ## Chrome extension
 
-Load the unpacked extension in `chrome-extension/`. Select text on a webpage, right-click, and choose **save to Current**. Open Currents to see the text in Saved phrases. Details are in `chrome-extension/README.md`.
+Load the unpacked extension in `chrome-extension/`. Select text on a webpage, right-click, and choose **save to Current**. Open Polyjournal to see the text in Saved phrases. Details are in `chrome-extension/README.md`.
 
 ## Content pipeline
 
@@ -45,13 +45,13 @@ npm run android:test          # or: npm run android:test -- --bump
 adb install -r demo/currents-test.apk
 ```
 
-The launcher name is **Currents Test**. `versionCode` must increase for Android to accept an update. The APK is signed with a local sideload test keystore at `android/app/currents-test.keystore` (not Play Store). The keystore, its passwords, and APK binaries are not committed. Put the passwords in `android/keystore.properties` or in `CURRENTS_TEST_STORE_PASSWORD` and `CURRENTS_TEST_KEY_PASSWORD`.
+The launcher name is **Polyjournal Test**. `versionCode` must increase for Android to accept an update. The APK is signed with a local sideload test keystore at `android/app/currents-test.keystore` (not Play Store). The keystore, its passwords, and APK binaries are not committed. Put the passwords in `android/keystore.properties` or in `CURRENTS_TEST_STORE_PASSWORD` and `CURRENTS_TEST_KEY_PASSWORD`.
 
 GitHub Actions → **Android test APK** builds the current version and uploads `currents-test.apk` as a workflow artifact. That workflow reads `CURRENTS_TEST_KEYSTORE_BASE64`, `CURRENTS_TEST_STORE_PASSWORD`, and `CURRENTS_TEST_KEY_PASSWORD` from repository secrets.
 
 ## iOS / TestFlight (Capacitor)
 
-Bundle id: `com.currents.news` · Display name: Currents
+Bundle id: `com.currents.news` · Display name: Polyjournal
 
 This repo includes the Capacitor `ios/` project. **Archiving and TestFlight upload require a Mac with Xcode** and an Apple Developer Program membership (not available on the Linux Cloud Agent).
 

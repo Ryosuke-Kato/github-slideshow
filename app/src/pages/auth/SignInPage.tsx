@@ -38,7 +38,7 @@ export function SignInPage() {
         <span className="auth-media auth-media--play" />
         <span className="auth-media auth-media--doc" />
       </div>
-      <p className="auth-brand">Currents</p>
+      <p className="auth-brand">Polyjournal</p>
       <h1 className="auth-title">{googleStep ? "Google account" : "Sign in"}</h1>
       <p className="auth-lede">
         {googleStep

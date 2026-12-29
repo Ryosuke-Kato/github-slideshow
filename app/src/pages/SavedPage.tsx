@@ -54,7 +54,7 @@ export function SavedPage() {
   return (
     <div className="page page--saved">
       <header className="page-header">
-        <p className="brand">Currents</p>
+        <p className="brand">Polyjournal</p>
         <h1>{copy.review}</h1>
         <p className="lede">{copy.articlesVideosSaved}</p>
       </header>

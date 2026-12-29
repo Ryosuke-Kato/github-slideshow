@@ -2,7 +2,7 @@ import type { CapacitorConfig } from "@capacitor/cli";
 
 const config: CapacitorConfig = {
   appId: "com.currents.news",
-  appName: "Currents",
+  appName: "Polyjournal",
   webDir: "dist",
   server: {
     androidScheme: "https",

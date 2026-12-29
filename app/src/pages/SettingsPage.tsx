@@ -85,7 +85,7 @@ export function SettingsPage() {
   return (
     <div className="page page--settings">
       <header className="page-header page-header--center">
-        <p className="brand">Currents</p>
+        <p className="brand">Polyjournal</p>
         <h1>{copy.setting}</h1>
         <p className="lede">{copy.firstLanguageHint}</p>
       </header>

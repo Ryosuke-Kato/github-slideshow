@@ -37,7 +37,7 @@ export function ConfirmEmailPage() {
 
   return (
     <div className="auth-page">
-      <p className="auth-brand">Currents</p>
+      <p className="auth-brand">Polyjournal</p>
       <h1 className="auth-title">{done ? "You’re in" : "Confirming…"}</h1>
       {showError ? (
         <>

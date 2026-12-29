@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Currents Save",
+  "name": "Polyjournal Save",
   "version": "1.0.0",
-  "description": "Save selected webpage text to Currents.",
+  "description": "Save selected webpage text to Polyjournal.",
   "permissions": ["contextMenus", "storage"],
   "host_permissions": [
     "http://127.0.0.1/*",
@@ -13,7 +13,7 @@
     "service_worker": "background.js"
   },
   "action": {
-    "default_title": "Currents Save",
+    "default_title": "Polyjournal Save",
     "default_popup": "popup.html",
     "default_icon": {
       "16": "icons/icon16.png",

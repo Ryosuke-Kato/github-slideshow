@@ -1,4 +1,4 @@
-# Currents Android test APK
+# Polyjournal Android test APK
 
 Build a sideload **test** APK for phones and emulators. The binary is not committed.
 
@@ -12,6 +12,6 @@ adb install -r demo/currents-test.apk
 ```
 
 - Package id: `com.currents.news`
-- Launcher name: Currents Test
+- Launcher name: Polyjournal Test
 - Signed with a local sideload test keystore (not Play Store); the keystore and passwords are not committed
 - Settings shows the installed test version on device

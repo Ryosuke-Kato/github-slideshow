@@ -1,6 +1,6 @@
-# Currents — multilingual news feed
+# Polyjournal — multilingual news feed
 
-This repository contains **Currents**, a mobile-first news feed app under [`app/`](./app).
+This repository contains **Polyjournal**, a mobile-first news feed app under [`app/`](./app).
 
 - **Feed** — ranks sample news articles and YouTube videos from your languages, topics, and like / save / dislike history
 - **Settings** — common topics (all languages) + per-language topics, with multi-select language tags

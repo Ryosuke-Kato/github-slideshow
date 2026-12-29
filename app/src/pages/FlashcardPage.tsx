@@ -132,7 +132,7 @@ export function FlashcardPage() {
   return (
     <div className="page page--flash">
       <header className="page-header">
-        <p className="brand">Currents</p>
+        <p className="brand">Polyjournal</p>
         <h1>{copy.review}</h1>
         <p className="lede">{copy.practiceSaved}</p>
       </header>

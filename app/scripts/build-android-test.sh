@@ -38,7 +38,7 @@ if [[ "${1:-}" == "--bump" ]]; then
 fi
 
 read -r VERSION_NAME VERSION_CODE < <(node scripts/android-version.mjs print)
-echo "==> Building Currents Test ${VERSION_NAME}-test (${VERSION_CODE})"
+echo "==> Building Polyjournal Test ${VERSION_NAME}-test (${VERSION_CODE})"
 
 npm run build
 npx cap sync android
