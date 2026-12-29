@@ -35,6 +35,38 @@ function escapeAttr(value) {
 const SELECTION_BRIDGE = `<script>(function(){function send(){var text=String(window.getSelection&&window.getSelection().toString()||"").trim().slice(0,480);if(text.length<2)return;parent.postMessage({type:"currents:selection",text:text},"*");}document.addEventListener("mouseup",send);document.addEventListener("touchend",send);document.addEventListener("keyup",send);document.addEventListener("selectionchange",send);})();</script>`;
 
 // Sandboxed publisher pages cannot touch cookies or storage. A memory shim keeps those pages rendering.
+// srcdoc frames report location.href as about:srcdoc. Medium's router passes that
+// value to new URL() and the page dies with "Application Error / Invalid URL".
+const URL_SHIM = `<script>(function(){
+  var base = document.querySelector("base");
+  var fallback = base && base.href ? base.href : "";
+  if (!fallback || !window.URL) return;
+  var NativeURL = window.URL;
+  function bad(value){
+    if (value == null || value === "") return true;
+    var text = String(value);
+    return text === "null" || text.indexOf("about:") === 0;
+  }
+  function PatchedURL(url, baseUrl){
+    if (arguments.length > 1 && bad(baseUrl)) baseUrl = fallback;
+    if (arguments.length > 1) return new NativeURL(url, baseUrl);
+    try { return new NativeURL(url); }
+    catch (err) { return new NativeURL(url, fallback); }
+  }
+  PatchedURL.prototype = NativeURL.prototype;
+  if (NativeURL.createObjectURL) PatchedURL.createObjectURL = function(obj){ return NativeURL.createObjectURL(obj); };
+  if (NativeURL.revokeObjectURL) PatchedURL.revokeObjectURL = function(url){ return NativeURL.revokeObjectURL(url); };
+  if (NativeURL.canParse) PatchedURL.canParse = function(url, baseUrl){
+    if (arguments.length > 1 && bad(baseUrl)) baseUrl = fallback;
+    return NativeURL.canParse(url, baseUrl);
+  };
+  if (NativeURL.parse) PatchedURL.parse = function(url, baseUrl){
+    if (arguments.length > 1 && bad(baseUrl)) baseUrl = fallback;
+    return NativeURL.parse(url, baseUrl);
+  };
+  window.URL = PatchedURL;
+})();</script>`;
+
 const STORAGE_SHIM = `<script>(function(){
 function memory(){
   var data = {};
@@ -68,11 +100,32 @@ catch (e) {
 
 export const ARTICLE_FRAME_CSP = "sandbox allow-scripts allow-forms; frame-ancestors 'self'";
 
+function isMediumPage(html, pageUrl) {
+  if (String(html || "").includes("cdn-client.medium.com")) return true;
+  try {
+    const host = new URL(pageUrl).hostname.toLowerCase();
+    return host === "medium.com" || host.endsWith(".medium.com");
+  } catch {
+    return false;
+  }
+}
+
+// Medium boots a client router from the frame URL. In the app that URL is not the
+// article path, and a sandboxed srcdoc URL makes the router throw Invalid URL.
+// The article text is already in the server HTML, so drop the client app and keep the page.
+function stripMediumApp(html) {
+  return String(html || "")
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "")
+    .replace(/<script\b[^>]*\/?>/gi, "")
+    .replace(/<link\b[^>]*(?:rel=["']?(?:modulepreload|preload)["']?[^>]*as=["']?script["']?|as=["']?script["']?[^>]*rel=["']?(?:modulepreload|preload)["']?)[^>]*>/gi, "");
+}
+
 export function prepareArticleHtml(html, pageUrl) {
   let next = String(html || "");
   next = next.replace(/<meta[^>]+http-equiv=["']?Content-Security-Policy["']?[^>]*>/gi, "");
   next = next.replace(/<meta[^>]+http-equiv=["']?X-Frame-Options["']?[^>]*>/gi, "");
-  const head = `<meta http-equiv="Content-Security-Policy" content="sandbox allow-scripts allow-forms"><base href="${escapeAttr(pageUrl)}">${STORAGE_SHIM}`;
+  if (isMediumPage(next, pageUrl)) next = stripMediumApp(next);
+  const head = `<meta http-equiv="Content-Security-Policy" content="sandbox allow-scripts allow-forms"><base href="${escapeAttr(pageUrl)}">${URL_SHIM}${STORAGE_SHIM}`;
   if (/<head[^>]*>/i.test(next)) next = next.replace(/<head[^>]*>/i, (tag) => `${tag}${head}`);
   else next = `${head}${next}`;
   if (/<\/body>/i.test(next)) return next.replace(/<\/body>/i, `${SELECTION_BRIDGE}</body>`);

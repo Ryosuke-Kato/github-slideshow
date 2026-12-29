@@ -1,3 +1,5 @@
+import { Capacitor, CapacitorHttp } from "@capacitor/core";
+
 const LANG_PAIR: Record<string, string> = {
   English: "en",
   Français: "fr",
@@ -53,6 +55,10 @@ export async function translateText(
 }
 
 let speakGeneration = 0;
+let speechPlayer: HTMLAudioElement | null = null;
+
+const SILENT_WAV =
+  "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
 
 function pickVoice(voices: SpeechSynthesisVoice[], lang: string): SpeechSynthesisVoice | undefined {
   const want = lang.toLowerCase();
@@ -64,38 +70,154 @@ function pickVoice(voices: SpeechSynthesisVoice[], lang: string): SpeechSynthesi
   );
 }
 
-/** Speak immediately from a click. Chrome drops speech if cancel and speak share a tick. */
-export function speakText(text: string, language: string): void {
-  if (typeof window === "undefined" || !window.speechSynthesis) return;
-  const phrase = text.trim();
-  if (!phrase) return;
-  const synth = window.speechSynthesis;
-  const generation = ++speakGeneration;
-  const lang = languageCode(language);
+function speechChunks(text: string): string[] {
+  const clean = text.trim().slice(0, 480);
+  if (!clean) return [];
+  const chunks: string[] = [];
+  let rest = clean;
+  while (rest.length > 180) {
+    let cut = rest.lastIndexOf(" ", 180);
+    if (cut < 80) cut = 180;
+    chunks.push(rest.slice(0, cut).trim());
+    rest = rest.slice(cut).trim();
+  }
+  if (rest) chunks.push(rest);
+  return chunks;
+}
 
-  const speakNow = () => {
+function player(): HTMLAudioElement {
+  if (!speechPlayer) speechPlayer = new Audio();
+  return speechPlayer;
+}
+
+/** Keep playback allowed after the click while speech audio is fetched. */
+function unlockPlayer(): void {
+  const audio = player();
+  audio.src = SILENT_WAV;
+  void audio.play().catch(() => {});
+}
+
+function googleSpeechUrl(text: string, lang: string): string {
+  const url = new URL("https://translate.google.com/translate_tts");
+  url.searchParams.set("ie", "UTF-8");
+  url.searchParams.set("client", "tw-ob");
+  url.searchParams.set("tl", lang);
+  url.searchParams.set("q", text);
+  return url.toString();
+}
+
+function blobFromNativeData(data: unknown): Blob {
+  if (data instanceof Blob) return data;
+  const base64 = String(data || "");
+  const binary = atob(base64);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
+  return new Blob([bytes], { type: "audio/mpeg" });
+}
+
+async function loadSpeechClip(text: string, lang: string): Promise<string> {
+  if (Capacitor.isNativePlatform()) {
+    const response = await CapacitorHttp.get({
+      url: googleSpeechUrl(text, lang),
+      headers: { Accept: "audio/mpeg" },
+      responseType: "blob",
+    });
+    if (response.status < 200 || response.status >= 300) throw new Error("Speech unavailable");
+    return URL.createObjectURL(blobFromNativeData(response.data));
+  }
+  const response = await fetch(`/api/speak?lang=${encodeURIComponent(lang)}&q=${encodeURIComponent(text)}`);
+  if (!response.ok) throw new Error("Speech unavailable");
+  return URL.createObjectURL(await response.blob());
+}
+
+function playClip(src: string, generation: number): Promise<void> {
+  return new Promise((resolve, reject) => {
+    if (generation !== speakGeneration) {
+      resolve();
+      return;
+    }
+    const audio = player();
+    const finish = () => {
+      audio.onended = null;
+      audio.onerror = null;
+      resolve();
+    };
+    audio.onended = finish;
+    audio.onerror = () => {
+      audio.onended = null;
+      audio.onerror = null;
+      reject(new Error("Speech unavailable"));
+    };
+    audio.src = src;
+    void audio.play().catch(reject);
+  });
+}
+
+async function speakWithAudio(phrase: string, lang: string, generation: number): Promise<void> {
+  const chunks = speechChunks(phrase);
+  for (const chunk of chunks) {
     if (generation !== speakGeneration) return;
+    const src = await loadSpeechClip(chunk, lang);
+    try {
+      await playClip(src, generation);
+    } finally {
+      URL.revokeObjectURL(src);
+    }
+  }
+}
+
+function speakWithSynthesis(phrase: string, lang: string, generation: number): Promise<boolean> {
+  const synth = window.speechSynthesis;
+  if (!synth || synth.getVoices().length === 0) return Promise.resolve(false);
+  return new Promise((resolve) => {
     const utter = new SpeechSynthesisUtterance(phrase);
     utter.lang = lang;
     utter.rate = 1;
     const voice = pickVoice(synth.getVoices(), lang);
     if (voice) utter.voice = voice;
+    let settled = false;
+    const done = (ok: boolean) => {
+      if (settled) return;
+      settled = true;
+      resolve(ok);
+    };
+    utter.onstart = () => done(true);
+    utter.onend = () => done(true);
+    utter.onerror = () => done(false);
+    synth.cancel();
     synth.speak(utter);
     if (synth.paused) synth.resume();
-  };
+    window.setTimeout(() => {
+      if (generation !== speakGeneration) {
+        done(true);
+        return;
+      }
+      if (!synth.speaking && !synth.pending) done(false);
+    }, 700);
+  });
+}
 
-  synth.cancel();
-  window.setTimeout(() => {
-    if (generation !== speakGeneration) return;
-    if (synth.getVoices().length === 0) {
-      const onVoices = () => {
-        synth.removeEventListener("voiceschanged", onVoices);
-        speakNow();
-      };
-      synth.addEventListener("voiceschanged", onVoices);
-      window.setTimeout(speakNow, 300);
+/** Speak from a click. Uses the device voice when it works, otherwise plays speech audio. */
+export function speakText(text: string, language: string): void {
+  if (typeof window === "undefined") return;
+  const phrase = text.trim();
+  if (!phrase) return;
+  const generation = ++speakGeneration;
+  const lang = languageCode(language);
+  unlockPlayer();
+  window.speechSynthesis?.cancel();
+
+  void (async () => {
+    const spoke = await speakWithSynthesis(phrase, lang, generation);
+    if (spoke || generation !== speakGeneration) {
+      if (spoke) player().pause();
       return;
     }
-    speakNow();
-  }, 40);
+    window.speechSynthesis?.cancel();
+    try {
+      await speakWithAudio(phrase, lang, generation);
+    } catch {
+      // The click already tried both speech paths.
+    }
+  })();
 }
