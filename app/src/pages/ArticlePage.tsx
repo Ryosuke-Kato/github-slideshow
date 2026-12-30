@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import type { FeedItem } from "../data/content";
-import feedSnapshot from "../data/feedSnapshot.json";
 import { ArticleTranslateTab } from "../components/ArticleTranslateTab";
 import { useApp } from "../context/AppContext";
 import { loadArticleDocument } from "../lib/articleView";
+import { loadFeedCatalog } from "../lib/catalog";
 import {
   loadSavedPhrases,
   makePhraseId,
@@ -36,7 +36,8 @@ export function ArticlePage() {
   const { id = "" } = useParams();
   const { feed, savedItems, markRead, settings } = useApp();
   const copy = uiCopyFor(settings.firstLanguage);
-  const catalog = (feedSnapshot as { items?: FeedItem[] }).items ?? [];
+  const [catalog, setCatalog] = useState<FeedItem[]>([]);
+  const [catalogReady, setCatalogReady] = useState(false);
   const item = useMemo(() => {
     return [...feed, ...savedItems, ...catalog].find((entry) => entry.id === id) ?? null;
   }, [catalog, feed, id, savedItems]);
@@ -61,6 +62,23 @@ export function ArticlePage() {
   }, [id, markRead]);
 
   useEffect(() => {
+    let cancelled = false;
+    void loadFeedCatalog()
+      .then((items) => {
+        if (!cancelled) setCatalog(items);
+      })
+      .catch(() => {
+        if (!cancelled) setCatalog([]);
+      })
+      .finally(() => {
+        if (!cancelled) setCatalogReady(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
     saveSavedPhrases(phrases);
   }, [phrases]);
 
@@ -75,7 +93,7 @@ export function ArticlePage() {
     setFrame(null);
     setFailed(false);
     if (!item || !url) {
-      setFailed(true);
+      setFailed(catalogReady);
       return;
     }
     void loadArticleDocument(item.id, url).then((doc) => {
@@ -89,7 +107,7 @@ export function ArticlePage() {
     return () => {
       cancelled = true;
     };
-  }, [item, url]);
+  }, [catalogReady, item, url]);
 
   useEffect(() => {
     const onMessage = (event: MessageEvent) => {
