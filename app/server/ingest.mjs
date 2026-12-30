@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { gunzipSync } from "node:zlib";
 import Parser from "rss-parser";
 import { franc } from "franc-min";
 import {
@@ -32,6 +33,92 @@ const parser = new Parser({
     item: ["media:content", "media:thumbnail", "media:group", "content:encoded", "itunes:image"],
   },
 });
+
+const CHARSET_ALIASES = {
+  "windows-1251": "windows-1251",
+  cp1251: "windows-1251",
+  "windows-1252": "windows-1252",
+  latin1: "windows-1252",
+  "iso-8859-1": "windows-1252",
+  gb2312: "gbk",
+  gbk: "gbk",
+  gb18030: "gb18030",
+  big5: "big5",
+  "shift-jis": "shift-jis",
+  sjis: "shift-jis",
+  "euc-kr": "euc-kr",
+};
+
+function charsetFrom(contentType, xmlHead) {
+  const header = String(contentType || "").match(/charset\s*=\s*["']?([^;"'\s]+)/i)?.[1];
+  const declared = String(xmlHead || "").match(/encoding\s*=\s*["']([^"']+)["']/i)?.[1];
+  const raw = String(header || declared || "utf-8").trim().toLowerCase();
+  return CHARSET_ALIASES[raw] || raw;
+}
+
+function maybeGunzip(buffer) {
+  const bytes = buffer instanceof Uint8Array ? buffer : new Uint8Array(buffer);
+  if (bytes.length >= 2 && bytes[0] === 0x1f && bytes[1] === 0x8b) {
+    return gunzipSync(bytes);
+  }
+  return bytes;
+}
+
+function decodeFeedXml(buffer, contentType) {
+  const bytes = maybeGunzip(buffer);
+  const head = new TextDecoder("latin1").decode(bytes.slice(0, 240));
+  const charset = charsetFrom(contentType, head);
+  try {
+    return new TextDecoder(charset).decode(bytes);
+  } catch {
+    return new TextDecoder("utf-8").decode(bytes);
+  }
+}
+
+function sanitizeFeedXml(xml) {
+  return String(xml || "")
+    .replace(/^\uFEFF/, "")
+    .replace(/&(?!(?:amp|lt|gt|quot|apos|#\d+|#x[0-9a-fA-F]+);)/g, "&amp;")
+    .replace(/(\s[\w:.-]+)=([^\s"'=<>`]+)/g, '$1="$2"')
+    .replace(/"([A-Za-z_:][\w:.-]*=)/g, '" $1')
+    .replace(/<project>/gi, "<channel>")
+    .replace(/<\/project>/gi, "</channel>");
+}
+
+async function fetchFeedResponse(url, userAgent) {
+  return fetch(url, {
+    headers: {
+      "User-Agent": userAgent,
+      Accept: "application/rss+xml, application/atom+xml, application/xml, text/xml, */*",
+    },
+    redirect: "follow",
+    signal: AbortSignal.timeout(25000),
+  });
+}
+
+async function parseFeed(url) {
+  const chromeUa =
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36";
+  let response;
+  try {
+    response = await fetchFeedResponse(url, "CurrentsBot/1.0 (+https://currents-e6bf.apps.grok.bot)");
+  } catch {
+    // Timeouts and transient network errors often succeed on a second try.
+    response = await fetchFeedResponse(url, chromeUa);
+  }
+  // Some publishers reject the bot UA on otherwise public RSS endpoints.
+  if (response.status === 403 || response.status === 404 || response.status === 406) {
+    response = await fetchFeedResponse(url, chromeUa);
+  }
+  // Rate limits and brief origin errors often clear after a short pause.
+  if (response.status === 403 || response.status === 429 || response.status === 502 || response.status === 503) {
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+    response = await fetchFeedResponse(url, chromeUa);
+  }
+  if (!response.ok) throw new Error(`Status code ${response.status}`);
+  const xml = sanitizeFeedXml(decodeFeedXml(await response.arrayBuffer(), response.headers.get("content-type")));
+  return parser.parseString(xml);
+}
 
 let catalog = [];
 let lastIngestAt = 0;
@@ -220,21 +307,38 @@ export async function ingestAll() {
     const feeds = await loadFeeds();
     const collected = [];
     const seen = new Set();
+    const failed = [];
+    const ingestFeed = async (feed) => {
+      const parsed = await parseFeed(feed.url);
+      const entries = (parsed.items || []).slice(0, 30);
+      for (const entry of entries) {
+        const mapped = await mapItem(feed, entry);
+        const seenKey = `${mapped?.language || ""}::${mapped?.url || ""}`;
+        if (!mapped || seen.has(seenKey)) continue;
+        seen.add(seenKey);
+        collected.push(mapped);
+      }
+    };
     for (const feed of feeds) {
       try {
-        const parsed = await parser.parseURL(feed.url);
-        const entries = (parsed.items || []).slice(0, 30);
-        for (const entry of entries) {
-          const mapped = await mapItem(feed, entry);
-          const seenKey = `${mapped?.language || ""}::${mapped?.url || ""}`;
-          if (!mapped || seen.has(seenKey)) continue;
-          seen.add(seenKey);
-          collected.push(mapped);
-        }
+        await ingestFeed(feed);
       } catch (error) {
+        failed.push(feed);
         console.error(`ingest ${feed.id}:`, error instanceof Error ? error.message : error);
       }
       await new Promise((resolve) => setTimeout(resolve, 400));
+    }
+    // A publisher that rate-limited mid-crawl often answers after the rest of the pool.
+    if (failed.length > 0) {
+      await new Promise((resolve) => setTimeout(resolve, 4000));
+      for (const feed of failed) {
+        try {
+          await ingestFeed(feed);
+        } catch (error) {
+          console.error(`ingest retry ${feed.id}:`, error instanceof Error ? error.message : error);
+        }
+        await new Promise((resolve) => setTimeout(resolve, 400));
+      }
     }
     // Stamp lastIngestAt even when zero articles so empty crawls cool down.
     catalog = collected;

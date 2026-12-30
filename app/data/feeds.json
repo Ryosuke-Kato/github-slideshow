@@ -412,7 +412,7 @@
     "url": "https://www.ansa.it/sito/notizie/cultura/cultura_rss.xml",
     "language": "Italiano",
     "lang": "it",
-    "defaultTopic": "Culture",
+    "defaultTopic": "Art",
     "publisher": "ANSA"
   },
   {
@@ -686,5 +686,6613 @@
     "lang": "zh-TW",
     "defaultTopic": "Health",
     "publisher": "中央社"
+  },
+  {
+    "id": "lemonde-economie",
+    "url": "https://www.lemonde.fr/economie/rss_full.xml",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Economy",
+    "publisher": "Le Monde"
+  },
+  {
+    "id": "lefigaro-economie",
+    "url": "https://www.lefigaro.fr/rss/figaro_economie.xml",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Economy",
+    "publisher": "Le Figaro"
+  },
+  {
+    "id": "rfi-eco",
+    "url": "https://www.rfi.fr/fr/economie/rss",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Economy",
+    "publisher": "RFI"
+  },
+  {
+    "id": "lemonde-sciences",
+    "url": "https://www.lemonde.fr/sciences/rss_full.xml",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Science",
+    "publisher": "Le Monde"
+  },
+  {
+    "id": "lefigaro-sciences",
+    "url": "https://www.lefigaro.fr/rss/figaro_sciences.xml",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Science",
+    "publisher": "Le Figaro"
+  },
+  {
+    "id": "rfi-science",
+    "url": "https://www.rfi.fr/fr/science/rss",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Science",
+    "publisher": "RFI"
+  },
+  {
+    "id": "lemonde-international",
+    "url": "https://www.lemonde.fr/international/rss_full.xml",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Politics",
+    "publisher": "Le Monde"
+  },
+  {
+    "id": "lemonde-politique",
+    "url": "https://www.lemonde.fr/politique/rss_full.xml",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Politics",
+    "publisher": "Le Monde"
+  },
+  {
+    "id": "lefigaro-politique",
+    "url": "https://www.lefigaro.fr/rss/figaro_politique.xml",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Politics",
+    "publisher": "Le Figaro"
+  },
+  {
+    "id": "lemonde-sport",
+    "url": "https://www.lemonde.fr/sport/rss_full.xml",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Sports",
+    "publisher": "Le Monde"
+  },
+  {
+    "id": "lefigaro-sport",
+    "url": "https://www.lefigaro.fr/rss/figaro_sport.xml",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Sports",
+    "publisher": "Le Figaro"
+  },
+  {
+    "id": "france24-fr-sport",
+    "url": "https://www.france24.com/fr/sport/rss",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Sports",
+    "publisher": "France 24"
+  },
+  {
+    "id": "lemonde-justice",
+    "url": "https://www.lemonde.fr/justice/rss_full.xml",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Law",
+    "publisher": "Le Monde"
+  },
+  {
+    "id": "lemonde-planete",
+    "url": "https://www.lemonde.fr/planete/rss_full.xml",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Environment",
+    "publisher": "Le Monde"
+  },
+  {
+    "id": "lemonde-pixels",
+    "url": "https://www.lemonde.fr/pixels/rss_full.xml",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "Le Monde"
+  },
+  {
+    "id": "numerama",
+    "url": "https://www.numerama.com/feed/",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "Numerama"
+  },
+  {
+    "id": "journaldugeek",
+    "url": "https://www.journaldugeek.com/feed/",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "Journal du Geek"
+  },
+  {
+    "id": "lemonde-entreprises",
+    "url": "https://www.lemonde.fr/entreprises/rss_full.xml",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Business",
+    "publisher": "Le Monde"
+  },
+  {
+    "id": "challenges",
+    "url": "https://www.challenges.fr/rss.xml",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Business",
+    "publisher": "Challenges"
+  },
+  {
+    "id": "lemonde-idees",
+    "url": "https://www.lemonde.fr/idees/rss_full.xml",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "History",
+    "publisher": "Le Monde"
+  },
+  {
+    "id": "scienceshumaines",
+    "url": "https://www.scienceshumaines.com/rss",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "History",
+    "publisher": "Sciences Humaines"
+  },
+  {
+    "id": "lemonde-styles",
+    "url": "https://www.lemonde.fr/m-styles/rss_full.xml",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Design",
+    "publisher": "Le Monde"
+  },
+  {
+    "id": "lemonde-immobilier",
+    "url": "https://www.lemonde.fr/immobilier/rss_full.xml",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Real Estate",
+    "publisher": "Le Monde"
+  },
+  {
+    "id": "lefigaro-immo",
+    "url": "https://www.lefigaro.fr/rss/figaro_immobilier.xml",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Real Estate",
+    "publisher": "Le Figaro"
+  },
+  {
+    "id": "lemonde-argent",
+    "url": "https://www.lemonde.fr/argent/rss_full.xml",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Finance",
+    "publisher": "Le Monde"
+  },
+  {
+    "id": "lefigaro-flash-eco",
+    "url": "https://www.lefigaro.fr/rss/figaro_flash-eco.xml",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Finance",
+    "publisher": "Le Figaro"
+  },
+  {
+    "id": "lemonde-cinema",
+    "url": "https://www.lemonde.fr/cinema/rss_full.xml",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Entertainment",
+    "publisher": "Le Monde"
+  },
+  {
+    "id": "lemonde-sante",
+    "url": "https://www.lemonde.fr/sante/rss_full.xml",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Health",
+    "publisher": "Le Monde"
+  },
+  {
+    "id": "lefigaro-sante",
+    "url": "https://www.lefigaro.fr/rss/figaro_sante.xml",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Health",
+    "publisher": "Le Figaro"
+  },
+  {
+    "id": "futura-sante",
+    "url": "https://www.futura-sciences.com/rss/sante/actualites.xml",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Health",
+    "publisher": "Futura"
+  },
+  {
+    "id": "lemonde-mode",
+    "url": "https://www.lemonde.fr/m-mode/rss_full.xml",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Fashion",
+    "publisher": "Le Monde"
+  },
+  {
+    "id": "madmoizelle",
+    "url": "https://www.madmoizelle.com/feed",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Fashion",
+    "publisher": "Madmoizelle"
+  },
+  {
+    "id": "lemonde-education",
+    "url": "https://www.lemonde.fr/education/rss_full.xml",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Education",
+    "publisher": "Le Monde"
+  },
+  {
+    "id": "lemonde-campus",
+    "url": "https://www.lemonde.fr/campus/rss_full.xml",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Education",
+    "publisher": "Le Monde"
+  },
+  {
+    "id": "lemonde-livres",
+    "url": "https://www.lemonde.fr/livres/rss_full.xml",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Culture",
+    "publisher": "Le Monde"
+  },
+  {
+    "id": "lefigaro-culture",
+    "url": "https://www.lefigaro.fr/rss/figaro_culture.xml",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Culture",
+    "publisher": "Le Figaro"
+  },
+  {
+    "id": "franceinfo-culture",
+    "url": "https://www.francetvinfo.fr/culture.rss",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Culture",
+    "publisher": "franceinfo"
+  },
+  {
+    "id": "lemonde-architecture",
+    "url": "https://www.lemonde.fr/architecture/rss_full.xml",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Architecture",
+    "publisher": "Le Monde"
+  },
+  {
+    "id": "lefigaro-voyage",
+    "url": "https://www.lefigaro.fr/rss/figaro_voyages.xml",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Travel",
+    "publisher": "Le Figaro"
+  },
+  {
+    "id": "lemonde-voyage",
+    "url": "https://www.lemonde.fr/voyage/rss_full.xml",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Travel",
+    "publisher": "Le Monde"
+  },
+  {
+    "id": "futura-espace",
+    "url": "https://www.futura-sciences.com/rss/espace/actualites.xml",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Space",
+    "publisher": "Futura"
+  },
+  {
+    "id": "lefigaro-auto",
+    "url": "https://www.lefigaro.fr/rss/figaro_automobile.xml",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Automotive",
+    "publisher": "Le Figaro"
+  },
+  {
+    "id": "autoplus",
+    "url": "https://www.autoplus.fr/rss",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Automotive",
+    "publisher": "Auto Plus"
+  },
+  {
+    "id": "lefigaro-gastro",
+    "url": "https://www.lefigaro.fr/rss/figaro_gastronomie.xml",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Food",
+    "publisher": "Le Figaro"
+  },
+  {
+    "id": "jeuxvideo",
+    "url": "https://www.jeuxvideo.com/rss/rss.xml",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Gaming",
+    "publisher": "Jeuxvideo.com"
+  },
+  {
+    "id": "gamekult",
+    "url": "https://www.gamekult.com/feed.xml",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Gaming",
+    "publisher": "Gamekult"
+  },
+  {
+    "id": "ldh-france",
+    "url": "https://www.ldh-france.org/feed/",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Human Rights",
+    "publisher": "LDH"
+  },
+  {
+    "id": "elpais-deportes",
+    "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/deportes/portada",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Sports",
+    "publisher": "El País"
+  },
+  {
+    "id": "marca",
+    "url": "https://www.marca.com/rss/portada.xml",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Sports",
+    "publisher": "Marca"
+  },
+  {
+    "id": "france24-es-deportes",
+    "url": "https://www.france24.com/es/deportes/rss",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Sports",
+    "publisher": "France 24"
+  },
+  {
+    "id": "elpais-economia",
+    "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/economia/portada",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Economy",
+    "publisher": "El País"
+  },
+  {
+    "id": "elmundo-economia",
+    "url": "https://e00-elmundo.uecdn.es/elmundo/rss/economia.xml",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Economy",
+    "publisher": "El Mundo"
+  },
+  {
+    "id": "france24-es-eco",
+    "url": "https://www.france24.com/es/econom%C3%ADa/rss",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Economy",
+    "publisher": "France 24"
+  },
+  {
+    "id": "elpais-tecnologia",
+    "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/tecnologia/portada",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "El País"
+  },
+  {
+    "id": "xataka",
+    "url": "https://www.xataka.com/feedburner.xml",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "Xataka"
+  },
+  {
+    "id": "hipertextual",
+    "url": "https://hipertextual.com/feed",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "Hipertextual"
+  },
+  {
+    "id": "elpais-ciencia",
+    "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/ciencia/portada",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Science",
+    "publisher": "El País"
+  },
+  {
+    "id": "elmundo-ciencia",
+    "url": "https://e00-elmundo.uecdn.es/elmundo/rss/ciencia.xml",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Science",
+    "publisher": "El Mundo"
+  },
+  {
+    "id": "xataka-ciencia",
+    "url": "https://www.xatakaciencia.com/feedburner.xml",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Science",
+    "publisher": "Xataka Ciencia"
+  },
+  {
+    "id": "elpais-internacional",
+    "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/internacional/portada",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Politics",
+    "publisher": "El País"
+  },
+  {
+    "id": "elpais-sociedad",
+    "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/sociedad/portada",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Politics",
+    "publisher": "El País"
+  },
+  {
+    "id": "elmundo",
+    "url": "https://e00-elmundo.uecdn.es/elmundo/rss/portada.xml",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Politics",
+    "publisher": "El Mundo"
+  },
+  {
+    "id": "elpais-babelia",
+    "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/babelia/portada",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Culture",
+    "publisher": "El País"
+  },
+  {
+    "id": "elmundo-cultura",
+    "url": "https://e00-elmundo.uecdn.es/elmundo/rss/cultura.xml",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Culture",
+    "publisher": "El Mundo"
+  },
+  {
+    "id": "elpais-estilo",
+    "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/estilo/portada",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Fashion",
+    "publisher": "El País"
+  },
+  {
+    "id": "trendencias",
+    "url": "https://www.trendencias.com/feedburner.xml",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Fashion",
+    "publisher": "Trendencias"
+  },
+  {
+    "id": "elpais-clima",
+    "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/clima-y-medio-ambiente/portada",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Environment",
+    "publisher": "El País"
+  },
+  {
+    "id": "directoalpaladar",
+    "url": "https://www.directoalpaladar.com/feedburner.xml",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Food",
+    "publisher": "Directo al Paladar"
+  },
+  {
+    "id": "elpais-salud",
+    "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/salud-y-bienestar/portada",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Health",
+    "publisher": "El País"
+  },
+  {
+    "id": "vidaextra",
+    "url": "https://www.vidaextra.com/feedburner.xml",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Gaming",
+    "publisher": "Vidaextra"
+  },
+  {
+    "id": "motorpasion",
+    "url": "https://www.motorpasion.com/feedburner.xml",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Automotive",
+    "publisher": "Motorpasión"
+  },
+  {
+    "id": "elpais-educacion",
+    "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/educacion/portada",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Education",
+    "publisher": "El País"
+  },
+  {
+    "id": "expansion",
+    "url": "https://e00-expansion.uecdn.es/rss/portada.xml",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Business",
+    "publisher": "Expansión"
+  },
+  {
+    "id": "spiegel-top",
+    "url": "https://www.spiegel.de/schlagzeilen/tops/index.rss",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Politics",
+    "publisher": "DER SPIEGEL"
+  },
+  {
+    "id": "spiegel-politik",
+    "url": "https://www.spiegel.de/politik/index.rss",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Politics",
+    "publisher": "DER SPIEGEL"
+  },
+  {
+    "id": "zeit",
+    "url": "https://newsfeed.zeit.de/index",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Politics",
+    "publisher": "ZEIT ONLINE"
+  },
+  {
+    "id": "spiegel-wirtschaft",
+    "url": "https://www.spiegel.de/wirtschaft/index.rss",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Economy",
+    "publisher": "DER SPIEGEL"
+  },
+  {
+    "id": "tagesschau-wirtschaft",
+    "url": "https://www.tagesschau.de/wirtschaft/index~rss2.xml",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Economy",
+    "publisher": "tagesschau"
+  },
+  {
+    "id": "dw-de-wirtschaft",
+    "url": "https://rss.dw.com/xml/rss-de-eco",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Economy",
+    "publisher": "DW"
+  },
+  {
+    "id": "spiegel-sport",
+    "url": "https://www.spiegel.de/sport/index.rss",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Sports",
+    "publisher": "DER SPIEGEL"
+  },
+  {
+    "id": "kicker",
+    "url": "https://newsfeed.kicker.de/news/aktuell",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Sports",
+    "publisher": "kicker"
+  },
+  {
+    "id": "tagesschau-sport",
+    "url": "https://www.tagesschau.de/sport/index~rss2.xml",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Sports",
+    "publisher": "tagesschau"
+  },
+  {
+    "id": "spiegel-wissenschaft",
+    "url": "https://www.spiegel.de/wissenschaft/index.rss",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Science",
+    "publisher": "DER SPIEGEL"
+  },
+  {
+    "id": "tagesschau-wissen",
+    "url": "https://www.tagesschau.de/wissen/index~rss2.xml",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Science",
+    "publisher": "tagesschau"
+  },
+  {
+    "id": "spektrum",
+    "url": "https://www.spektrum.de/alias/rss/spektrum-de-rss-feed/996406",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Science",
+    "publisher": "Spektrum"
+  },
+  {
+    "id": "spiegel-kultur",
+    "url": "https://www.spiegel.de/kultur/index.rss",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Entertainment",
+    "publisher": "DER SPIEGEL"
+  },
+  {
+    "id": "spiegel-reise",
+    "url": "https://www.spiegel.de/reise/index.rss",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Travel",
+    "publisher": "DER SPIEGEL"
+  },
+  {
+    "id": "spiegel-gesundheit",
+    "url": "https://www.spiegel.de/gesundheit/index.rss",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Health",
+    "publisher": "DER SPIEGEL"
+  },
+  {
+    "id": "spiegel-panorama",
+    "url": "https://www.spiegel.de/panorama/index.rss",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Law",
+    "publisher": "DER SPIEGEL"
+  },
+  {
+    "id": "spiegel-netzwelt",
+    "url": "https://www.spiegel.de/netzwelt/index.rss",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "DER SPIEGEL"
+  },
+  {
+    "id": "heise",
+    "url": "https://www.heise.de/rss/heise-atom.xml",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "heise"
+  },
+  {
+    "id": "golem",
+    "url": "https://rss.golem.de/rss.php?feed=RSS2.0",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "Golem"
+  },
+  {
+    "id": "t3n",
+    "url": "https://t3n.de/rss.xml",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Startups",
+    "publisher": "t3n"
+  },
+  {
+    "id": "handelsblatt",
+    "url": "https://www.handelsblatt.com/contentexport/feed/schlagzeilen",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Business",
+    "publisher": "Handelsblatt"
+  },
+  {
+    "id": "manager-magazin",
+    "url": "https://www.manager-magazin.de/news/index.rss",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Business",
+    "publisher": "manager magazin"
+  },
+  {
+    "id": "ansa-top",
+    "url": "https://www.ansa.it/sito/notizie/topnews/topnews_rss.xml",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Politics",
+    "publisher": "ANSA"
+  },
+  {
+    "id": "corriere",
+    "url": "https://www.corriere.it/rss/homepage.xml",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Politics",
+    "publisher": "Corriere della Sera"
+  },
+  {
+    "id": "ansa-mondo",
+    "url": "https://www.ansa.it/sito/notizie/mondo/mondo_rss.xml",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Politics",
+    "publisher": "ANSA"
+  },
+  {
+    "id": "corriere-economia",
+    "url": "https://xml2.corriereobjects.it/rss/economia.xml",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Economy",
+    "publisher": "Corriere della Sera"
+  },
+  {
+    "id": "repubblica-economia",
+    "url": "https://www.repubblica.it/rss/economia/rss2.0.xml",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Economy",
+    "publisher": "la Repubblica"
+  },
+  {
+    "id": "ansa-economia",
+    "url": "https://www.ansa.it/sito/notizie/economia/economia_rss.xml",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Economy",
+    "publisher": "ANSA"
+  },
+  {
+    "id": "ansa-sport",
+    "url": "https://www.ansa.it/sito/notizie/sport/sport_rss.xml",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Sports",
+    "publisher": "ANSA"
+  },
+  {
+    "id": "corriere-sport",
+    "url": "https://xml2.corriereobjects.it/rss/sport.xml",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Sports",
+    "publisher": "Corriere della Sera"
+  },
+  {
+    "id": "gazzetta",
+    "url": "https://www.gazzetta.it/rss/home.xml",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Sports",
+    "publisher": "La Gazzetta dello Sport"
+  },
+  {
+    "id": "ansa-tech",
+    "url": "https://www.ansa.it/sito/notizie/tecnologia/tecnologia_rss.xml",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "ANSA"
+  },
+  {
+    "id": "repubblica-tech",
+    "url": "https://www.repubblica.it/rss/tecnologia/rss2.0.xml",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "la Repubblica"
+  },
+  {
+    "id": "wired-it",
+    "url": "https://www.wired.it/feed/rss",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "Wired Italia"
+  },
+  {
+    "id": "repubblica-spettacoli",
+    "url": "https://www.repubblica.it/rss/spettacoli/rss2.0.xml",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Entertainment",
+    "publisher": "la Repubblica"
+  },
+  {
+    "id": "repubblica-salute",
+    "url": "https://www.repubblica.it/rss/salute/rss2.0.xml",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Health",
+    "publisher": "la Repubblica"
+  },
+  {
+    "id": "repubblica-viaggi",
+    "url": "https://www.repubblica.it/rss/viaggi/rss2.0.xml",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Travel",
+    "publisher": "la Repubblica"
+  },
+  {
+    "id": "repubblica-ambiente",
+    "url": "https://www.repubblica.it/rss/ambiente/rss2.0.xml",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Environment",
+    "publisher": "la Repubblica"
+  },
+  {
+    "id": "repubblica-motori",
+    "url": "https://www.repubblica.it/rss/motori/rss2.0.xml",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Automotive",
+    "publisher": "la Repubblica"
+  },
+  {
+    "id": "ansa-cronaca",
+    "url": "https://www.ansa.it/sito/notizie/cronaca/cronaca_rss.xml",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Law",
+    "publisher": "ANSA"
+  },
+  {
+    "id": "ilsole24ore",
+    "url": "https://www.ilsole24ore.com/rss/italia.xml",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Business",
+    "publisher": "Il Sole 24 Ore"
+  },
+  {
+    "id": "publico",
+    "url": "https://feeds.feedburner.com/PublicoRSS",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Politics",
+    "publisher": "Público"
+  },
+  {
+    "id": "rtp-noticias",
+    "url": "https://www.rtp.pt/noticias/rss",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Politics",
+    "publisher": "RTP"
+  },
+  {
+    "id": "rtp-pais",
+    "url": "https://www.rtp.pt/noticias/rss/pais",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Politics",
+    "publisher": "RTP"
+  },
+  {
+    "id": "publico-desporto",
+    "url": "https://feeds.feedburner.com/PublicoDesporto",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Sports",
+    "publisher": "Público"
+  },
+  {
+    "id": "rtp-desporto",
+    "url": "https://www.rtp.pt/noticias/rss/desporto",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Sports",
+    "publisher": "RTP"
+  },
+  {
+    "id": "folha-esporte",
+    "url": "https://feeds.folha.uol.com.br/esporte/rss091.xml",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Sports",
+    "publisher": "Folha"
+  },
+  {
+    "id": "publico-economia",
+    "url": "https://feeds.feedburner.com/PublicoEconomia",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Economy",
+    "publisher": "Público"
+  },
+  {
+    "id": "rtp-economia",
+    "url": "https://www.rtp.pt/noticias/rss/economia",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Economy",
+    "publisher": "RTP"
+  },
+  {
+    "id": "folha-mercado",
+    "url": "https://feeds.folha.uol.com.br/mercado/rss091.xml",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Economy",
+    "publisher": "Folha"
+  },
+  {
+    "id": "folha-equilibrio",
+    "url": "https://feeds.folha.uol.com.br/equilibrioesaude/rss091.xml",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Health",
+    "publisher": "Folha"
+  },
+  {
+    "id": "folha-ilustrada",
+    "url": "https://feeds.folha.uol.com.br/ilustrada/rss091.xml",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Art",
+    "publisher": "Folha"
+  },
+  {
+    "id": "folha-educacao",
+    "url": "https://feeds.folha.uol.com.br/educacao/rss091.xml",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Education",
+    "publisher": "Folha"
+  },
+  {
+    "id": "g1-educacao",
+    "url": "https://g1.globo.com/rss/g1/educacao/",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Education",
+    "publisher": "G1"
+  },
+  {
+    "id": "folha-turismo",
+    "url": "https://feeds.folha.uol.com.br/turismo/rss091.xml",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Travel",
+    "publisher": "Folha"
+  },
+  {
+    "id": "folha-ciencia",
+    "url": "https://feeds.folha.uol.com.br/ciencia/rss091.xml",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Science",
+    "publisher": "Folha"
+  },
+  {
+    "id": "g1-ciencia",
+    "url": "https://g1.globo.com/rss/g1/ciencia-e-saude/",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Science",
+    "publisher": "G1"
+  },
+  {
+    "id": "folha-comida",
+    "url": "https://feeds.folha.uol.com.br/comida/rss091.xml",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Food",
+    "publisher": "Folha"
+  },
+  {
+    "id": "folha-tec",
+    "url": "https://feeds.folha.uol.com.br/tec/rss091.xml",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "Folha"
+  },
+  {
+    "id": "pplware",
+    "url": "https://pplware.sapo.pt/feed/",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "Pplware"
+  },
+  {
+    "id": "g1-tecnologia",
+    "url": "https://g1.globo.com/rss/g1/tecnologia/",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "G1"
+  },
+  {
+    "id": "folha-ambiente",
+    "url": "https://feeds.folha.uol.com.br/ambiente/rss091.xml",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Environment",
+    "publisher": "Folha"
+  },
+  {
+    "id": "g1-natureza",
+    "url": "https://g1.globo.com/rss/g1/natureza/",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Environment",
+    "publisher": "G1"
+  },
+  {
+    "id": "exame",
+    "url": "https://exame.com/feed/",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Business",
+    "publisher": "Exame"
+  },
+  {
+    "id": "nhk-world",
+    "url": "https://www3.nhk.or.jp/rss/news/cat6.xml",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Politics",
+    "publisher": "NHK"
+  },
+  {
+    "id": "nhk-politics",
+    "url": "https://www3.nhk.or.jp/rss/news/cat4.xml",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Politics",
+    "publisher": "NHK"
+  },
+  {
+    "id": "asahi-national",
+    "url": "https://www.asahi.com/rss/asahi/national.rdf",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Politics",
+    "publisher": "朝日新聞"
+  },
+  {
+    "id": "asahi-business",
+    "url": "https://www.asahi.com/rss/asahi/business.rdf",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Business",
+    "publisher": "朝日新聞"
+  },
+  {
+    "id": "nhk-business",
+    "url": "https://www3.nhk.or.jp/rss/news/cat5.xml",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Business",
+    "publisher": "NHK"
+  },
+  {
+    "id": "toyokeizai",
+    "url": "https://toyokeizai.net/list/feed/rss",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Finance",
+    "publisher": "東洋経済オンライン"
+  },
+  {
+    "id": "g1-carros",
+    "url": "https://g1.globo.com/rss/g1/carros/",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Automotive",
+    "publisher": "G1"
+  },
+  {
+    "id": "nhk-sports",
+    "url": "https://www3.nhk.or.jp/rss/news/cat7.xml",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Sports",
+    "publisher": "NHK"
+  },
+  {
+    "id": "asahi-sports",
+    "url": "https://www.asahi.com/rss/asahi/sports.rdf",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Sports",
+    "publisher": "朝日新聞"
+  },
+  {
+    "id": "gigazine",
+    "url": "https://gigazine.net/news/rss_2.0/",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "GIGAZINE"
+  },
+  {
+    "id": "ascii-jp",
+    "url": "https://ascii.jp/rss.xml",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "ASCII.jp"
+  },
+  {
+    "id": "itmedia",
+    "url": "https://rss.itmedia.co.jp/rss/2.0/news_bursts.xml",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "ITmedia"
+  },
+  {
+    "id": "automaton",
+    "url": "https://automaton-media.com/feed/",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Gaming",
+    "publisher": "AUTOMATON"
+  },
+  {
+    "id": "4gamer",
+    "url": "https://www.4gamer.net/rss/index.xml",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Gaming",
+    "publisher": "4Gamer"
+  },
+  {
+    "id": "watch-game",
+    "url": "https://game.watch.impress.co.jp/data/rss/1.0/gmw/feed.rdf",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Gaming",
+    "publisher": "GAME Watch"
+  },
+  {
+    "id": "lifehacker-jp",
+    "url": "https://www.lifehacker.jp/feed/index.xml",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Culture",
+    "publisher": "ライフハッカー"
+  },
+  {
+    "id": "watch-hobby",
+    "url": "https://hobby.watch.impress.co.jp/data/rss/1.0/hbw/feed.rdf",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Culture",
+    "publisher": "HOBBY Watch"
+  },
+  {
+    "id": "response-jp",
+    "url": "https://response.jp/rss/index.rdf",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Automotive",
+    "publisher": "Response"
+  },
+  {
+    "id": "ithome-cn",
+    "url": "https://www.ithome.com/rss/",
+    "language": "简体中文",
+    "lang": "zh-CN",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "IT之家"
+  },
+  {
+    "id": "sspai",
+    "url": "https://sspai.com/feed",
+    "language": "简体中文",
+    "lang": "zh-CN",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "少数派"
+  },
+  {
+    "id": "ifanr",
+    "url": "https://www.ifanr.com/feed",
+    "language": "简体中文",
+    "lang": "zh-CN",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "爱范儿"
+  },
+  {
+    "id": "chinanews",
+    "url": "https://www.chinanews.com.cn/rss/scroll-news.xml",
+    "language": "简体中文",
+    "lang": "zh-CN",
+    "defaultTopic": "Politics",
+    "publisher": "中国新闻网"
+  },
+  {
+    "id": "chinanews-world",
+    "url": "https://www.chinanews.com.cn/rss/world.xml",
+    "language": "简体中文",
+    "lang": "zh-CN",
+    "defaultTopic": "Politics",
+    "publisher": "中国新闻网"
+  },
+  {
+    "id": "people-politics",
+    "url": "http://www.people.com.cn/rss/politics.xml",
+    "language": "简体中文",
+    "lang": "zh-CN",
+    "defaultTopic": "Politics",
+    "publisher": "人民网"
+  },
+  {
+    "id": "chinanews-finance",
+    "url": "https://www.chinanews.com.cn/rss/finance.xml",
+    "language": "简体中文",
+    "lang": "zh-CN",
+    "defaultTopic": "Finance",
+    "publisher": "中国新闻网"
+  },
+  {
+    "id": "people-finance",
+    "url": "http://www.people.com.cn/rss/finance.xml",
+    "language": "简体中文",
+    "lang": "zh-CN",
+    "defaultTopic": "Finance",
+    "publisher": "人民网"
+  },
+  {
+    "id": "chinanews-sports",
+    "url": "https://www.chinanews.com.cn/rss/sports.xml",
+    "language": "简体中文",
+    "lang": "zh-CN",
+    "defaultTopic": "Sports",
+    "publisher": "中国新闻网"
+  },
+  {
+    "id": "people-sports",
+    "url": "http://www.people.com.cn/rss/sports.xml",
+    "language": "简体中文",
+    "lang": "zh-CN",
+    "defaultTopic": "Sports",
+    "publisher": "人民网"
+  },
+  {
+    "id": "sina-sports",
+    "url": "https://rss.sina.com.cn/sports/global/focus.xml",
+    "language": "简体中文",
+    "lang": "zh-CN",
+    "defaultTopic": "Sports",
+    "publisher": "新浪体育"
+  },
+  {
+    "id": "people-edu",
+    "url": "http://www.people.com.cn/rss/edu.xml",
+    "language": "简体中文",
+    "lang": "zh-CN",
+    "defaultTopic": "Education",
+    "publisher": "人民网"
+  },
+  {
+    "id": "cns-edu",
+    "url": "https://www.chinanews.com.cn/rss/edu.xml",
+    "language": "简体中文",
+    "lang": "zh-CN",
+    "defaultTopic": "Education",
+    "publisher": "中国新闻网"
+  },
+  {
+    "id": "solidot",
+    "url": "https://www.solidot.org/index.rss",
+    "language": "简体中文",
+    "lang": "zh-CN",
+    "defaultTopic": "Science",
+    "publisher": "Solidot"
+  },
+  {
+    "id": "people-scitech",
+    "url": "http://www.people.com.cn/rss/scitech.xml",
+    "language": "简体中文",
+    "lang": "zh-CN",
+    "defaultTopic": "Science",
+    "publisher": "人民网"
+  },
+  {
+    "id": "people-auto",
+    "url": "http://www.people.com.cn/rss/auto.xml",
+    "language": "简体中文",
+    "lang": "zh-CN",
+    "defaultTopic": "Automotive",
+    "publisher": "人民网"
+  },
+  {
+    "id": "people-health",
+    "url": "http://www.people.com.cn/rss/health.xml",
+    "language": "简体中文",
+    "lang": "zh-CN",
+    "defaultTopic": "Health",
+    "publisher": "人民网"
+  },
+  {
+    "id": "people-medicine",
+    "url": "http://www.people.com.cn/rss/medicine.xml",
+    "language": "简体中文",
+    "lang": "zh-CN",
+    "defaultTopic": "Health",
+    "publisher": "人民网"
+  },
+  {
+    "id": "cns-health",
+    "url": "https://www.chinanews.com.cn/rss/health.xml",
+    "language": "简体中文",
+    "lang": "zh-CN",
+    "defaultTopic": "Health",
+    "publisher": "中国新闻网"
+  },
+  {
+    "id": "people-travel",
+    "url": "http://www.people.com.cn/rss/travel.xml",
+    "language": "简体中文",
+    "lang": "zh-CN",
+    "defaultTopic": "Travel",
+    "publisher": "人民网"
+  },
+  {
+    "id": "people-house",
+    "url": "http://www.people.com.cn/rss/house.xml",
+    "language": "简体中文",
+    "lang": "zh-CN",
+    "defaultTopic": "Real Estate",
+    "publisher": "人民网"
+  },
+  {
+    "id": "people-culture",
+    "url": "http://www.people.com.cn/rss/culture.xml",
+    "language": "简体中文",
+    "lang": "zh-CN",
+    "defaultTopic": "Culture",
+    "publisher": "人民网"
+  },
+  {
+    "id": "cns-culture",
+    "url": "https://www.chinanews.com.cn/rss/culture.xml",
+    "language": "简体中文",
+    "lang": "zh-CN",
+    "defaultTopic": "Culture",
+    "publisher": "中国新闻网"
+  },
+  {
+    "id": "people-booker",
+    "url": "http://www.people.com.cn/rss/booker.xml",
+    "language": "简体中文",
+    "lang": "zh-CN",
+    "defaultTopic": "Culture",
+    "publisher": "人民网"
+  },
+  {
+    "id": "people-ent",
+    "url": "http://www.people.com.cn/rss/ent.xml",
+    "language": "简体中文",
+    "lang": "zh-CN",
+    "defaultTopic": "Entertainment",
+    "publisher": "人民网"
+  },
+  {
+    "id": "ftchinese",
+    "url": "https://www.ftchinese.com/rss/news",
+    "language": "简体中文",
+    "lang": "zh-CN",
+    "defaultTopic": "Business",
+    "publisher": "FT中文网"
+  },
+  {
+    "id": "tmtpost",
+    "url": "https://www.tmtpost.com/rss.xml",
+    "language": "简体中文",
+    "lang": "zh-CN",
+    "defaultTopic": "Business",
+    "publisher": "钛媒体"
+  },
+  {
+    "id": "huxiu",
+    "url": "https://www.huxiu.com/rss/0.xml",
+    "language": "简体中文",
+    "lang": "zh-CN",
+    "defaultTopic": "Business",
+    "publisher": "虎嗅"
+  },
+  {
+    "id": "cna-stars",
+    "url": "https://feeds.feedburner.com/rsscna/stars",
+    "language": "繁體中文",
+    "lang": "zh-TW",
+    "defaultTopic": "Entertainment",
+    "publisher": "中央社"
+  },
+  {
+    "id": "ltn-ent",
+    "url": "https://news.ltn.com.tw/rss/entertainment.xml",
+    "language": "繁體中文",
+    "lang": "zh-TW",
+    "defaultTopic": "Entertainment",
+    "publisher": "自由時報"
+  },
+  {
+    "id": "udn-stars",
+    "url": "https://udn.com/rssfeed/news/2/6645?ch=news",
+    "language": "繁體中文",
+    "lang": "zh-TW",
+    "defaultTopic": "Entertainment",
+    "publisher": "聯合新聞網"
+  },
+  {
+    "id": "cna-social",
+    "url": "https://feeds.feedburner.com/rsscna/social",
+    "language": "繁體中文",
+    "lang": "zh-TW",
+    "defaultTopic": "Law",
+    "publisher": "中央社"
+  },
+  {
+    "id": "ltn-society",
+    "url": "https://news.ltn.com.tw/rss/society.xml",
+    "language": "繁體中文",
+    "lang": "zh-TW",
+    "defaultTopic": "Law",
+    "publisher": "自由時報"
+  },
+  {
+    "id": "cna-sport",
+    "url": "https://feeds.feedburner.com/rsscna/sport",
+    "language": "繁體中文",
+    "lang": "zh-TW",
+    "defaultTopic": "Sports",
+    "publisher": "中央社"
+  },
+  {
+    "id": "ltn-sports",
+    "url": "https://news.ltn.com.tw/rss/sports.xml",
+    "language": "繁體中文",
+    "lang": "zh-TW",
+    "defaultTopic": "Sports",
+    "publisher": "自由時報"
+  },
+  {
+    "id": "udn-sports",
+    "url": "https://udn.com/rssfeed/news/2/7227?ch=news",
+    "language": "繁體中文",
+    "lang": "zh-TW",
+    "defaultTopic": "Sports",
+    "publisher": "聯合新聞網"
+  },
+  {
+    "id": "ltn-all",
+    "url": "https://news.ltn.com.tw/rss/all.xml",
+    "language": "繁體中文",
+    "lang": "zh-TW",
+    "defaultTopic": "Politics",
+    "publisher": "自由時報"
+  },
+  {
+    "id": "ltn-politics",
+    "url": "https://news.ltn.com.tw/rss/politics.xml",
+    "language": "繁體中文",
+    "lang": "zh-TW",
+    "defaultTopic": "Politics",
+    "publisher": "自由時報"
+  },
+  {
+    "id": "ltn-world",
+    "url": "https://news.ltn.com.tw/rss/world.xml",
+    "language": "繁體中文",
+    "lang": "zh-TW",
+    "defaultTopic": "Politics",
+    "publisher": "自由時報"
+  },
+  {
+    "id": "ltn-business",
+    "url": "https://news.ltn.com.tw/rss/business.xml",
+    "language": "繁體中文",
+    "lang": "zh-TW",
+    "defaultTopic": "Business",
+    "publisher": "自由時報"
+  },
+  {
+    "id": "gvm",
+    "url": "https://www.gvm.com.tw/rss",
+    "language": "繁體中文",
+    "lang": "zh-TW",
+    "defaultTopic": "Business",
+    "publisher": "遠見雜誌"
+  },
+  {
+    "id": "ltn-life",
+    "url": "https://news.ltn.com.tw/rss/life.xml",
+    "language": "繁體中文",
+    "lang": "zh-TW",
+    "defaultTopic": "Health",
+    "publisher": "自由時報"
+  },
+  {
+    "id": "udn-life",
+    "url": "https://udn.com/udnrss/life.xml",
+    "language": "繁體中文",
+    "lang": "zh-TW",
+    "defaultTopic": "Health",
+    "publisher": "聯合新聞網"
+  },
+  {
+    "id": "ettoday-health",
+    "url": "https://feeds.feedburner.com/ettoday/health",
+    "language": "繁體中文",
+    "lang": "zh-TW",
+    "defaultTopic": "Health",
+    "publisher": "ETtoday"
+  },
+  {
+    "id": "ltn-art",
+    "url": "https://news.ltn.com.tw/rss/art.xml",
+    "language": "繁體中文",
+    "lang": "zh-TW",
+    "defaultTopic": "Art",
+    "publisher": "自由時報"
+  },
+  {
+    "id": "inside-tw",
+    "url": "https://www.inside.com.tw/feed/rss",
+    "language": "繁體中文",
+    "lang": "zh-TW",
+    "defaultTopic": "Startups",
+    "publisher": "INSIDE"
+  },
+  {
+    "id": "technews-tw",
+    "url": "https://technews.tw/feed/",
+    "language": "繁體中文",
+    "lang": "zh-TW",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "TechNews 科技新報"
+  },
+  {
+    "id": "cool3c",
+    "url": "https://www.cool3c.com/rss",
+    "language": "繁體中文",
+    "lang": "zh-TW",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "癮科技"
+  },
+  {
+    "id": "ithome-tw",
+    "url": "https://www.ithome.com.tw/rss",
+    "language": "繁體中文",
+    "lang": "zh-TW",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "iThome"
+  },
+  {
+    "id": "hurriyet",
+    "url": "https://www.hurriyet.com.tr/rss/anasayfa",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Politics",
+    "publisher": "Hürriyet"
+  },
+  {
+    "id": "hurriyet-siyaset",
+    "url": "https://www.hurriyet.com.tr/rss/siyaset",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Politics",
+    "publisher": "Hürriyet"
+  },
+  {
+    "id": "hurriyet-gundem",
+    "url": "https://www.hurriyet.com.tr/rss/gundem",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Politics",
+    "publisher": "Hürriyet"
+  },
+  {
+    "id": "hurriyet-teknoloji",
+    "url": "https://www.hurriyet.com.tr/rss/teknoloji",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "Hürriyet"
+  },
+  {
+    "id": "ntv-teknoloji",
+    "url": "https://www.ntv.com.tr/teknoloji.rss",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "NTV"
+  },
+  {
+    "id": "shiftdelete",
+    "url": "https://shiftdelete.net/feed",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "ShiftDelete.Net"
+  },
+  {
+    "id": "hurriyet-ekonomi",
+    "url": "https://www.hurriyet.com.tr/rss/ekonomi",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Economy",
+    "publisher": "Hürriyet"
+  },
+  {
+    "id": "sabah-ekonomi",
+    "url": "https://www.sabah.com.tr/rss/ekonomi.xml",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Economy",
+    "publisher": "Sabah"
+  },
+  {
+    "id": "ntv-ekonomi",
+    "url": "https://www.ntv.com.tr/ekonomi.rss",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Economy",
+    "publisher": "NTV"
+  },
+  {
+    "id": "hurriyet-kelebek",
+    "url": "https://www.hurriyet.com.tr/rss/kelebek",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Fashion",
+    "publisher": "Hürriyet"
+  },
+  {
+    "id": "hurriyet-yasam",
+    "url": "https://www.hurriyet.com.tr/rss/yasam",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Culture",
+    "publisher": "Hürriyet"
+  },
+  {
+    "id": "sabah-yasam",
+    "url": "https://www.sabah.com.tr/rss/yasam.xml",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Culture",
+    "publisher": "Sabah"
+  },
+  {
+    "id": "ntv-yasam",
+    "url": "https://www.ntv.com.tr/yasam.rss",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Culture",
+    "publisher": "NTV"
+  },
+  {
+    "id": "hurriyet-magazin",
+    "url": "https://www.hurriyet.com.tr/rss/magazin",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Entertainment",
+    "publisher": "Hürriyet"
+  },
+  {
+    "id": "sabah-magazin",
+    "url": "https://www.sabah.com.tr/rss/magazin.xml",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Entertainment",
+    "publisher": "Sabah"
+  },
+  {
+    "id": "haberturk-magazin",
+    "url": "https://www.haberturk.com/rss/magazin.xml",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Entertainment",
+    "publisher": "Habertürk"
+  },
+  {
+    "id": "hurriyet-egitim",
+    "url": "https://www.hurriyet.com.tr/rss/egitim",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Education",
+    "publisher": "Hürriyet"
+  },
+  {
+    "id": "ntv-egitim",
+    "url": "https://www.ntv.com.tr/egitim.rss",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Education",
+    "publisher": "NTV"
+  },
+  {
+    "id": "trthaber-egitim",
+    "url": "https://www.trthaber.com/egitim_articles.rss",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Education",
+    "publisher": "TRT Haber"
+  },
+  {
+    "id": "hurriyet-seyahat",
+    "url": "https://www.hurriyet.com.tr/rss/seyahat",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Travel",
+    "publisher": "Hürriyet"
+  },
+  {
+    "id": "sabah-spor",
+    "url": "https://www.sabah.com.tr/rss/spor.xml",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Sports",
+    "publisher": "Sabah"
+  },
+  {
+    "id": "hurriyet-spor",
+    "url": "https://www.hurriyet.com.tr/rss/spor",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Sports",
+    "publisher": "Hürriyet"
+  },
+  {
+    "id": "haberturk-spor",
+    "url": "https://www.haberturk.com/rss/spor.xml",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Sports",
+    "publisher": "Habertürk"
+  },
+  {
+    "id": "sabah-saglik",
+    "url": "https://www.sabah.com.tr/rss/saglik.xml",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Health",
+    "publisher": "Sabah"
+  },
+  {
+    "id": "ntv-saglik",
+    "url": "https://www.ntv.com.tr/saglik.rss",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Health",
+    "publisher": "NTV"
+  },
+  {
+    "id": "trthaber-saglik",
+    "url": "https://www.trthaber.com/saglik_articles.rss",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Health",
+    "publisher": "TRT Haber"
+  },
+  {
+    "id": "ntv-otomobil",
+    "url": "https://www.ntv.com.tr/otomobil.rss",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Automotive",
+    "publisher": "NTV"
+  },
+  {
+    "id": "webrazzi",
+    "url": "https://webrazzi.com/feed/",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Startups",
+    "publisher": "Webrazzi"
+  },
+  {
+    "id": "bloomberght",
+    "url": "https://www.bloomberght.com/rss",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Finance",
+    "publisher": "Bloomberg HT"
+  },
+  {
+    "id": "ntv-para",
+    "url": "https://www.ntv.com.tr/ntvpara.rss",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Finance",
+    "publisher": "NTV"
+  },
+  {
+    "id": "vnexpress-latest",
+    "url": "https://vnexpress.net/rss/tin-moi-nhat.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Politics",
+    "publisher": "VnExpress"
+  },
+  {
+    "id": "vnexpress-thoisu",
+    "url": "https://vnexpress.net/rss/thoi-su.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Politics",
+    "publisher": "VnExpress"
+  },
+  {
+    "id": "vnexpress-thegioi",
+    "url": "https://vnexpress.net/rss/the-gioi.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Politics",
+    "publisher": "VnExpress"
+  },
+  {
+    "id": "vnexpress-thethao",
+    "url": "https://vnexpress.net/rss/the-thao.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Sports",
+    "publisher": "VnExpress"
+  },
+  {
+    "id": "tuoitre-thethao",
+    "url": "https://tuoitre.vn/rss/the-thao.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Sports",
+    "publisher": "Tuổi Trẻ"
+  },
+  {
+    "id": "thanhnien-thethao",
+    "url": "https://thanhnien.vn/rss/the-thao.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Sports",
+    "publisher": "Thanh Niên"
+  },
+  {
+    "id": "vnexpress-suckhoe",
+    "url": "https://vnexpress.net/rss/suc-khoe.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Health",
+    "publisher": "VnExpress"
+  },
+  {
+    "id": "tuoitre-suckhoe",
+    "url": "https://tuoitre.vn/rss/suc-khoe.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Health",
+    "publisher": "Tuổi Trẻ"
+  },
+  {
+    "id": "thanhnien-suckhoe",
+    "url": "https://thanhnien.vn/rss/suc-khoe.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Health",
+    "publisher": "Thanh Niên"
+  },
+  {
+    "id": "vnexpress-batdongsan",
+    "url": "https://vnexpress.net/rss/bat-dong-san.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Real Estate",
+    "publisher": "VnExpress"
+  },
+  {
+    "id": "thanhnien-diaoc",
+    "url": "https://thanhnien.vn/rss/kinh-te/dia-oc.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Real Estate",
+    "publisher": "Thanh Niên"
+  },
+  {
+    "id": "dantri-bat-dong-san",
+    "url": "https://dantri.com.vn/rss/bat-dong-san.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Real Estate",
+    "publisher": "Dân Trí"
+  },
+  {
+    "id": "vnexpress-phapluat",
+    "url": "https://vnexpress.net/rss/phap-luat.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Law",
+    "publisher": "VnExpress"
+  },
+  {
+    "id": "tuoitre-phapluat",
+    "url": "https://tuoitre.vn/rss/phap-luat.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Law",
+    "publisher": "Tuổi Trẻ"
+  },
+  {
+    "id": "thanhnien-phapluat",
+    "url": "https://thanhnien.vn/rss/thoi-su/phap-luat.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Law",
+    "publisher": "Thanh Niên"
+  },
+  {
+    "id": "vnexpress-giaoduc",
+    "url": "https://vnexpress.net/rss/giao-duc.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Education",
+    "publisher": "VnExpress"
+  },
+  {
+    "id": "tuoitre-giaoduc",
+    "url": "https://tuoitre.vn/rss/giao-duc.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Education",
+    "publisher": "Tuổi Trẻ"
+  },
+  {
+    "id": "thanhnien-giaoduc",
+    "url": "https://thanhnien.vn/rss/giao-duc.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Education",
+    "publisher": "Thanh Niên"
+  },
+  {
+    "id": "vnexpress-sohoa",
+    "url": "https://vnexpress.net/rss/so-hoa.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "VnExpress"
+  },
+  {
+    "id": "thanhnien-congnghe",
+    "url": "https://thanhnien.vn/rss/cong-nghe.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "Thanh Niên"
+  },
+  {
+    "id": "tinhte",
+    "url": "https://tinhte.vn/rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "Tinh tế"
+  },
+  {
+    "id": "tuoitre-kinhdoanh",
+    "url": "https://tuoitre.vn/rss/kinh-doanh.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Business",
+    "publisher": "Tuổi Trẻ"
+  },
+  {
+    "id": "vnexpress-kinhdoanh",
+    "url": "https://vnexpress.net/rss/kinh-doanh.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Business",
+    "publisher": "VnExpress"
+  },
+  {
+    "id": "dantri-kinh-doanh",
+    "url": "https://dantri.com.vn/rss/kinh-doanh.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Business",
+    "publisher": "Dân Trí"
+  },
+  {
+    "id": "tuoitre-dulich",
+    "url": "https://tuoitre.vn/rss/du-lich.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Travel",
+    "publisher": "Tuổi Trẻ"
+  },
+  {
+    "id": "vnexpress-dulich",
+    "url": "https://vnexpress.net/rss/du-lich.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Travel",
+    "publisher": "VnExpress"
+  },
+  {
+    "id": "thanhnien-dulich",
+    "url": "https://thanhnien.vn/rss/du-lich.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Travel",
+    "publisher": "Thanh Niên"
+  },
+  {
+    "id": "tuoitre-vanhoa",
+    "url": "https://tuoitre.vn/rss/van-hoa.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Culture",
+    "publisher": "Tuổi Trẻ"
+  },
+  {
+    "id": "thanhnien-vanhoa",
+    "url": "https://thanhnien.vn/rss/van-hoa.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Culture",
+    "publisher": "Thanh Niên"
+  },
+  {
+    "id": "tuoitre-nhipsong",
+    "url": "https://tuoitre.vn/rss/nhip-song-tre.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Culture",
+    "publisher": "Tuổi Trẻ"
+  },
+  {
+    "id": "tuoitre-xe",
+    "url": "https://tuoitre.vn/rss/xe.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Automotive",
+    "publisher": "Tuổi Trẻ"
+  },
+  {
+    "id": "vnexpress-xe",
+    "url": "https://vnexpress.net/rss/oto-xe-may.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Automotive",
+    "publisher": "VnExpress"
+  },
+  {
+    "id": "thanhnien-xe",
+    "url": "https://thanhnien.vn/rss/xe.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Automotive",
+    "publisher": "Thanh Niên"
+  },
+  {
+    "id": "tuoitre-khoahoc",
+    "url": "https://tuoitre.vn/rss/khoa-hoc.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Science",
+    "publisher": "Tuổi Trẻ"
+  },
+  {
+    "id": "thanhnien-kinhte",
+    "url": "https://thanhnien.vn/rss/kinh-te.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Economy",
+    "publisher": "Thanh Niên"
+  },
+  {
+    "id": "thanhnien-nganhang",
+    "url": "https://thanhnien.vn/rss/kinh-te/ngan-hang.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Finance",
+    "publisher": "Thanh Niên"
+  },
+  {
+    "id": "thanhnien-chungkhoan",
+    "url": "https://thanhnien.vn/rss/kinh-te/chung-khoan.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Finance",
+    "publisher": "Thanh Niên"
+  },
+  {
+    "id": "thanhnien-giaitri",
+    "url": "https://thanhnien.vn/rss/giai-tri.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Entertainment",
+    "publisher": "Thanh Niên"
+  },
+  {
+    "id": "vnexpress-giaitri",
+    "url": "https://vnexpress.net/rss/giai-tri.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Entertainment",
+    "publisher": "VnExpress"
+  },
+  {
+    "id": "dantri-giai-tri",
+    "url": "https://dantri.com.vn/rss/giai-tri.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Entertainment",
+    "publisher": "Dân Trí"
+  },
+  {
+    "id": "thanhnien-khoinghiep",
+    "url": "https://thanhnien.vn/rss/gioi-tre/khoi-nghiep.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Startups",
+    "publisher": "Thanh Niên"
+  },
+  {
+    "id": "thanhnien-amthuc",
+    "url": "https://thanhnien.vn/rss/doi-song/am-thuc.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Food",
+    "publisher": "Thanh Niên"
+  },
+  {
+    "id": "dantri-doi-song",
+    "url": "https://dantri.com.vn/rss/doi-song.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Food",
+    "publisher": "Dân Trí"
+  },
+  {
+    "id": "vietnamnet-doisong",
+    "url": "https://vietnamnet.vn/rss/doi-song.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Food",
+    "publisher": "VietNamNet"
+  },
+  {
+    "id": "meduza-news",
+    "url": "https://meduza.io/rss/news",
+    "language": "Русский",
+    "lang": "ru",
+    "defaultTopic": "Politics",
+    "publisher": "Meduza"
+  },
+  {
+    "id": "meduza",
+    "url": "https://meduza.io/rss/all",
+    "language": "Русский",
+    "lang": "ru",
+    "defaultTopic": "Politics",
+    "publisher": "Meduza"
+  },
+  {
+    "id": "lenta",
+    "url": "https://lenta.ru/rss/news",
+    "language": "Русский",
+    "lang": "ru",
+    "defaultTopic": "Politics",
+    "publisher": "Lenta.ru"
+  },
+  {
+    "id": "habr-design",
+    "url": "https://habr.com/ru/rss/flows/design/articles/?fl=ru",
+    "language": "Русский",
+    "lang": "ru",
+    "defaultTopic": "Design",
+    "publisher": "Хабр"
+  },
+  {
+    "id": "habr",
+    "url": "https://habr.com/ru/rss/all/all/",
+    "language": "Русский",
+    "lang": "ru",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "Хабр"
+  },
+  {
+    "id": "3dnews",
+    "url": "https://3dnews.ru/news/rss/",
+    "language": "Русский",
+    "lang": "ru",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "3DNews"
+  },
+  {
+    "id": "gazeta-tech",
+    "url": "https://www.gazeta.ru/export/rss/tech_news.xml",
+    "language": "Русский",
+    "lang": "ru",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "Газета.Ru"
+  },
+  {
+    "id": "genk",
+    "url": "https://genk.vn/rss/home.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Gaming",
+    "publisher": "GenK"
+  },
+  {
+    "id": "lenta-travel",
+    "url": "https://lenta.ru/rss/news/travel",
+    "language": "Русский",
+    "lang": "ru",
+    "defaultTopic": "Travel",
+    "publisher": "Lenta.ru"
+  },
+  {
+    "id": "vedomosti",
+    "url": "https://www.vedomosti.ru/rss/news",
+    "language": "Русский",
+    "lang": "ru",
+    "defaultTopic": "Business",
+    "publisher": "Ведомости"
+  },
+  {
+    "id": "gazeta-business",
+    "url": "https://www.gazeta.ru/export/rss/business.xml",
+    "language": "Русский",
+    "lang": "ru",
+    "defaultTopic": "Business",
+    "publisher": "Газета.Ru"
+  },
+  {
+    "id": "sports-ru",
+    "url": "https://www.sports.ru/rss/all_news.xml",
+    "language": "Русский",
+    "lang": "ru",
+    "defaultTopic": "Sports",
+    "publisher": "Sports.ru"
+  },
+  {
+    "id": "gazeta-sport",
+    "url": "https://www.gazeta.ru/export/rss/sport.xml",
+    "language": "Русский",
+    "lang": "ru",
+    "defaultTopic": "Sports",
+    "publisher": "Газета.Ru"
+  },
+  {
+    "id": "nplus1",
+    "url": "https://nplus1.ru/rss",
+    "language": "Русский",
+    "lang": "ru",
+    "defaultTopic": "Science",
+    "publisher": "N+1"
+  },
+  {
+    "id": "naked-science",
+    "url": "https://naked-science.ru/feed",
+    "language": "Русский",
+    "lang": "ru",
+    "defaultTopic": "Science",
+    "publisher": "Naked Science"
+  },
+  {
+    "id": "lenta-science2",
+    "url": "https://lenta.ru/rss/news/science",
+    "language": "Русский",
+    "lang": "ru",
+    "defaultTopic": "Science",
+    "publisher": "Lenta.ru"
+  },
+  {
+    "id": "yna-politics",
+    "url": "https://www.yna.co.kr/rss/politics.xml",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "Politics",
+    "publisher": "연합뉴스"
+  },
+  {
+    "id": "yna-news",
+    "url": "https://www.yna.co.kr/rss/news.xml",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "Politics",
+    "publisher": "연합뉴스"
+  },
+  {
+    "id": "yna-international",
+    "url": "https://www.yna.co.kr/rss/international.xml",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "Politics",
+    "publisher": "연합뉴스"
+  },
+  {
+    "id": "yna-industry",
+    "url": "https://www.yna.co.kr/rss/industry.xml",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "Business",
+    "publisher": "연합뉴스"
+  },
+  {
+    "id": "mk",
+    "url": "https://www.mk.co.kr/rss/30000001/",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "Business",
+    "publisher": "매일경제"
+  },
+  {
+    "id": "yna-economy",
+    "url": "https://www.yna.co.kr/rss/economy.xml",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "Economy",
+    "publisher": "연합뉴스"
+  },
+  {
+    "id": "khan-economy",
+    "url": "https://www.khan.co.kr/rss/rssdata/economy_news.xml",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "Economy",
+    "publisher": "경향신문"
+  },
+  {
+    "id": "donga-economy",
+    "url": "https://rss.donga.com/economy.xml",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "Economy",
+    "publisher": "동아일보"
+  },
+  {
+    "id": "yna-society",
+    "url": "https://www.yna.co.kr/rss/society.xml",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "Law",
+    "publisher": "연합뉴스"
+  },
+  {
+    "id": "khan-society",
+    "url": "https://www.khan.co.kr/rss/rssdata/society_news.xml",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "Law",
+    "publisher": "경향신문"
+  },
+  {
+    "id": "donga-society",
+    "url": "https://rss.donga.com/national.xml",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "Law",
+    "publisher": "동아일보"
+  },
+  {
+    "id": "yna-culture",
+    "url": "https://www.yna.co.kr/rss/culture.xml",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "Culture",
+    "publisher": "연합뉴스"
+  },
+  {
+    "id": "hani21",
+    "url": "https://h21.hani.co.kr/rss/",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "Culture",
+    "publisher": "한겨레21"
+  },
+  {
+    "id": "khan-culture",
+    "url": "https://www.khan.co.kr/rss/rssdata/culture_news.xml",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "Culture",
+    "publisher": "경향신문"
+  },
+  {
+    "id": "yna-health",
+    "url": "https://www.yna.co.kr/rss/health.xml",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "Health",
+    "publisher": "연합뉴스"
+  },
+  {
+    "id": "yna-ent",
+    "url": "https://www.yna.co.kr/rss/entertainment.xml",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "Entertainment",
+    "publisher": "연합뉴스"
+  },
+  {
+    "id": "chosun-ent",
+    "url": "https://www.chosun.com/arc/outboundfeeds/rss/category/entertainments/?outputType=xml",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "Entertainment",
+    "publisher": "조선일보"
+  },
+  {
+    "id": "yna-sports",
+    "url": "https://www.yna.co.kr/rss/sports.xml",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "Sports",
+    "publisher": "연합뉴스"
+  },
+  {
+    "id": "khan-sports",
+    "url": "https://www.khan.co.kr/rss/rssdata/kh_sports.xml",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "Sports",
+    "publisher": "경향신문"
+  },
+  {
+    "id": "donga-sports",
+    "url": "https://rss.donga.com/sports.xml",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "Sports",
+    "publisher": "동아일보"
+  },
+  {
+    "id": "yna-market",
+    "url": "https://www.yna.co.kr/rss/market.xml",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "Finance",
+    "publisher": "연합뉴스"
+  },
+  {
+    "id": "mk-stock",
+    "url": "https://www.mk.co.kr/rss/50200011/",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "Finance",
+    "publisher": "매일경제"
+  },
+  {
+    "id": "etnews",
+    "url": "https://rss.etnews.com/Section901.xml",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "전자신문"
+  },
+  {
+    "id": "mk-it",
+    "url": "https://www.mk.co.kr/rss/50700001/",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "매일경제"
+  },
+  {
+    "id": "zdnet-kr",
+    "url": "https://feeds.feedburner.com/zdkorea",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "ZDNet Korea"
+  },
+  {
+    "id": "inven",
+    "url": "https://www.inven.co.kr/webzine/news/rss.php",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "Gaming",
+    "publisher": "인벤"
+  },
+  {
+    "id": "donga-science",
+    "url": "https://rss.donga.com/science.xml",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "Science",
+    "publisher": "동아사이언스"
+  },
+  {
+    "id": "khan-science",
+    "url": "https://www.khan.co.kr/rss/rssdata/science_news.xml",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "Science",
+    "publisher": "경향신문"
+  },
+  {
+    "id": "hani-science",
+    "url": "https://www.hani.co.kr/rss/science/",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "Science",
+    "publisher": "한겨레"
+  },
+  {
+    "id": "people-society",
+    "url": "http://www.people.com.cn/rss/society.xml",
+    "language": "简体中文",
+    "lang": "zh-CN",
+    "defaultTopic": "Law",
+    "publisher": "人民网"
+  },
+  {
+    "id": "cns-society",
+    "url": "https://www.chinanews.com.cn/rss/society.xml",
+    "language": "简体中文",
+    "lang": "zh-CN",
+    "defaultTopic": "Law",
+    "publisher": "中国新闻网"
+  },
+  {
+    "id": "cns-fz",
+    "url": "https://www.chinanews.com.cn/rss/fz.xml",
+    "language": "简体中文",
+    "lang": "zh-CN",
+    "defaultTopic": "Law",
+    "publisher": "中国新闻网"
+  },
+  {
+    "id": "people-game",
+    "url": "http://www.people.com.cn/rss/game.xml",
+    "language": "简体中文",
+    "lang": "zh-CN",
+    "defaultTopic": "Gaming",
+    "publisher": "人民网"
+  },
+  {
+    "id": "people-env",
+    "url": "http://www.people.com.cn/rss/env.xml",
+    "language": "简体中文",
+    "lang": "zh-CN",
+    "defaultTopic": "Environment",
+    "publisher": "人民网"
+  },
+  {
+    "id": "people-shipin",
+    "url": "http://www.people.com.cn/rss/shipin.xml",
+    "language": "简体中文",
+    "lang": "zh-CN",
+    "defaultTopic": "Food",
+    "publisher": "人民网"
+  },
+  {
+    "id": "cns-life",
+    "url": "https://www.chinanews.com.cn/rss/life.xml",
+    "language": "简体中文",
+    "lang": "zh-CN",
+    "defaultTopic": "Food",
+    "publisher": "中国新闻网"
+  },
+  {
+    "id": "people-life",
+    "url": "http://www.people.com.cn/rss/life.xml",
+    "language": "简体中文",
+    "lang": "zh-CN",
+    "defaultTopic": "Food",
+    "publisher": "人民网"
+  },
+  {
+    "id": "kr36-www",
+    "url": "https://www.36kr.com/feed",
+    "language": "简体中文",
+    "lang": "zh-CN",
+    "defaultTopic": "Startups",
+    "publisher": "36氪"
+  },
+  {
+    "id": "ettoday-finance",
+    "url": "https://feeds.feedburner.com/ettoday/finance",
+    "language": "繁體中文",
+    "lang": "zh-TW",
+    "defaultTopic": "Finance",
+    "publisher": "ETtoday"
+  },
+  {
+    "id": "udn-money",
+    "url": "https://udn.com/rssfeed/news/2/6649?ch=news",
+    "language": "繁體中文",
+    "lang": "zh-TW",
+    "defaultTopic": "Finance",
+    "publisher": "聯合新聞網"
+  },
+  {
+    "id": "ettoday-travel",
+    "url": "https://feeds.feedburner.com/ettoday/travel",
+    "language": "繁體中文",
+    "lang": "zh-TW",
+    "defaultTopic": "Travel",
+    "publisher": "ETtoday"
+  },
+  {
+    "id": "ettoday-game",
+    "url": "https://feeds.feedburner.com/ettoday/game",
+    "language": "繁體中文",
+    "lang": "zh-TW",
+    "defaultTopic": "Gaming",
+    "publisher": "ETtoday"
+  },
+  {
+    "id": "ettoday-house",
+    "url": "https://feeds.feedburner.com/ettoday/house",
+    "language": "繁體中文",
+    "lang": "zh-TW",
+    "defaultTopic": "Real Estate",
+    "publisher": "ETtoday"
+  },
+  {
+    "id": "watch-travel",
+    "url": "https://travel.watch.impress.co.jp/data/rss/1.0/trw/feed.rdf",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Travel",
+    "publisher": "トラベル Watch"
+  },
+  {
+    "id": "watch-gourmet",
+    "url": "https://gourmet.watch.impress.co.jp/data/rss/1.0/grw/feed.rdf",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Food",
+    "publisher": "グルメ Watch"
+  },
+  {
+    "id": "fashionsnap",
+    "url": "https://www.fashionsnap.com/rss.xml",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Fashion",
+    "publisher": "FASHIONSNAP"
+  },
+  {
+    "id": "wwdjapan",
+    "url": "https://www.wwdjapan.com/rss",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Fashion",
+    "publisher": "WWDJAPAN"
+  },
+  {
+    "id": "thebridge",
+    "url": "https://thebridge.jp/feed",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Startups",
+    "publisher": "BRIDGE"
+  },
+  {
+    "id": "jaxa-rss",
+    "url": "https://www.jaxa.jp/rss/press_j.rdf",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Space",
+    "publisher": "JAXA"
+  },
+  {
+    "id": "resemom",
+    "url": "https://resemom.jp/rss20/index.rdf",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Education",
+    "publisher": "リセマム"
+  },
+  {
+    "id": "jetro",
+    "url": "https://www.jetro.go.jp/rss/news.xml",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "International Trade",
+    "publisher": "JETRO"
+  },
+  {
+    "id": "mhlw",
+    "url": "https://www.mhlw.go.jp/stf/news.rdf",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Health",
+    "publisher": "厚生労働省"
+  },
+  {
+    "id": "casabrutus",
+    "url": "https://casabrutus.com/feed",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Architecture",
+    "publisher": "Casa BRUTUS"
+  },
+  {
+    "id": "lenta-media2",
+    "url": "https://lenta.ru/rss/news/media",
+    "language": "Русский",
+    "lang": "ru",
+    "defaultTopic": "Entertainment",
+    "publisher": "Lenta.ru"
+  },
+  {
+    "id": "lenta-economics2",
+    "url": "https://lenta.ru/rss/news/economics",
+    "language": "Русский",
+    "lang": "ru",
+    "defaultTopic": "Economy",
+    "publisher": "Lenta.ru"
+  },
+  {
+    "id": "tass-economy",
+    "url": "https://tass.ru/rss/v2.xml?sections=ekonomika",
+    "language": "Русский",
+    "lang": "ru",
+    "defaultTopic": "Economy",
+    "publisher": "ТАСС"
+  },
+  {
+    "id": "suumo",
+    "url": "https://suumo.jp/journal/feed/",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Real Estate",
+    "publisher": "SUUMO"
+  },
+  {
+    "id": "gazeta-social",
+    "url": "https://www.gazeta.ru/export/rss/social.xml",
+    "language": "Русский",
+    "lang": "ru",
+    "defaultTopic": "Law",
+    "publisher": "Газета.Ru"
+  },
+  {
+    "id": "axis-jp",
+    "url": "https://www.axismag.jp/feed",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Design",
+    "publisher": "AXIS"
+  },
+  {
+    "id": "habr-space",
+    "url": "https://habr.com/ru/rss/hubs/space/articles/?fl=ru",
+    "language": "Русский",
+    "lang": "ru",
+    "defaultTopic": "Space",
+    "publisher": "Хабр"
+  },
+  {
+    "id": "habr-games",
+    "url": "https://habr.com/ru/rss/hubs/games/articles/?fl=ru",
+    "language": "Русский",
+    "lang": "ru",
+    "defaultTopic": "Gaming",
+    "publisher": "Хабр"
+  },
+  {
+    "id": "habr-health",
+    "url": "https://habr.com/ru/rss/hubs/health/articles/?fl=ru",
+    "language": "Русский",
+    "lang": "ru",
+    "defaultTopic": "Health",
+    "publisher": "Хабр"
+  },
+  {
+    "id": "habr-finance",
+    "url": "https://habr.com/ru/rss/hubs/finance/articles/?fl=ru",
+    "language": "Русский",
+    "lang": "ru",
+    "defaultTopic": "Finance",
+    "publisher": "Хабр"
+  },
+  {
+    "id": "habr-auto",
+    "url": "https://habr.com/ru/rss/hubs/transport/articles/?fl=ru",
+    "language": "Русский",
+    "lang": "ru",
+    "defaultTopic": "Automotive",
+    "publisher": "Хабр"
+  },
+  {
+    "id": "habr-art",
+    "url": "https://habr.com/ru/rss/hubs/art/articles/?fl=ru",
+    "language": "Русский",
+    "lang": "ru",
+    "defaultTopic": "Art",
+    "publisher": "Хабр"
+  },
+  {
+    "id": "habr-history",
+    "url": "https://habr.com/ru/rss/hubs/history/articles/?fl=ru",
+    "language": "Русский",
+    "lang": "ru",
+    "defaultTopic": "History",
+    "publisher": "Хабр"
+  },
+  {
+    "id": "habr-env",
+    "url": "https://habr.com/ru/rss/hubs/ecology/articles/?fl=ru",
+    "language": "Русский",
+    "lang": "ru",
+    "defaultTopic": "Environment",
+    "publisher": "Хабр"
+  },
+  {
+    "id": "mk-estate",
+    "url": "https://www.mk.co.kr/rss/50300009/",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "Real Estate",
+    "publisher": "매일경제"
+  },
+  {
+    "id": "platum",
+    "url": "https://platum.kr/feed",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "Startups",
+    "publisher": "플래텀"
+  },
+  {
+    "id": "venturesquare",
+    "url": "https://www.venturesquare.net/feed",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "Startups",
+    "publisher": "벤처스퀘어"
+  },
+  {
+    "id": "autoherald",
+    "url": "https://www.autoherald.co.kr/rss/allArticle.xml",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "Automotive",
+    "publisher": "오토헤럴드"
+  },
+  {
+    "id": "hani-edu",
+    "url": "https://www.hani.co.kr/rss/education/",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "Education",
+    "publisher": "한겨레"
+  },
+  {
+    "id": "ngoisao",
+    "url": "https://ngoisao.vnexpress.net/rss/thoi-trang.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Fashion",
+    "publisher": "Ngôi Sao"
+  },
+  {
+    "id": "vnexpress-lichsu",
+    "url": "https://vnexpress.net/rss/lich-su.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "History",
+    "publisher": "VnExpress"
+  },
+  {
+    "id": "trthaber-bilim",
+    "url": "https://www.trthaber.com/bilim_teknoloji_articles.rss",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Science",
+    "publisher": "TRT Haber"
+  },
+  {
+    "id": "aa-bilim",
+    "url": "https://www.aa.com.tr/tr/rss/default?cat=bilim-teknoloji",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Science",
+    "publisher": "Anadolu Ajansı"
+  },
+  {
+    "id": "vnexpress-moitruong",
+    "url": "https://vnexpress.net/rss/moi-truong.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Environment",
+    "publisher": "VnExpress"
+  },
+  {
+    "id": "merlininkazani",
+    "url": "https://www.merlininkazani.com/rss",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Gaming",
+    "publisher": "Merlin'in Kazanı"
+  },
+  {
+    "id": "lezzet",
+    "url": "https://www.lezzet.com.tr/rss",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Food",
+    "publisher": "Lezzet"
+  },
+  {
+    "id": "ekonomim",
+    "url": "https://www.ekonomim.com/rss",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Business",
+    "publisher": "Ekonomim"
+  },
+  {
+    "id": "dunya-gazete",
+    "url": "https://www.dunya.com/rss",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Business",
+    "publisher": "Dünya"
+  },
+  {
+    "id": "arkitera",
+    "url": "https://www.arkitera.com/feed/",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Architecture",
+    "publisher": "Arkitera"
+  },
+  {
+    "id": "20min-ciencia",
+    "url": "https://www.20minutos.es/rss/ciencia/",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Science",
+    "publisher": "20minutos"
+  },
+  {
+    "id": "20min-cultura",
+    "url": "https://www.20minutos.es/rss/cultura/",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Art",
+    "publisher": "20minutos"
+  },
+  {
+    "id": "abc-ciencia",
+    "url": "https://www.abc.es/rss/feeds/abc_Ciencia.xml",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Science",
+    "publisher": "ABC"
+  },
+  {
+    "id": "abc-cultura",
+    "url": "https://www.abc.es/rss/feeds/abc_Cultura.xml",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Art",
+    "publisher": "ABC"
+  },
+  {
+    "id": "abc-viajes",
+    "url": "https://www.abc.es/rss/feeds/abc_Viajar.xml",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Travel",
+    "publisher": "ABC"
+  },
+  {
+    "id": "allocine",
+    "url": "https://www.allocine.fr/rss/news.xml",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Entertainment",
+    "publisher": "AlloCiné"
+  },
+  {
+    "id": "allocine-cine",
+    "url": "https://www.allocine.fr/rss/news-cine.xml",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Entertainment",
+    "publisher": "AlloCiné"
+  },
+  {
+    "id": "amnesty-de",
+    "url": "https://www.amnesty.de/rss.xml",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Human Rights",
+    "publisher": "Amnesty International"
+  },
+  {
+    "id": "amnesty-es",
+    "url": "https://www.es.amnesty.org/feed/",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Human Rights",
+    "publisher": "Amnistía Internacional"
+  },
+  {
+    "id": "ansa-cinema",
+    "url": "https://www.ansa.it/sito/notizie/cultura/cinema/cinema_rss.xml",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Entertainment",
+    "publisher": "ANSA"
+  },
+  {
+    "id": "ansa-lifestyle",
+    "url": "https://www.ansa.it/canale_lifestyle/notizie/lifestyle_rss.xml",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Fashion",
+    "publisher": "ANSA"
+  },
+  {
+    "id": "ansa-motori",
+    "url": "https://www.ansa.it/canale_motori/notizie/motori_rss.xml",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Automotive",
+    "publisher": "ANSA"
+  },
+  {
+    "id": "ansa-scienza",
+    "url": "https://www.ansa.it/canale_scienza_tecnica/notizie/scienzaetecnica_rss.xml",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Science",
+    "publisher": "ANSA"
+  },
+  {
+    "id": "ansa-viaggi",
+    "url": "https://www.ansa.it/canale_viaggi/notizie/viaggiart_rss.xml",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Travel",
+    "publisher": "ANSA"
+  },
+  {
+    "id": "applesfera",
+    "url": "https://www.applesfera.com/feedburner.xml",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "Applesfera"
+  },
+  {
+    "id": "archdaily-br",
+    "url": "https://www.archdaily.com.br/br/feed",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Architecture",
+    "publisher": "ArchDaily Brasil"
+  },
+  {
+    "id": "archdaily-cn",
+    "url": "https://www.archdaily.cn/cn/feed",
+    "language": "简体中文",
+    "lang": "zh-CN",
+    "defaultTopic": "Architecture",
+    "publisher": "ArchDaily"
+  },
+  {
+    "id": "archdaily-es",
+    "url": "https://www.archdaily.cl/cl/feed",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Architecture",
+    "publisher": "ArchDaily"
+  },
+  {
+    "id": "art-kr",
+    "url": "https://www.artinsight.co.kr/rss",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "Art",
+    "publisher": "아트인사이트"
+  },
+  {
+    "id": "artforum-cn",
+    "url": "https://artforum.com.cn/rss.xml",
+    "language": "简体中文",
+    "lang": "zh-cn",
+    "defaultTopic": "Art",
+    "publisher": "Artforum"
+  },
+  {
+    "id": "asahi-international",
+    "url": "https://www.asahi.com/rss/asahi/international.rdf",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Politics",
+    "publisher": "朝日新聞"
+  },
+  {
+    "id": "asahi-politics",
+    "url": "https://www.asahi.com/rss/asahi/politics.rdf",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Politics",
+    "publisher": "朝日新聞"
+  },
+  {
+    "id": "asi-news",
+    "url": "https://www.asi.it/feed/",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Space",
+    "publisher": "ASI"
+  },
+  {
+    "id": "axis2",
+    "url": "https://www.axismag.jp/posts/feed",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Design",
+    "publisher": "AXIS"
+  },
+  {
+    "id": "baunetz2",
+    "url": "https://www.baunetz.de/meldungen/rss.xml",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Architecture",
+    "publisher": "BauNetz"
+  },
+  {
+    "id": "beauxarts",
+    "url": "https://www.beauxarts.com/feed/",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Art",
+    "publisher": "Beaux Arts"
+  },
+  {
+    "id": "besuccess",
+    "url": "https://besuccess.com/feed",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "Startups",
+    "publisher": "비석세스"
+  },
+  {
+    "id": "bfm-immo",
+    "url": "https://www.bfmtv.com/rss/immobilier/",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Real Estate",
+    "publisher": "BFMTV"
+  },
+  {
+    "id": "bfm-justice",
+    "url": "https://www.bfmtv.com/rss/police-justice/",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Law",
+    "publisher": "BFMTV"
+  },
+  {
+    "id": "bfm-meteo",
+    "url": "https://www.bfmtv.com/rss/meteo/",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Weather",
+    "publisher": "BFMTV"
+  },
+  {
+    "id": "bfm-meteo-canicule",
+    "url": "https://www.bfmtv.com/rss/meteo/canicule/",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Weather",
+    "publisher": "BFMTV"
+  },
+  {
+    "id": "bfm-meteo-intemp",
+    "url": "https://www.bfmtv.com/rss/meteo/intemperies/",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Weather",
+    "publisher": "BFMTV"
+  },
+  {
+    "id": "bfm-meteo-neige",
+    "url": "https://www.bfmtv.com/rss/meteo/neige/",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Weather",
+    "publisher": "BFMTV"
+  },
+  {
+    "id": "bfm-sciences",
+    "url": "https://www.bfmtv.com/rss/sciences/",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Science",
+    "publisher": "BFMTV"
+  },
+  {
+    "id": "buro",
+    "url": "https://www.buro247.ru/rss",
+    "language": "Русский",
+    "lang": "ru",
+    "defaultTopic": "Fashion",
+    "publisher": "BURO."
+  },
+  {
+    "id": "c3korea",
+    "url": "https://www.c3korea.net/rss",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "Architecture",
+    "publisher": "C3"
+  },
+  {
+    "id": "cafebiz",
+    "url": "https://cafebiz.vn/rss/home.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Business",
+    "publisher": "CafeBiz"
+  },
+  {
+    "id": "canaltech",
+    "url": "https://canaltech.com.br/rss/",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "Canaltech"
+  },
+  {
+    "id": "casavogue",
+    "url": "https://casavogue.globo.com/rss/casavogue/",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Design",
+    "publisher": "Casa Vogue"
+  },
+  {
+    "id": "chip-tr",
+    "url": "https://www.chip.com.tr/rss",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "CHIP"
+  },
+  {
+    "id": "chosun-economy",
+    "url": "https://www.chosun.com/arc/outboundfeeds/rss/category/economy/?outputType=xml",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "Economy",
+    "publisher": "조선일보"
+  },
+  {
+    "id": "chosun-national",
+    "url": "https://www.chosun.com/arc/outboundfeeds/rss/category/national/?outputType=xml",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "Law",
+    "publisher": "조선일보"
+  },
+  {
+    "id": "chosun-sports",
+    "url": "https://www.chosun.com/arc/outboundfeeds/rss/category/sports/?outputType=xml",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "Sports",
+    "publisher": "조선일보"
+  },
+  {
+    "id": "cincodias",
+    "url": "https://cincodias.elpais.com/rss/cincodias/portada.xml",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Finance",
+    "publisher": "Cinco Días"
+  },
+  {
+    "id": "cinra",
+    "url": "https://www.cinra.net/feed",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Art",
+    "publisher": "CINRA"
+  },
+  {
+    "id": "clubic",
+    "url": "https://www.clubic.com/feed/rss",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "Clubic"
+  },
+  {
+    "id": "cna-local",
+    "url": "https://feeds.feedburner.com/rsscna/local",
+    "language": "繁體中文",
+    "lang": "zh-TW",
+    "defaultTopic": "Politics",
+    "publisher": "中央社"
+  },
+  {
+    "id": "cnbeta",
+    "url": "https://www.cnbeta.com.tw/backend.php",
+    "language": "简体中文",
+    "lang": "zh-CN",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "cnBeta"
+  },
+  {
+    "id": "cnnturk-ekonomi",
+    "url": "https://www.cnnturk.com/feed/rss/ekonomi/news",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Economy",
+    "publisher": "CNN Türk"
+  },
+  {
+    "id": "cnnturk-spor",
+    "url": "https://www.cnnturk.com/feed/rss/spor/news",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Sports",
+    "publisher": "CNN Türk"
+  },
+  {
+    "id": "cns-china",
+    "url": "https://www.chinanews.com.cn/rss/china.xml",
+    "language": "简体中文",
+    "lang": "zh-CN",
+    "defaultTopic": "Politics",
+    "publisher": "中国新闻网"
+  },
+  {
+    "id": "computerra",
+    "url": "https://www.computerra.ru/feed/",
+    "language": "Русский",
+    "lang": "ru",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "Компьютерра"
+  },
+  {
+    "id": "connaissancedesarts",
+    "url": "https://www.connaissancedesarts.com/feed/",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Art",
+    "publisher": "Connaissance des Arts"
+  },
+  {
+    "id": "corriere-cultura",
+    "url": "https://xml2.corriereobjects.it/rss/cultura.xml",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Culture",
+    "publisher": "Corriere della Sera"
+  },
+  {
+    "id": "corriere-moda",
+    "url": "https://xml2.corriereobjects.it/rss/moda.xml",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Fashion",
+    "publisher": "Corriere della Sera"
+  },
+  {
+    "id": "corriere-motori",
+    "url": "https://xml2.corriereobjects.it/rss/motori.xml",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Automotive",
+    "publisher": "Corriere della Sera"
+  },
+  {
+    "id": "corriere-salute",
+    "url": "https://xml2.corriereobjects.it/rss/salute.xml",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Health",
+    "publisher": "Corriere della Sera"
+  },
+  {
+    "id": "corriere-scienze",
+    "url": "https://xml2.corriereobjects.it/rss/scienze.xml",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Science",
+    "publisher": "Corriere della Sera"
+  },
+  {
+    "id": "corriere-scuola",
+    "url": "https://xml2.corriereobjects.it/rss/scuola.xml",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Education",
+    "publisher": "Corriere della Sera"
+  },
+  {
+    "id": "corriere-viaggi",
+    "url": "https://xml2.corriereobjects.it/rss/viaggi.xml",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Travel",
+    "publisher": "Corriere della Sera"
+  },
+  {
+    "id": "dantri-du-lich",
+    "url": "https://dantri.com.vn/rss/du-lich.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Travel",
+    "publisher": "Dân Trí"
+  },
+  {
+    "id": "dantri-giao-duc",
+    "url": "https://dantri.com.vn/rss/giao-duc.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Education",
+    "publisher": "Dân Trí"
+  },
+  {
+    "id": "dantri-khoahoc",
+    "url": "https://dantri.com.vn/rss/khoa-hoc.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Science",
+    "publisher": "Dân trí"
+  },
+  {
+    "id": "dantri-o-to",
+    "url": "https://dantri.com.vn/rss/o-to-xe-may.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Automotive",
+    "publisher": "Dân Trí"
+  },
+  {
+    "id": "dantri-phapluat",
+    "url": "https://dantri.com.vn/rss/phap-luat.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Law",
+    "publisher": "Dân Trí"
+  },
+  {
+    "id": "dantri-suc-khoe",
+    "url": "https://dantri.com.vn/rss/suc-khoe.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Health",
+    "publisher": "Dân Trí"
+  },
+  {
+    "id": "dantri-the-thao",
+    "url": "https://dantri.com.vn/rss/the-thao.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Sports",
+    "publisher": "Dân Trí"
+  },
+  {
+    "id": "dantri-thoiet",
+    "url": "https://dantri.com.vn/rss/thoi-tiet.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Weather",
+    "publisher": "Dân trí"
+  },
+  {
+    "id": "design-jungle",
+    "url": "https://design.co.kr/feed",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "Design",
+    "publisher": "월간 디자인"
+  },
+  {
+    "id": "detail2",
+    "url": "https://www.detail.de/rss.xml",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Architecture",
+    "publisher": "DETAIL"
+  },
+  {
+    "id": "deutsche-startups",
+    "url": "https://www.deutsche-startups.de/feed/",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Startups",
+    "publisher": "deutsche-startups.de"
+  },
+  {
+    "id": "dissapore",
+    "url": "https://www.dissapore.com/feed/",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Food",
+    "publisher": "Dissapore"
+  },
+  {
+    "id": "domestika2",
+    "url": "https://www.domestika.org/es/blog.rss",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Design",
+    "publisher": "Domestika"
+  },
+  {
+    "id": "donanimhaber",
+    "url": "https://www.donanimhaber.com/rss/tum/",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "Donanımhaber"
+  },
+  {
+    "id": "donga-book",
+    "url": "https://rss.donga.com/book.xml",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "Culture",
+    "publisher": "동아일보"
+  },
+  {
+    "id": "donga-leisure",
+    "url": "https://rss.donga.com/leisure.xml",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "Travel",
+    "publisher": "동아일보"
+  },
+  {
+    "id": "dtf-ru",
+    "url": "https://dtf.ru/rss/all",
+    "language": "Русский",
+    "lang": "ru",
+    "defaultTopic": "Gaming",
+    "publisher": "DTF"
+  },
+  {
+    "id": "dunya-ekonomi",
+    "url": "https://www.dunya.com/rss?dunya",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "International Trade",
+    "publisher": "Dünya"
+  },
+  {
+    "id": "economyup",
+    "url": "https://www.economyup.it/feed/",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Startups",
+    "publisher": "EconomyUp"
+  },
+  {
+    "id": "elle-br",
+    "url": "https://elle.com.br/feed",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Fashion",
+    "publisher": "ELLE Brasil"
+  },
+  {
+    "id": "elle-es",
+    "url": "https://www.elle.com/es/rss/all.xml/",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Fashion",
+    "publisher": "ELLE España"
+  },
+  {
+    "id": "elle-it",
+    "url": "https://www.elle.com/it/rss/all.xml/",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Fashion",
+    "publisher": "ELLE Italia"
+  },
+  {
+    "id": "elle-kr",
+    "url": "https://www.elle.co.kr/rss",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "Fashion",
+    "publisher": "ELLE Korea"
+  },
+  {
+    "id": "elle-vn",
+    "url": "https://www.elle.vn/feed/",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Fashion",
+    "publisher": "ELLE Vietnam"
+  },
+  {
+    "id": "elpais-gente",
+    "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/gente/portada",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Entertainment",
+    "publisher": "El País"
+  },
+  {
+    "id": "elpais-tv",
+    "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/television/portada",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Entertainment",
+    "publisher": "El País"
+  },
+  {
+    "id": "elreferente",
+    "url": "https://elreferente.es/feed/",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Startups",
+    "publisher": "El Referente"
+  },
+  {
+    "id": "ettoday-society",
+    "url": "https://feeds.feedburner.com/ettoday/society",
+    "language": "繁體中文",
+    "lang": "zh-tw",
+    "defaultTopic": "Law",
+    "publisher": "ETtoday"
+  },
+  {
+    "id": "ettoday-sport",
+    "url": "https://feeds.feedburner.com/ettoday/sport",
+    "language": "繁體中文",
+    "lang": "zh-TW",
+    "defaultTopic": "Sports",
+    "publisher": "ETtoday"
+  },
+  {
+    "id": "ettoday-star",
+    "url": "https://feeds.feedburner.com/ettoday/star",
+    "language": "繁體中文",
+    "lang": "zh-TW",
+    "defaultTopic": "Entertainment",
+    "publisher": "ETtoday"
+  },
+  {
+    "id": "everyeye2",
+    "url": "https://www.everyeye.it/feed/feed_news_rss.asp",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Gaming",
+    "publisher": "Everyeye"
+  },
+  {
+    "id": "faz-feuilleton",
+    "url": "https://www.faz.net/rss/aktuell/feuilleton/",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Culture",
+    "publisher": "FAZ"
+  },
+  {
+    "id": "faz-finanzen",
+    "url": "https://www.faz.net/rss/aktuell/finanzen/",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Finance",
+    "publisher": "FAZ"
+  },
+  {
+    "id": "faz-immobilien",
+    "url": "https://www.faz.net/rss/aktuell/wirtschaft/wohnen/",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Real Estate",
+    "publisher": "FAZ"
+  },
+  {
+    "id": "faz-reise",
+    "url": "https://www.faz.net/rss/aktuell/reise/",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Travel",
+    "publisher": "FAZ"
+  },
+  {
+    "id": "faz-wirtschaft",
+    "url": "https://www.faz.net/rss/aktuell/wirtschaft/",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Economy",
+    "publisher": "FAZ"
+  },
+  {
+    "id": "figaro-arts",
+    "url": "https://www.lefigaro.fr/rss/figaro_arts-expositions.xml",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Art",
+    "publisher": "Le Figaro"
+  },
+  {
+    "id": "figaro-cinema",
+    "url": "https://www.lefigaro.fr/rss/figaro_cinema.xml",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Entertainment",
+    "publisher": "Le Figaro"
+  },
+  {
+    "id": "figaro-histoire",
+    "url": "https://www.lefigaro.fr/rss/figaro_histoire.xml",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "History",
+    "publisher": "Le Figaro"
+  },
+  {
+    "id": "figaro-mode",
+    "url": "https://www.lefigaro.fr/rss/figaro_industrie-mode.xml",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Fashion",
+    "publisher": "Le Figaro"
+  },
+  {
+    "id": "focus-it",
+    "url": "https://www.focus.it/rss",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Science",
+    "publisher": "Focus"
+  },
+  {
+    "id": "fotocasa-blog",
+    "url": "https://www.fotocasa.es/fotocasa-life/feed/",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Real Estate",
+    "publisher": "Fotocasa"
+  },
+  {
+    "id": "franceinfo-arts",
+    "url": "https://www.franceinfo.fr/culture/arts-expos.rss",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Art",
+    "publisher": "franceinfo"
+  },
+  {
+    "id": "franceinfo-cinema",
+    "url": "https://www.franceinfo.fr/culture/cinema.rss",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Entertainment",
+    "publisher": "franceinfo"
+  },
+  {
+    "id": "franceinfo-eco",
+    "url": "https://www.francetvinfo.fr/economie.rss",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Economy",
+    "publisher": "franceinfo"
+  },
+  {
+    "id": "franceinfo-meteo2",
+    "url": "https://www.franceinfo.fr/environnement/meteo.rss",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Weather",
+    "publisher": "franceinfo"
+  },
+  {
+    "id": "franceinfo-sante",
+    "url": "https://www.francetvinfo.fr/sante.rss",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Health",
+    "publisher": "franceinfo"
+  },
+  {
+    "id": "franceinfo-sport",
+    "url": "https://www.francetvinfo.fr/sports.rss",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Sports",
+    "publisher": "franceinfo"
+  },
+  {
+    "id": "franceinfo-tech",
+    "url": "https://www.francetvinfo.fr/internet.rss",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "franceinfo"
+  },
+  {
+    "id": "frenchweb",
+    "url": "https://www.frenchweb.fr/feed/",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Startups",
+    "publisher": "FrenchWeb"
+  },
+  {
+    "id": "futura",
+    "url": "https://www.futura-sciences.com/rss/actualites.xml",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Science",
+    "publisher": "Futura"
+  },
+  {
+    "id": "g1-ciencia2",
+    "url": "https://g1.globo.com/rss/g1/ciencia/",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Science",
+    "publisher": "G1"
+  },
+  {
+    "id": "g1-economia",
+    "url": "https://g1.globo.com/rss/g1/economia/",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Economy",
+    "publisher": "G1"
+  },
+  {
+    "id": "g1-empreendedorismo",
+    "url": "https://g1.globo.com/rss/g1/empreendedorismo/",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Startups",
+    "publisher": "G1"
+  },
+  {
+    "id": "g1-inovacao",
+    "url": "https://g1.globo.com/rss/g1/inovacao/",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Startups",
+    "publisher": "G1"
+  },
+  {
+    "id": "g1-meioambiente",
+    "url": "https://g1.globo.com/rss/g1/meio-ambiente/",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Environment",
+    "publisher": "G1"
+  },
+  {
+    "id": "g1-poparte",
+    "url": "https://g1.globo.com/rss/g1/pop-arte/",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Entertainment",
+    "publisher": "G1"
+  },
+  {
+    "id": "g1-saude",
+    "url": "https://g1.globo.com/rss/g1/saude/",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Health",
+    "publisher": "G1"
+  },
+  {
+    "id": "g1-turismo",
+    "url": "https://g1.globo.com/rss/g1/turismo-e-viagem/",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Travel",
+    "publisher": "G1"
+  },
+  {
+    "id": "gamecores",
+    "url": "https://www.gcores.com/rss",
+    "language": "简体中文",
+    "lang": "zh-CN",
+    "defaultTopic": "Gaming",
+    "publisher": "机核"
+  },
+  {
+    "id": "gastronom",
+    "url": "https://www.gastronom.ru/rss",
+    "language": "Русский",
+    "lang": "ru",
+    "defaultTopic": "Food",
+    "publisher": "Гастрономъ"
+  },
+  {
+    "id": "ge-globo",
+    "url": "https://ge.globo.com/rss/ge/",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Sports",
+    "publisher": "ge"
+  },
+  {
+    "id": "gq-kr",
+    "url": "https://www.gqkorea.co.kr/feed",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "Fashion",
+    "publisher": "GQ Korea"
+  },
+  {
+    "id": "gruenderszene",
+    "url": "https://www.businessinsider.de/gruenderszene/feed/",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Startups",
+    "publisher": "Gründerszene"
+  },
+  {
+    "id": "habr-science",
+    "url": "https://habr.com/ru/rss/hubs/popular_science/articles/?fl=ru",
+    "language": "Русский",
+    "lang": "ru",
+    "defaultTopic": "Science",
+    "publisher": "Хабр"
+  },
+  {
+    "id": "hani-economy",
+    "url": "https://www.hani.co.kr/rss/economy/",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "Economy",
+    "publisher": "한겨레"
+  },
+  {
+    "id": "hani-sports",
+    "url": "https://www.hani.co.kr/rss/sports/",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "Sports",
+    "publisher": "한겨레"
+  },
+  {
+    "id": "historia-uol2",
+    "url": "https://aventurasnahistoria.com.br/feed/",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "History",
+    "publisher": "Aventuras na História"
+  },
+  {
+    "id": "hrw-de",
+    "url": "https://www.hrw.org/de/rss.xml",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Human Rights",
+    "publisher": "Human Rights Watch"
+  },
+  {
+    "id": "hrw-es",
+    "url": "https://www.hrw.org/es/rss.xml",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Human Rights",
+    "publisher": "Human Rights Watch"
+  },
+  {
+    "id": "hrw-fr",
+    "url": "https://www.hrw.org/fr/rss.xml",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Human Rights",
+    "publisher": "Human Rights Watch"
+  },
+  {
+    "id": "hrw-it",
+    "url": "https://www.hrw.org/it/rss.xml",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Human Rights",
+    "publisher": "Human Rights Watch"
+  },
+  {
+    "id": "hrw-jp",
+    "url": "https://www.hrw.org/ja/rss.xml",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Human Rights",
+    "publisher": "ヒューマン・ライツ・ウォッチ"
+  },
+  {
+    "id": "hrw-ko",
+    "url": "https://www.hrw.org/ko/rss.xml",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "Human Rights",
+    "publisher": "Human Rights Watch"
+  },
+  {
+    "id": "hrw-pt",
+    "url": "https://www.hrw.org/pt/rss.xml",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Human Rights",
+    "publisher": "Human Rights Watch"
+  },
+  {
+    "id": "hrw-ru",
+    "url": "https://www.hrw.org/ru/rss.xml",
+    "language": "Русский",
+    "lang": "ru",
+    "defaultTopic": "Human Rights",
+    "publisher": "Human Rights Watch"
+  },
+  {
+    "id": "hrw-tr",
+    "url": "https://www.hrw.org/tr/rss.xml",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Human Rights",
+    "publisher": "Human Rights Watch"
+  },
+  {
+    "id": "hrw-tw",
+    "url": "https://www.hrw.org/zh-hant/rss.xml",
+    "language": "繁體中文",
+    "lang": "zh-tw",
+    "defaultTopic": "Human Rights",
+    "publisher": "Human Rights Watch"
+  },
+  {
+    "id": "hrw-vi",
+    "url": "https://www.hrw.org/vi/rss.xml",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Human Rights",
+    "publisher": "Human Rights Watch"
+  },
+  {
+    "id": "hrw-zh",
+    "url": "https://www.hrw.org/zh-hans/rss.xml",
+    "language": "简体中文",
+    "lang": "zh-cn",
+    "defaultTopic": "Human Rights",
+    "publisher": "Human Rights Watch"
+  },
+  {
+    "id": "huffpost-meteo",
+    "url": "https://www.huffingtonpost.fr/meteo/rss_headline.xml",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Weather",
+    "publisher": "HuffPost"
+  },
+  {
+    "id": "igromania",
+    "url": "https://www.igromania.ru/rss/news.xml",
+    "language": "Русский",
+    "lang": "ru",
+    "defaultTopic": "Gaming",
+    "publisher": "Игромания"
+  },
+  {
+    "id": "iklimhaber",
+    "url": "https://www.iklimhaber.org/feed/",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Environment",
+    "publisher": "İklim Haber"
+  },
+  {
+    "id": "ilsole-casa",
+    "url": "https://www.ilsole24ore.com/rss/casa.xml",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Real Estate",
+    "publisher": "Il Sole 24 Ore"
+  },
+  {
+    "id": "ilsole-economia",
+    "url": "https://www.ilsole24ore.com/rss/economia.xml",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Economy",
+    "publisher": "Il Sole 24 Ore"
+  },
+  {
+    "id": "ilsole-finanza",
+    "url": "https://www.ilsole24ore.com/rss/finanza.xml",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Finance",
+    "publisher": "Il Sole 24 Ore"
+  },
+  {
+    "id": "internimagazine",
+    "url": "https://www.internimagazine.it/feed/",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Design",
+    "publisher": "Interni"
+  },
+  {
+    "id": "itmedia-biz",
+    "url": "https://rss.itmedia.co.jp/rss/2.0/business.xml",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Business",
+    "publisher": "ITmedia"
+  },
+  {
+    "id": "itmedia-mobile",
+    "url": "https://rss.itmedia.co.jp/rss/2.0/mobile.xml",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "ITmedia"
+  },
+  {
+    "id": "itmedia-pcuser",
+    "url": "https://rss.itmedia.co.jp/rss/2.0/pcuser.xml",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "ITmedia"
+  },
+  {
+    "id": "itworld-kr",
+    "url": "https://www.itworld.co.kr/rss",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "ITWorld Korea"
+  },
+  {
+    "id": "ixbt",
+    "url": "https://www.ixbt.com/export/news.rss",
+    "language": "Русский",
+    "lang": "ru",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "iXBT"
+  },
+  {
+    "id": "jetro2",
+    "url": "https://www.jetro.go.jp/rss/biznews.xml",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "International Trade",
+    "publisher": "JETRO"
+  },
+  {
+    "id": "jma3",
+    "url": "https://www.data.jma.go.jp/developer/xml/feed/regular.xml",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Weather",
+    "publisher": "気象庁"
+  },
+  {
+    "id": "konbini",
+    "url": "https://www.konbini.com/fr/feed/",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Culture",
+    "publisher": "Konbini"
+  },
+  {
+    "id": "lavanguardia-ciencia",
+    "url": "https://www.lavanguardia.com/rss/ciencia.xml",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Science",
+    "publisher": "La Vanguardia"
+  },
+  {
+    "id": "lavanguardia-cultura",
+    "url": "https://www.lavanguardia.com/rss/cultura.xml",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Art",
+    "publisher": "La Vanguardia"
+  },
+  {
+    "id": "lemonde-arts",
+    "url": "https://www.lemonde.fr/arts/rss_full.xml",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Art",
+    "publisher": "Le Monde"
+  },
+  {
+    "id": "lemonde-espace",
+    "url": "https://www.lemonde.fr/espace/rss_full.xml",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Space",
+    "publisher": "Le Monde"
+  },
+  {
+    "id": "lemonde-jeux",
+    "url": "https://www.lemonde.fr/jeux-video/rss_full.xml",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Gaming",
+    "publisher": "Le Monde"
+  },
+  {
+    "id": "lemonde-justice2",
+    "url": "https://www.lemonde.fr/police/rss_full.xml",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Law",
+    "publisher": "Le Monde"
+  },
+  {
+    "id": "lemonde-tele",
+    "url": "https://www.lemonde.fr/televisions-radio/rss_full.xml",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Entertainment",
+    "publisher": "Le Monde"
+  },
+  {
+    "id": "lenta-culture3",
+    "url": "https://lenta.ru/rss/news/culture",
+    "language": "Русский",
+    "lang": "ru",
+    "defaultTopic": "Culture",
+    "publisher": "Lenta.ru"
+  },
+  {
+    "id": "log",
+    "url": "https://www.log.com.tr/feed/",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "LOG"
+  },
+  {
+    "id": "ltn-local",
+    "url": "https://news.ltn.com.tw/rss/local.xml",
+    "language": "繁體中文",
+    "lang": "zh-TW",
+    "defaultTopic": "Politics",
+    "publisher": "自由時報"
+  },
+  {
+    "id": "ltn-opinion",
+    "url": "https://news.ltn.com.tw/rss/opinion.xml",
+    "language": "繁體中文",
+    "lang": "zh-TW",
+    "defaultTopic": "Politics",
+    "publisher": "自由時報"
+  },
+  {
+    "id": "maddyness",
+    "url": "https://www.maddyness.com/feed/",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Startups",
+    "publisher": "Maddyness"
+  },
+  {
+    "id": "memo-ru",
+    "url": "https://memohrc.org/ru/rss.xml",
+    "language": "Русский",
+    "lang": "ru",
+    "defaultTopic": "Human Rights",
+    "publisher": "Мемориал"
+  },
+  {
+    "id": "microsiervos",
+    "url": "https://www.microsiervos.com/index.xml",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Science",
+    "publisher": "Microsiervos"
+  },
+  {
+    "id": "mk-economy",
+    "url": "https://www.mk.co.kr/rss/30100041/",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "Economy",
+    "publisher": "매일경제"
+  },
+  {
+    "id": "monopol",
+    "url": "https://www.monopol-magazin.de/rss.xml",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Art",
+    "publisher": "Monopol"
+  },
+  {
+    "id": "motorgraph",
+    "url": "https://www.motorgraph.com/rss/allArticle.xml",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "Automotive",
+    "publisher": "모터그래프"
+  },
+  {
+    "id": "multiplayer2",
+    "url": "https://multiplayer.it/feed/rss/homepage/",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Gaming",
+    "publisher": "Multiplayer.it"
+  },
+  {
+    "id": "nyt-cn",
+    "url": "https://cn.nytimes.com/rss/",
+    "language": "简体中文",
+    "lang": "zh-CN",
+    "defaultTopic": "Politics",
+    "publisher": "纽约时报中文网"
+  },
+  {
+    "id": "olhardigital",
+    "url": "https://olhardigital.com.br/feed/",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "Olhar Digital"
+  },
+  {
+    "id": "oschina",
+    "url": "https://www.oschina.net/news/rss",
+    "language": "简体中文",
+    "lang": "zh-CN",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "开源中国"
+  },
+  {
+    "id": "ovdinfo",
+    "url": "https://ovdinfo.org/rss.xml",
+    "language": "Русский",
+    "lang": "ru",
+    "defaultTopic": "Human Rights",
+    "publisher": "ОВД-Инфо"
+  },
+  {
+    "id": "oyungezer",
+    "url": "https://oyungezer.com.tr/rss",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Gaming",
+    "publisher": "Oyungezer"
+  },
+  {
+    "id": "pcgames2",
+    "url": "https://www.pcgames.de/feed.cfm?menu_alias=home",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Gaming",
+    "publisher": "PC Games"
+  },
+  {
+    "id": "people-ip",
+    "url": "http://www.people.com.cn/rss/ip.xml",
+    "language": "简体中文",
+    "lang": "zh-CN",
+    "defaultTopic": "Law",
+    "publisher": "人民网"
+  },
+  {
+    "id": "pts-tw",
+    "url": "https://news.pts.org.tw/xml/newsfeed.xml",
+    "language": "繁體中文",
+    "lang": "zh-TW",
+    "defaultTopic": "Politics",
+    "publisher": "公視新聞網"
+  },
+  {
+    "id": "qbitai",
+    "url": "https://www.qbitai.com/feed",
+    "language": "简体中文",
+    "lang": "zh-CN",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "量子位"
+  },
+  {
+    "id": "raumfahrer",
+    "url": "https://www.raumfahrer.net/feed/",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Space",
+    "publisher": "Raumfahrer.net"
+  },
+  {
+    "id": "rb-ru",
+    "url": "https://rb.ru/feeds/news/",
+    "language": "Русский",
+    "lang": "ru",
+    "defaultTopic": "Startups",
+    "publisher": "Rusbase"
+  },
+  {
+    "id": "repubblica-cultura",
+    "url": "https://www.repubblica.it/rss/cultura/rss2.0.xml",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Culture",
+    "publisher": "la Repubblica"
+  },
+  {
+    "id": "repubblica-scuola",
+    "url": "https://www.repubblica.it/rss/scuola_e_universita/rss2.0.xml",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Education",
+    "publisher": "la Repubblica"
+  },
+  {
+    "id": "repubblica-solidarieta",
+    "url": "https://www.repubblica.it/rss/solidarieta/rss2.0.xml",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Human Rights",
+    "publisher": "la Repubblica"
+  },
+  {
+    "id": "rfi-vi-eco",
+    "url": "https://www.rfi.fr/vi/kinh-t%E1%BA%BF/rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Economy",
+    "publisher": "RFI Tiếng Việt"
+  },
+  {
+    "id": "ria-realty",
+    "url": "https://realty.ria.ru/export/rss2/index.xml",
+    "language": "Русский",
+    "lang": "ru",
+    "defaultTopic": "Real Estate",
+    "publisher": "РИА Недвижимость"
+  },
+  {
+    "id": "shinkenchiku",
+    "url": "https://www.japan-architect.co.jp/feed/",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Architecture",
+    "publisher": "新建築"
+  },
+  {
+    "id": "sina-tech",
+    "url": "https://rss.sina.com.cn/tech/rollnews.xml",
+    "language": "简体中文",
+    "lang": "zh-CN",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "新浪科技"
+  },
+  {
+    "id": "sozcu-ekonomi",
+    "url": "https://www.sozcu.com.tr/feeds-rss-category-ekonomi",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Economy",
+    "publisher": "Sözcü"
+  },
+  {
+    "id": "sozcu-spor",
+    "url": "https://www.sozcu.com.tr/feeds-rss-category-spor",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Sports",
+    "publisher": "Sözcü"
+  },
+  {
+    "id": "spiegel-geschichte",
+    "url": "https://www.spiegel.de/geschichte/index.rss",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "History",
+    "publisher": "DER SPIEGEL"
+  },
+  {
+    "id": "spiegel-karriere",
+    "url": "https://www.spiegel.de/karriere/index.rss",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Education",
+    "publisher": "DER SPIEGEL"
+  },
+  {
+    "id": "sportschau",
+    "url": "https://www.sportschau.de/index~rss2.xml",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Sports",
+    "publisher": "Sportschau"
+  },
+  {
+    "id": "stopgame",
+    "url": "https://stopgame.ru/rss/rss_news.xml",
+    "language": "Русский",
+    "lang": "ru",
+    "defaultTopic": "Gaming",
+    "publisher": "StopGame"
+  },
+  {
+    "id": "studenti",
+    "url": "https://www.studenti.it/feed",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Education",
+    "publisher": "Studenti.it"
+  },
+  {
+    "id": "super-historia",
+    "url": "https://super.abril.com.br/historia/feed/",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "History",
+    "publisher": "Superinteressante"
+  },
+  {
+    "id": "superinteressante",
+    "url": "https://super.abril.com.br/feed/",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Science",
+    "publisher": "Superinteressante"
+  },
+  {
+    "id": "tagesschau-finanzen",
+    "url": "https://www.tagesschau.de/wirtschaft/finanzen/index~rss2.xml",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Finance",
+    "publisher": "tagesschau"
+  },
+  {
+    "id": "tagesschau-forschung",
+    "url": "https://www.tagesschau.de/wissen/forschung/index~rss2.xml",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Science",
+    "publisher": "tagesschau"
+  },
+  {
+    "id": "tagesschau-gesundheit",
+    "url": "https://www.tagesschau.de/wissen/gesundheit/index~rss2.xml",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Health",
+    "publisher": "tagesschau"
+  },
+  {
+    "id": "tagesschau-klima",
+    "url": "https://www.tagesschau.de/wissen/klima/index~rss2.xml",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Environment",
+    "publisher": "tagesschau"
+  },
+  {
+    "id": "tagesschau-konjunktur",
+    "url": "https://www.tagesschau.de/wirtschaft/konjunktur/index~rss2.xml",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Economy",
+    "publisher": "tagesschau"
+  },
+  {
+    "id": "tagesschau-unternehmen",
+    "url": "https://www.tagesschau.de/wirtschaft/unternehmen/index~rss2.xml",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Business",
+    "publisher": "tagesschau"
+  },
+  {
+    "id": "tagesschau-weltwirtschaft",
+    "url": "https://www.tagesschau.de/wirtschaft/weltwirtschaft/index~rss2.xml",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "International Trade",
+    "publisher": "tagesschau"
+  },
+  {
+    "id": "tagesschau-wetter",
+    "url": "https://www.tagesschau.de/wetter/index~rss2.xml",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Weather",
+    "publisher": "tagesschau"
+  },
+  {
+    "id": "tapchikientruc",
+    "url": "https://www.tapchikientruc.com.vn/feed/",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Architecture",
+    "publisher": "Tạp chí Kiến trúc"
+  },
+  {
+    "id": "tech-udn",
+    "url": "https://tech.udn.com/tech/rssfeed/",
+    "language": "繁體中文",
+    "lang": "zh-TW",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "udn科技玩家"
+  },
+  {
+    "id": "thanhnien-doanhnghiep",
+    "url": "https://thanhnien.vn/rss/kinh-te/doanh-nghiep.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Business",
+    "publisher": "Thanh Niên"
+  },
+  {
+    "id": "thanhnien-doisong",
+    "url": "https://thanhnien.vn/rss/doi-song.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Culture",
+    "publisher": "Thanh Niên"
+  },
+  {
+    "id": "thanhnien-khaocuu",
+    "url": "https://thanhnien.vn/rss/van-hoa/khao-cuu.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "History",
+    "publisher": "Thanh Niên"
+  },
+  {
+    "id": "thanhnien-kinhte-xanh",
+    "url": "https://thanhnien.vn/rss/kinh-te/kinh-te-xanh.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Environment",
+    "publisher": "Thanh Niên"
+  },
+  {
+    "id": "thanhnien-lamdep",
+    "url": "https://thanhnien.vn/rss/suc-khoe/lam-dep.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Fashion",
+    "publisher": "Thanh Niên"
+  },
+  {
+    "id": "thanhnien-thegioimang",
+    "url": "https://thanhnien.vn/rss/gioi-tre/the-gioi-mang.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "Thanh Niên"
+  },
+  {
+    "id": "tomshw-it",
+    "url": "https://www.tomshw.it/feed/",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "Tom's Hardware Italia"
+  },
+  {
+    "id": "traveler-es",
+    "url": "https://www.traveler.es/feed/rss",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Travel",
+    "publisher": "Traveler"
+  },
+  {
+    "id": "trthaber-ekonomi",
+    "url": "https://www.trthaber.com/ekonomi_articles.rss",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Economy",
+    "publisher": "TRT Haber"
+  },
+  {
+    "id": "trthaber-kultur",
+    "url": "https://www.trthaber.com/kultur_sanat_articles.rss",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Culture",
+    "publisher": "TRT Haber"
+  },
+  {
+    "id": "trthaber-spor",
+    "url": "https://www.trthaber.com/spor_articles.rss",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Sports",
+    "publisher": "TRT Haber"
+  },
+  {
+    "id": "trthaber-yasam",
+    "url": "https://www.trthaber.com/yasam_articles.rss",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Culture",
+    "publisher": "TRT Haber"
+  },
+  {
+    "id": "tuoitre-giaitri",
+    "url": "https://tuoitre.vn/rss/giai-tri.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Entertainment",
+    "publisher": "Tuổi Trẻ"
+  },
+  {
+    "id": "tuoitre-moitruong",
+    "url": "https://tuoitre.vn/rss/moi-truong.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Environment",
+    "publisher": "Tuổi Trẻ"
+  },
+  {
+    "id": "tw-game2",
+    "url": "https://gnn.gamer.com.tw/rss.xml",
+    "language": "繁體中文",
+    "lang": "zh-TW",
+    "defaultTopic": "Gaming",
+    "publisher": "巴哈姆特"
+  },
+  {
+    "id": "tw-science3",
+    "url": "https://case.ntu.edu.tw/blog/?feed=rss2",
+    "language": "繁體中文",
+    "lang": "zh-TW",
+    "defaultTopic": "Science",
+    "publisher": "CASE報科學"
+  },
+  {
+    "id": "uchitel",
+    "url": "https://ug.ru/feed/",
+    "language": "Русский",
+    "lang": "ru",
+    "defaultTopic": "Education",
+    "publisher": "Учительская газета"
+  },
+  {
+    "id": "utopia",
+    "url": "https://utopia.de/feed/",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Environment",
+    "publisher": "Utopia"
+  },
+  {
+    "id": "vc-ru",
+    "url": "https://vc.ru/rss/all",
+    "language": "Русский",
+    "lang": "ru",
+    "defaultTopic": "Startups",
+    "publisher": "vc.ru"
+  },
+  {
+    "id": "vietnamnet-bds",
+    "url": "https://vietnamnet.vn/rss/bat-dong-san.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Real Estate",
+    "publisher": "VietNamNet"
+  },
+  {
+    "id": "vietnamnet-dulich",
+    "url": "https://vietnamnet.vn/rss/du-lich.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Travel",
+    "publisher": "VietNamNet"
+  },
+  {
+    "id": "vietnamnet-giaitri",
+    "url": "https://vietnamnet.vn/rss/giai-tri.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Entertainment",
+    "publisher": "VietNamNet"
+  },
+  {
+    "id": "vietnamnet-giaoduc",
+    "url": "https://vietnamnet.vn/rss/giao-duc.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Education",
+    "publisher": "VietNamNet"
+  },
+  {
+    "id": "vietnamnet-kinhdoanh",
+    "url": "https://vietnamnet.vn/rss/kinh-doanh.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Business",
+    "publisher": "VietNamNet"
+  },
+  {
+    "id": "vietnamnet-oto",
+    "url": "https://vietnamnet.vn/rss/oto-xe-may.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Automotive",
+    "publisher": "VietNamNet"
+  },
+  {
+    "id": "vietnamnet-phapluat",
+    "url": "https://vietnamnet.vn/rss/phap-luat.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Law",
+    "publisher": "VietNamNet"
+  },
+  {
+    "id": "vietnamnet-suckhoe",
+    "url": "https://vietnamnet.vn/rss/suc-khoe.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Health",
+    "publisher": "VietNamNet"
+  },
+  {
+    "id": "vietnamnet-thethao",
+    "url": "https://vietnamnet.vn/rss/the-thao.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Sports",
+    "publisher": "VietNamNet"
+  },
+  {
+    "id": "vietnamplus-dulich",
+    "url": "https://www.vietnamplus.vn/rss/dulich.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Travel",
+    "publisher": "VietnamPlus"
+  },
+  {
+    "id": "vietnamplus-khoahoc",
+    "url": "https://www.vietnamplus.vn/rss/khoahoc.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Science",
+    "publisher": "VietnamPlus"
+  },
+  {
+    "id": "vietnamplus-kinhte",
+    "url": "https://www.vietnamplus.vn/rss/kinhte.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Economy",
+    "publisher": "VietnamPlus"
+  },
+  {
+    "id": "vietnamplus-moitruong",
+    "url": "https://www.vietnamplus.vn/rss/moitruong.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Environment",
+    "publisher": "VietnamPlus"
+  },
+  {
+    "id": "vietnamplus-thethao",
+    "url": "https://www.vietnamplus.vn/rss/thethao.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Sports",
+    "publisher": "VietnamPlus"
+  },
+  {
+    "id": "vietnamplus-vanhoa",
+    "url": "https://www.vietnamplus.vn/rss/vanhoa.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Culture",
+    "publisher": "VietnamPlus"
+  },
+  {
+    "id": "vietnamplus-xahoi",
+    "url": "https://www.vietnamplus.vn/rss/xahoi.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Law",
+    "publisher": "VietnamPlus"
+  },
+  {
+    "id": "vnexpress-khoahoc3",
+    "url": "https://vnexpress.net/rss/khoa-hoc-cong-nghe.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Science",
+    "publisher": "VnExpress"
+  },
+  {
+    "id": "vogue-br",
+    "url": "https://vogue.globo.com/rss/vogue/",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Fashion",
+    "publisher": "Vogue Brasil"
+  },
+  {
+    "id": "vogue-de",
+    "url": "https://www.vogue.de/feed/rss",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Fashion",
+    "publisher": "Vogue Germany"
+  },
+  {
+    "id": "vogue-es",
+    "url": "https://www.vogue.es/feed/rss",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Fashion",
+    "publisher": "Vogue España"
+  },
+  {
+    "id": "vogue-it",
+    "url": "https://www.vogue.it/feed/rss",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Fashion",
+    "publisher": "Vogue Italia"
+  },
+  {
+    "id": "vogue-kr",
+    "url": "https://www.vogue.co.kr/feed",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "Fashion",
+    "publisher": "Vogue Korea"
+  },
+  {
+    "id": "watch-av",
+    "url": "https://av.watch.impress.co.jp/data/rss/1.0/avw/feed.rdf",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "AV Watch"
+  },
+  {
+    "id": "watch-cloud",
+    "url": "https://cloud.watch.impress.co.jp/data/rss/1.0/clw/feed.rdf",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "クラウド Watch"
+  },
+  {
+    "id": "watch-forest",
+    "url": "https://forest.watch.impress.co.jp/data/rss/1.0/wf/feed.rdf",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "窓の杜"
+  },
+  {
+    "id": "watch-internet",
+    "url": "https://internet.watch.impress.co.jp/data/rss/1.0/iw/feed.rdf",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "INTERNET Watch"
+  },
+  {
+    "id": "watch-kaden",
+    "url": "https://kaden.watch.impress.co.jp/data/rss/1.0/kdw/feed.rdf",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "家電 Watch"
+  },
+  {
+    "id": "watch-kt",
+    "url": "https://k-tai.watch.impress.co.jp/data/rss/1.0/ktw/feed.rdf",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "ケータイ Watch"
+  },
+  {
+    "id": "watch-pc",
+    "url": "https://pc.watch.impress.co.jp/data/rss/1.0/pcw/feed.rdf",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "PC Watch"
+  },
+  {
+    "id": "webtekno",
+    "url": "https://www.webtekno.com/rss.xml",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "Webtekno"
+  },
+  {
+    "id": "welt-finanzen",
+    "url": "https://www.welt.de/feeds/section/finanzen.rss",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Finance",
+    "publisher": "WELT"
+  },
+  {
+    "id": "welt-geschichte",
+    "url": "https://www.welt.de/feeds/section/geschichte.rss",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "History",
+    "publisher": "WELT"
+  },
+  {
+    "id": "welt-reise",
+    "url": "https://www.welt.de/feeds/section/reise.rss",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Travel",
+    "publisher": "WELT"
+  },
+  {
+    "id": "welt-wirtschaft",
+    "url": "https://www.welt.de/feeds/section/wirtschaft.rss",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Economy",
+    "publisher": "WELT"
+  },
+  {
+    "id": "welt-wissenschaft",
+    "url": "https://www.welt.de/feeds/section/wissenschaft.rss",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Science",
+    "publisher": "WELT"
+  },
+  {
+    "id": "wetter-com2",
+    "url": "https://www.wetter.com/wetter_rss/wetter.xml",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Weather",
+    "publisher": "wetter.com"
+  },
+  {
+    "id": "wired-jp",
+    "url": "https://wired.jp/rssfeeder/",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "WIRED.jp"
+  },
+  {
+    "id": "yahoo-jp-biz",
+    "url": "https://news.yahoo.co.jp/rss/topics/business.xml",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Business",
+    "publisher": "Yahoo!ニュース"
+  },
+  {
+    "id": "yahoo-jp-ent",
+    "url": "https://news.yahoo.co.jp/rss/topics/entertainment.xml",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Entertainment",
+    "publisher": "Yahoo!ニュース"
+  },
+  {
+    "id": "yahoo-jp-it",
+    "url": "https://news.yahoo.co.jp/rss/topics/it.xml",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "Yahoo!ニュース"
+  },
+  {
+    "id": "yahoo-jp-local",
+    "url": "https://news.yahoo.co.jp/rss/categories/domestic.xml",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Law",
+    "publisher": "Yahoo!ニュース"
+  },
+  {
+    "id": "yahoo-jp-sci",
+    "url": "https://news.yahoo.co.jp/rss/topics/science.xml",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Science",
+    "publisher": "Yahoo!ニュース"
+  },
+  {
+    "id": "yahoo-jp-sports",
+    "url": "https://news.yahoo.co.jp/rss/topics/sports.xml",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Sports",
+    "publisher": "Yahoo!ニュース"
+  },
+  {
+    "id": "yesilgazete",
+    "url": "https://yesilgazete.org/feed/",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Environment",
+    "publisher": "Yeşil Gazete"
+  },
+  {
+    "id": "yonhap-economy",
+    "url": "https://www.yonhapnewstv.co.kr/category/news/economy/feed/",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "Economy",
+    "publisher": "연합뉴스TV"
+  },
+  {
+    "id": "yonhap-weather",
+    "url": "https://www.yonhapnewstv.co.kr/category/news/weather/feed/",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "Weather",
+    "publisher": "연합뉴스TV"
+  },
+  {
+    "id": "yystv",
+    "url": "https://www.yystv.cn/rss/feed",
+    "language": "简体中文",
+    "lang": "zh-CN",
+    "defaultTopic": "Gaming",
+    "publisher": "游研社"
+  },
+  {
+    "id": "zeit-campus",
+    "url": "https://newsfeed.zeit.de/campus/index",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Education",
+    "publisher": "ZEIT ONLINE"
+  },
+  {
+    "id": "zeit-wirtschaft",
+    "url": "https://newsfeed.zeit.de/wirtschaft/index",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Economy",
+    "publisher": "ZEIT ONLINE"
+  },
+  {
+    "id": "zr-ru",
+    "url": "https://www.zr.ru/rss-yandex/",
+    "language": "Русский",
+    "lang": "ru",
+    "defaultTopic": "Automotive",
+    "publisher": "За рулем"
+  },
+  {
+    "id": "cwa-36_01",
+    "url": "https://www.cwa.gov.tw/rss/forecast/36_01.xml",
+    "language": "繁體中文",
+    "lang": "zh-Hant",
+    "defaultTopic": "Weather",
+    "publisher": "中央氣象署"
+  },
+  {
+    "id": "cwa-36_02",
+    "url": "https://www.cwa.gov.tw/rss/forecast/36_02.xml",
+    "language": "繁體中文",
+    "lang": "zh-Hant",
+    "defaultTopic": "Weather",
+    "publisher": "中央氣象署"
+  },
+  {
+    "id": "cwa-36_03",
+    "url": "https://www.cwa.gov.tw/rss/forecast/36_03.xml",
+    "language": "繁體中文",
+    "lang": "zh-Hant",
+    "defaultTopic": "Weather",
+    "publisher": "中央氣象署"
+  },
+  {
+    "id": "cwa-36_04",
+    "url": "https://www.cwa.gov.tw/rss/forecast/36_04.xml",
+    "language": "繁體中文",
+    "lang": "zh-Hant",
+    "defaultTopic": "Weather",
+    "publisher": "中央氣象署"
+  },
+  {
+    "id": "cwa-36_05",
+    "url": "https://www.cwa.gov.tw/rss/forecast/36_05.xml",
+    "language": "繁體中文",
+    "lang": "zh-Hant",
+    "defaultTopic": "Weather",
+    "publisher": "中央氣象署"
+  },
+  {
+    "id": "cwa-36_06",
+    "url": "https://www.cwa.gov.tw/rss/forecast/36_06.xml",
+    "language": "繁體中文",
+    "lang": "zh-Hant",
+    "defaultTopic": "Weather",
+    "publisher": "中央氣象署"
+  },
+  {
+    "id": "cwa-36_07",
+    "url": "https://www.cwa.gov.tw/rss/forecast/36_07.xml",
+    "language": "繁體中文",
+    "lang": "zh-Hant",
+    "defaultTopic": "Weather",
+    "publisher": "中央氣象署"
+  },
+  {
+    "id": "cwa-36_08",
+    "url": "https://www.cwa.gov.tw/rss/forecast/36_08.xml",
+    "language": "繁體中文",
+    "lang": "zh-Hant",
+    "defaultTopic": "Weather",
+    "publisher": "中央氣象署"
+  },
+  {
+    "id": "cwa-36_09",
+    "url": "https://www.cwa.gov.tw/rss/forecast/36_09.xml",
+    "language": "繁體中文",
+    "lang": "zh-Hant",
+    "defaultTopic": "Weather",
+    "publisher": "中央氣象署"
+  },
+  {
+    "id": "cwa-36_10",
+    "url": "https://www.cwa.gov.tw/rss/forecast/36_10.xml",
+    "language": "繁體中文",
+    "lang": "zh-Hant",
+    "defaultTopic": "Weather",
+    "publisher": "中央氣象署"
+  },
+  {
+    "id": "cwa-36_11",
+    "url": "https://www.cwa.gov.tw/rss/forecast/36_11.xml",
+    "language": "繁體中文",
+    "lang": "zh-Hant",
+    "defaultTopic": "Weather",
+    "publisher": "中央氣象署"
+  },
+  {
+    "id": "cwa-36_12",
+    "url": "https://www.cwa.gov.tw/rss/forecast/36_12.xml",
+    "language": "繁體中文",
+    "lang": "zh-Hant",
+    "defaultTopic": "Weather",
+    "publisher": "中央氣象署"
+  },
+  {
+    "id": "cwa-36_13",
+    "url": "https://www.cwa.gov.tw/rss/forecast/36_13.xml",
+    "language": "繁體中文",
+    "lang": "zh-Hant",
+    "defaultTopic": "Weather",
+    "publisher": "中央氣象署"
+  },
+  {
+    "id": "cwa-36_14",
+    "url": "https://www.cwa.gov.tw/rss/forecast/36_14.xml",
+    "language": "繁體中文",
+    "lang": "zh-Hant",
+    "defaultTopic": "Weather",
+    "publisher": "中央氣象署"
+  },
+  {
+    "id": "cwa-36_15",
+    "url": "https://www.cwa.gov.tw/rss/forecast/36_15.xml",
+    "language": "繁體中文",
+    "lang": "zh-Hant",
+    "defaultTopic": "Weather",
+    "publisher": "中央氣象署"
+  },
+  {
+    "id": "cwa-36_16",
+    "url": "https://www.cwa.gov.tw/rss/forecast/36_16.xml",
+    "language": "繁體中文",
+    "lang": "zh-Hant",
+    "defaultTopic": "Weather",
+    "publisher": "中央氣象署"
+  },
+  {
+    "id": "cwa-36_17",
+    "url": "https://www.cwa.gov.tw/rss/forecast/36_17.xml",
+    "language": "繁體中文",
+    "lang": "zh-Hant",
+    "defaultTopic": "Weather",
+    "publisher": "中央氣象署"
+  },
+  {
+    "id": "cwa-36_18",
+    "url": "https://www.cwa.gov.tw/rss/forecast/36_18.xml",
+    "language": "繁體中文",
+    "lang": "zh-Hant",
+    "defaultTopic": "Weather",
+    "publisher": "中央氣象署"
+  },
+  {
+    "id": "cwa-36_19",
+    "url": "https://www.cwa.gov.tw/rss/forecast/36_19.xml",
+    "language": "繁體中文",
+    "lang": "zh-Hant",
+    "defaultTopic": "Weather",
+    "publisher": "中央氣象署"
+  },
+  {
+    "id": "cwa-36_20",
+    "url": "https://www.cwa.gov.tw/rss/forecast/36_20.xml",
+    "language": "繁體中文",
+    "lang": "zh-Hant",
+    "defaultTopic": "Weather",
+    "publisher": "中央氣象署"
+  },
+  {
+    "id": "cwa-36_21",
+    "url": "https://www.cwa.gov.tw/rss/forecast/36_21.xml",
+    "language": "繁體中文",
+    "lang": "zh-Hant",
+    "defaultTopic": "Weather",
+    "publisher": "中央氣象署"
+  },
+  {
+    "id": "cwa-36_22",
+    "url": "https://www.cwa.gov.tw/rss/forecast/36_22.xml",
+    "language": "繁體中文",
+    "lang": "zh-Hant",
+    "defaultTopic": "Weather",
+    "publisher": "中央氣象署"
+  },
+  {
+    "id": "cwa-warning",
+    "url": "https://www.cwa.gov.tw/rss/Data/cwa_warning.xml",
+    "language": "繁體中文",
+    "lang": "zh-Hant",
+    "defaultTopic": "Weather",
+    "publisher": "中央氣象署"
+  },
+  {
+    "id": "hko-forecast",
+    "url": "https://rss.weather.gov.hk/rss/LocalWeatherForecast_uc.xml",
+    "language": "繁體中文",
+    "lang": "zh-Hant",
+    "defaultTopic": "Weather",
+    "publisher": "香港天文台"
+  },
+  {
+    "id": "hko-9day",
+    "url": "https://rss.weather.gov.hk/rss/SeveralDaysWeatherForecast_uc.xml",
+    "language": "繁體中文",
+    "lang": "zh-Hant",
+    "defaultTopic": "Weather",
+    "publisher": "香港天文台"
+  },
+  {
+    "id": "rthk-finance",
+    "url": "https://rthk.hk/rthk/news/rss/c_expressnews_cfinance.xml",
+    "language": "繁體中文",
+    "lang": "zh-Hant",
+    "defaultTopic": "Economy",
+    "publisher": "香港電台"
+  },
+  {
+    "id": "govhk-school",
+    "url": "https://www.news.gov.hk/tc/categories/school_work/html/articlelist.rss.xml",
+    "language": "繁體中文",
+    "lang": "zh-Hant",
+    "defaultTopic": "Education",
+    "publisher": "香港政府新聞網"
+  },
+  {
+    "id": "govhk-env",
+    "url": "https://www.news.gov.hk/tc/categories/environment/html/articlelist.rss.xml",
+    "language": "繁體中文",
+    "lang": "zh-Hant",
+    "defaultTopic": "Environment",
+    "publisher": "香港政府新聞網"
+  },
+  {
+    "id": "ettoday-fashion",
+    "url": "https://feeds.feedburner.com/ettoday/fashion",
+    "language": "繁體中文",
+    "lang": "zh-Hant",
+    "defaultTopic": "Fashion",
+    "publisher": "ETtoday"
+  },
+  {
+    "id": "ettoday-teck3c",
+    "url": "https://feeds.feedburner.com/ettoday/teck3c",
+    "language": "繁體中文",
+    "lang": "zh-Hant",
+    "defaultTopic": "Engineering - IT",
+    "publisher": "ETtoday"
+  },
+  {
+    "id": "technews-energy",
+    "url": "https://technews.tw/category/%E8%83%BD%E6%BA%90%E7%A7%91%E6%8A%80/feed/",
+    "language": "繁體中文",
+    "lang": "zh-Hant",
+    "defaultTopic": "Environment",
+    "publisher": "科技新報"
+  },
+  {
+    "id": "pansci",
+    "url": "https://pansci.asia/feed",
+    "language": "繁體中文",
+    "lang": "zh-Hant",
+    "defaultTopic": "Science",
+    "publisher": "PanSci 泛科學"
+  },
+  {
+    "id": "foodnext",
+    "url": "https://www.foodnext.net/rss",
+    "language": "繁體中文",
+    "lang": "zh-Hant",
+    "defaultTopic": "Food",
+    "publisher": "食力"
+  },
+  {
+    "id": "wealth-tw",
+    "url": "https://www.wealth.com.tw/rss",
+    "language": "繁體中文",
+    "lang": "zh-Hant",
+    "defaultTopic": "Economy",
+    "publisher": "財訊"
+  },
+  {
+    "id": "ilmeteo-net",
+    "url": "https://www.ilmeteo.net/feed/",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Weather",
+    "publisher": "Meteored Italia"
+  },
+  {
+    "id": "metsul",
+    "url": "https://metsul.com/feed/",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Weather",
+    "publisher": "MetSul"
+  },
+  {
+    "id": "expansion-emp",
+    "url": "https://e00-expansion.uecdn.es/rss/emprendedores-empleo.xml",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Startups",
+    "publisher": "Expansión"
+  },
+  {
+    "id": "folha-cotidiano",
+    "url": "https://feeds.folha.uol.com.br/cotidiano/rss091.xml",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Law",
+    "publisher": "Folha"
+  },
+  {
+    "id": "welt-kultur",
+    "url": "https://www.welt.de/feeds/section/kultur.rss",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Art",
+    "publisher": "WELT"
+  },
+  {
+    "id": "heise-auto",
+    "url": "https://www.heise.de/autos/rss/news.rdf",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Automotive",
+    "publisher": "heise Autos"
+  },
+  {
+    "id": "tubitak",
+    "url": "https://bilimgenc.tubitak.gov.tr/rss.xml",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Science",
+    "publisher": "TÜBİTAK"
+  },
+  {
+    "id": "uzay-tr",
+    "url": "https://www.uzay.co/feed/",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Space",
+    "publisher": "Uzay.co"
+  },
+  {
+    "id": "ashui",
+    "url": "https://ashui.com/rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Architecture",
+    "publisher": "Ashui"
+  },
+  {
+    "id": "hypebeast-cn",
+    "url": "https://hypebeast.cn/feed",
+    "language": "简体中文",
+    "lang": "zh-cn",
+    "defaultTopic": "Fashion",
+    "publisher": "HYPEBEAST"
+  },
+  {
+    "id": "hko-sc-forecast",
+    "url": "https://rss.weather.gov.hk/sc/rss/SeveralDaysWeatherForecast_uc.xml",
+    "language": "简体中文",
+    "lang": "zh-cn",
+    "defaultTopic": "Weather",
+    "publisher": "香港天文台"
+  },
+  {
+    "id": "hko-sc-current",
+    "url": "https://rss.weather.gov.hk/sc/rss/CurrentWeather_uc.xml",
+    "language": "简体中文",
+    "lang": "zh-cn",
+    "defaultTopic": "Weather",
+    "publisher": "香港天文台"
+  },
+  {
+    "id": "hko-sc-warning",
+    "url": "https://rss.weather.gov.hk/sc/rss/WeatherWarningSummaryv2_uc.xml",
+    "language": "简体中文",
+    "lang": "zh-cn",
+    "defaultTopic": "Weather",
+    "publisher": "香港天文台"
+  },
+  {
+    "id": "amnesty-zh",
+    "url": "https://www.amnesty.org/zh-hans/feed/",
+    "language": "简体中文",
+    "lang": "zh-cn",
+    "defaultTopic": "Human Rights",
+    "publisher": "国际特赦组织"
+  },
+  {
+    "id": "carture",
+    "url": "https://www.carture.com.tw/rss",
+    "language": "繁體中文",
+    "lang": "zh-TW",
+    "defaultTopic": "Automotive",
+    "publisher": "Carture 車勢"
+  },
+  {
+    "id": "udn-financeworld",
+    "url": "https://udn.com/udnrss/financeworld.xml",
+    "language": "繁體中文",
+    "lang": "zh-TW",
+    "defaultTopic": "International Trade",
+    "publisher": "經濟日報"
+  },
+  {
+    "id": "aemet-avisos",
+    "url": "https://www.aemet.es/documentos_d/eltiempo/prediccion/avisos/rss/CAP_AFAE_wah_RSS.xml",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Weather",
+    "publisher": "AEMET"
+  },
+  {
+    "id": "rtve-tiempo",
+    "url": "https://www.rtve.es/rss/temas_el-tiempo.xml",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Weather",
+    "publisher": "RTVE"
+  },
+  {
+    "id": "abc-historia",
+    "url": "https://www.abc.es/rss/2.0/historia/",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "History",
+    "publisher": "ABC"
+  },
+  {
+    "id": "historiahoy",
+    "url": "https://www.historiahoy.com.ar/rss",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "History",
+    "publisher": "Historia Hoy"
+  },
+  {
+    "id": "muy-historia",
+    "url": "https://www.muyinteresante.com/historia/feed/",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "History",
+    "publisher": "Muy Interesante"
+  },
+  {
+    "id": "confilegal",
+    "url": "https://confilegal.com/feed/",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Law",
+    "publisher": "Confilegal"
+  },
+  {
+    "id": "economistjurist",
+    "url": "https://www.economistjurist.es/feed/",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Law",
+    "publisher": "Economist & Jurist"
+  },
+  {
+    "id": "lavanguardia-sucesos",
+    "url": "https://www.lavanguardia.com/rss/sucesos.xml",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Law",
+    "publisher": "La Vanguardia"
+  },
+  {
+    "id": "yahoo-jp-ent2",
+    "url": "https://news.yahoo.co.jp/rss/categories/entertainment.xml",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Entertainment",
+    "publisher": "Yahoo!ニュース"
+  },
+  {
+    "id": "cinematoday",
+    "url": "https://feeds.cinematoday.jp/rss",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Entertainment",
+    "publisher": "シネマトゥデイ"
+  },
+  {
+    "id": "diamond-online",
+    "url": "https://diamond.jp/list/feed/rss/dol",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Finance",
+    "publisher": "ダイヤモンド・オンライン"
+  },
+  {
+    "id": "nikkei-wor",
+    "url": "https://assets.wor.jp/rss/rdf/nikkei/news.rdf",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Finance",
+    "publisher": "日本経済新聞"
+  },
+  {
+    "id": "world-study",
+    "url": "https://world-study.jp/feed",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "History",
+    "publisher": "世界歴史ちゃんねる"
+  },
+  {
+    "id": "sumulog",
+    "url": "https://www.sumu-log.com/feed/",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Real Estate",
+    "publisher": "スムログ"
+  },
+  {
+    "id": "realtokyo",
+    "url": "https://www.realtokyoestate.co.jp/rss.php",
+    "language": "日本語",
+    "lang": "ja",
+    "defaultTopic": "Real Estate",
+    "publisher": "東京R不動産"
+  },
+  {
+    "id": "md-mag",
+    "url": "https://www.md-mag.com/feed/",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Design",
+    "publisher": "md"
+  },
+  {
+    "id": "bunte",
+    "url": "https://www.bunte.de/rss",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Entertainment",
+    "publisher": "BUNTE"
+  },
+  {
+    "id": "promiflash",
+    "url": "https://www.promiflash.de/feed/",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Entertainment",
+    "publisher": "Promiflash"
+  },
+  {
+    "id": "dwd-warnungen",
+    "url": "https://www.dwd.de/DWD/warnungen/cap-feed/de/rss.xml",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Weather",
+    "publisher": "DWD"
+  },
+  {
+    "id": "essen-trinken",
+    "url": "https://www.essen-und-trinken.de/feed/rss/",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Food",
+    "publisher": "essen & trinken"
+  },
+  {
+    "id": "gernekochen",
+    "url": "https://gernekochen.de/feed",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Food",
+    "publisher": "Gernekochen"
+  },
+  {
+    "id": "ad-italia",
+    "url": "https://www.ad-italia.it/feed/rss",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Architecture",
+    "publisher": "AD Italia"
+  },
+  {
+    "id": "ioarch",
+    "url": "https://www.ioarch.it/feed/",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Architecture",
+    "publisher": "IoArch"
+  },
+  {
+    "id": "panews",
+    "url": "https://www.professionearchitetto.it/rss/panews/",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Architecture",
+    "publisher": "Professionearchitetto"
+  },
+  {
+    "id": "ilsole-architettura",
+    "url": "https://www.ilsole24ore.com/rss/casa--architettura.xml",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Architecture",
+    "publisher": "Il Sole 24 Ore"
+  },
+  {
+    "id": "ilsole-mercato",
+    "url": "https://www.ilsole24ore.com/rss/casa--mercato.xml",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Real Estate",
+    "publisher": "Il Sole 24 Ore"
+  },
+  {
+    "id": "ilsole-residenziale",
+    "url": "https://www.ilsole24ore.com/rss/casa--residenziale.xml",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Real Estate",
+    "publisher": "Il Sole 24 Ore"
+  },
+  {
+    "id": "ilsole-startup",
+    "url": "https://www.ilsole24ore.com/rss/finanza--fintech-e-startup.xml",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Startups",
+    "publisher": "Il Sole 24 Ore"
+  },
+  {
+    "id": "historiahoje",
+    "url": "https://historiahoje.com/feed/",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "History",
+    "publisher": "História Hoje"
+  },
+  {
+    "id": "aa-kultur",
+    "url": "https://www.aa.com.tr/tr/rss/default?cat=kultur",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Art",
+    "publisher": "Anadolu Ajansı"
+  },
+  {
+    "id": "haberturk-gundem",
+    "url": "https://www.haberturk.com/rss/kategori/gundem.xml",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Law",
+    "publisher": "Habertürk"
+  },
+  {
+    "id": "com-hava",
+    "url": "https://com.com.tr/rss/hava-durumu.xml",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Weather",
+    "publisher": "COM"
+  },
+  {
+    "id": "com-tarih",
+    "url": "https://com.com.tr/rss/tarihte-bugun.xml",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "History",
+    "publisher": "COM"
+  },
+  {
+    "id": "ashui-feed",
+    "url": "https://ashui.com/feed",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Architecture",
+    "publisher": "Ashui"
+  },
+  {
+    "id": "colta",
+    "url": "https://www.colta.ru/rss",
+    "language": "Русский",
+    "lang": "ru",
+    "defaultTopic": "Culture",
+    "publisher": "Colta.ru"
+  },
+  {
+    "id": "lenta-culture-articles",
+    "url": "https://lenta.ru/rss/articles/culture",
+    "language": "Русский",
+    "lang": "ru",
+    "defaultTopic": "Culture",
+    "publisher": "Lenta.ru"
+  },
+  {
+    "id": "gazeta-culture",
+    "url": "https://www.gazeta.ru/export/rss/culture.xml",
+    "language": "Русский",
+    "lang": "ru",
+    "defaultTopic": "Entertainment",
+    "publisher": "Газета.Ru"
+  },
+  {
+    "id": "kommersant-eco",
+    "url": "https://www.kommersant.ru/RSS/section-economics.xml",
+    "language": "Русский",
+    "lang": "ru",
+    "defaultTopic": "International Trade",
+    "publisher": "Коммерсантъ"
+  },
+  {
+    "id": "meteoinfo-forecasts",
+    "url": "https://meteoinfo.ru/rss/forecasts",
+    "language": "Русский",
+    "lang": "ru",
+    "defaultTopic": "Weather",
+    "publisher": "Гидрометцентр"
+  },
+  {
+    "id": "meteoinfo-moscow",
+    "url": "https://meteoinfo.ru/rss/moscow",
+    "language": "Русский",
+    "lang": "ru",
+    "defaultTopic": "Weather",
+    "publisher": "Гидрометцентр"
+  },
+  {
+    "id": "meteoinfo-cap",
+    "url": "https://meteoinfo.ru/hmc-output/cap/cap-feed/ru/atom.xml",
+    "language": "Русский",
+    "lang": "ru",
+    "defaultTopic": "Weather",
+    "publisher": "Гидрометцентр"
+  },
+  {
+    "id": "food-2jakaya",
+    "url": "https://www.2jakaya.com/feeds/posts/default?alt=rss",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "Food",
+    "publisher": "이자까야"
+  },
+  {
+    "id": "food-houny",
+    "url": "https://hounytr.tistory.com/rss",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "Food",
+    "publisher": "맛따라 길따라"
+  },
+  {
+    "id": "food-mardukas",
+    "url": "https://rss.blog.naver.com/mardukas.xml",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "Food",
+    "publisher": "먹자 마시자"
+  },
+  {
+    "id": "satnet",
+    "url": "https://satnet.news/rss.xml",
+    "language": "简体中文",
+    "lang": "zh-CN",
+    "defaultTopic": "Space",
+    "publisher": "SatNet"
+  },
+  {
+    "id": "satnet-launch",
+    "url": "https://satnet.news/rss/topic/launch.xml",
+    "language": "简体中文",
+    "lang": "zh-CN",
+    "defaultTopic": "Space",
+    "publisher": "SatNet"
+  },
+  {
+    "id": "weather-china-news",
+    "url": "https://www.weather.com.cn/rss/news.xml",
+    "language": "简体中文",
+    "lang": "zh-CN",
+    "defaultTopic": "Weather",
+    "publisher": "中国天气网"
+  },
+  {
+    "id": "weiquanwang",
+    "url": "https://wqw2010.blogspot.com/feeds/posts/default",
+    "language": "简体中文",
+    "lang": "zh-CN",
+    "defaultTopic": "Human Rights",
+    "publisher": "维权网"
+  },
+  {
+    "id": "tang92-trade",
+    "url": "https://news.tang92.com/feed.xml",
+    "language": "简体中文",
+    "lang": "zh-CN",
+    "defaultTopic": "International Trade",
+    "publisher": "外贸通"
+  },
+  {
+    "id": "twarchitect",
+    "url": "https://www.twarchitect.org.tw/feed/",
+    "language": "繁體中文",
+    "lang": "zh-TW",
+    "defaultTopic": "Architecture",
+    "publisher": "建築師雜誌"
+  },
+  {
+    "id": "carnews-tw",
+    "url": "https://www.carnews.com/rss",
+    "language": "繁體中文",
+    "lang": "zh-TW",
+    "defaultTopic": "Automotive",
+    "publisher": "一手車訊"
+  },
+  {
+    "id": "kamatiam",
+    "url": "https://kamatiam.org/feed/",
+    "language": "繁體中文",
+    "lang": "zh-TW",
+    "defaultTopic": "History",
+    "publisher": "歷史學柑仔店"
+  },
+  {
+    "id": "matataiwan",
+    "url": "https://www.matataiwan.com/feed/",
+    "language": "繁體中文",
+    "lang": "zh-TW",
+    "defaultTopic": "History",
+    "publisher": "Mata Taiwan"
+  },
+  {
+    "id": "civilmedia-tw",
+    "url": "https://www.civilmedia.tw/feed",
+    "language": "繁體中文",
+    "lang": "zh-TW",
+    "defaultTopic": "Human Rights",
+    "publisher": "公民行動影音紀錄資料庫"
+  },
+  {
+    "id": "startuplatte",
+    "url": "https://startuplatte.com/feed/",
+    "language": "繁體中文",
+    "lang": "zh-TW",
+    "defaultTopic": "Startups",
+    "publisher": "創新拿鐵"
+  },
+  {
+    "id": "techorange",
+    "url": "https://techorange.com/feed/",
+    "language": "繁體中文",
+    "lang": "zh-TW",
+    "defaultTopic": "Startups",
+    "publisher": "科技報橘"
+  },
+  {
+    "id": "anise-food",
+    "url": "https://anise.tw/feed",
+    "language": "繁體中文",
+    "lang": "zh-TW",
+    "defaultTopic": "Food",
+    "publisher": "愛吃鬼芸芸"
+  },
+  {
+    "id": "focus-storia",
+    "url": "https://www.focus.it/rss/storia.rss",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "History",
+    "publisher": "Focus Storia"
+  },
+  {
+    "id": "storiain",
+    "url": "https://www.storiain.net/feed/",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "History",
+    "publisher": "Storia in Network"
+  },
+  {
+    "id": "medioevo",
+    "url": "https://www.medioevo.it/feed/",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "History",
+    "publisher": "Medioevo"
+  },
+  {
+    "id": "lopes-blog",
+    "url": "https://www.lopes.com.br/blog/feed/",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Real Estate",
+    "publisher": "Lopes"
+  },
+  {
+    "id": "century21-pt",
+    "url": "https://blog.century21.pt/feed/",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Real Estate",
+    "publisher": "Century 21 Portugal"
+  },
+  {
+    "id": "idealista-pt",
+    "url": "https://www.idealista.pt/news/rss/v2/latest-news.xml",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Real Estate",
+    "publisher": "idealista"
+  },
+  {
+    "id": "emlakdream",
+    "url": "https://www.emlakdream.com/feed/",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Real Estate",
+    "publisher": "Emlak Dream"
+  },
+  {
+    "id": "emlakwebtv",
+    "url": "https://www.emlakwebtv.com/feed",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Real Estate",
+    "publisher": "Emlak Web TV"
+  },
+  {
+    "id": "derintarih",
+    "url": "https://www.derintarih.com/feed/",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "History",
+    "publisher": "Derin Tarih"
+  },
+  {
+    "id": "tarihvemedeniyet",
+    "url": "https://www.tarihvemedeniyet.org/feed",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "History",
+    "publisher": "Tarih ve Medeniyet"
+  },
+  {
+    "id": "bigumigu",
+    "url": "https://www.bigumigu.com/feed/",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Design",
+    "publisher": "Bigumigu"
+  },
+  {
+    "id": "manifold-press",
+    "url": "https://manifold.press/rss",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Design",
+    "publisher": "Manifold"
+  },
+  {
+    "id": "kientrucvietnam",
+    "url": "https://kientrucvietnam.org.vn/feed/",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Architecture",
+    "publisher": "Kiến trúc Việt Nam"
+  },
+  {
+    "id": "vnexpress-khoahoc",
+    "url": "https://vnexpress.net/rss/khoa-hoc.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Science",
+    "publisher": "VnExpress"
+  },
+  {
+    "id": "tourdom",
+    "url": "https://www.tourdom.ru/rss/",
+    "language": "Русский",
+    "lang": "ru",
+    "defaultTopic": "Travel",
+    "publisher": "TourDom"
+  },
+  {
+    "id": "lenta-travel-articles",
+    "url": "https://lenta.ru/rss/articles/travel",
+    "language": "Русский",
+    "lang": "ru",
+    "defaultTopic": "Travel",
+    "publisher": "Lenta.ru"
+  },
+  {
+    "id": "kinonews",
+    "url": "https://www.kinonews.ru/rss/",
+    "language": "Русский",
+    "lang": "ru",
+    "defaultTopic": "Entertainment",
+    "publisher": "KinoNews"
+  },
+  {
+    "id": "kino-teatr",
+    "url": "https://www.kino-teatr.ru/rss/news.xml",
+    "language": "Русский",
+    "lang": "ru",
+    "defaultTopic": "Entertainment",
+    "publisher": "Kino-Teatr"
+  },
+  {
+    "id": "archi-ru",
+    "url": "https://archi.ru/rss.xml",
+    "language": "Русский",
+    "lang": "ru",
+    "defaultTopic": "Architecture",
+    "publisher": "Архи.ру"
+  },
+  {
+    "id": "stroygaz",
+    "url": "https://stroygaz.ru/rss",
+    "language": "Русский",
+    "lang": "ru",
+    "defaultTopic": "Architecture",
+    "publisher": "Строительная газета"
+  },
+  {
+    "id": "much-press",
+    "url": "https://www.much.go.kr/MUCH/module/M09010000000_rssTagService_view.do?rssId=RSS_ID00000000000002&schM=view",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "History",
+    "publisher": "대한민국역사박물관"
+  },
+  {
+    "id": "housingherald",
+    "url": "https://www.housingherald.co.kr/rss/allArticle.xml",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "Architecture",
+    "publisher": "하우징헤럴드"
+  },
+  {
+    "id": "kasi-news",
+    "url": "https://www.kasi.re.kr/rss/newsMaterial",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "Space",
+    "publisher": "한국천문연구원"
+  },
+  {
+    "id": "newswire-space",
+    "url": "https://api.newswire.co.kr/rss/industry/407",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "Space",
+    "publisher": "뉴스와이어"
+  },
+  {
+    "id": "newswire-trade",
+    "url": "https://api.newswire.co.kr/rss/industry/102",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "International Trade",
+    "publisher": "뉴스와이어"
+  },
+  {
+    "id": "customs-kr-press",
+    "url": "https://www.customs.go.kr/kcs/selectBoardRss.do?mi=15265&bbsId=1362",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "International Trade",
+    "publisher": "관세청"
+  },
+  {
+    "id": "ettoday-speed",
+    "url": "https://feeds.feedburner.com/ettoday/speed",
+    "language": "繁體中文",
+    "lang": "zh-TW",
+    "defaultTopic": "Automotive",
+    "publisher": "ETtoday車雲"
+  },
+  {
+    "id": "technews-nasa",
+    "url": "https://technews.tw/tag/nasa/feed/",
+    "language": "繁體中文",
+    "lang": "zh-TW",
+    "defaultTopic": "Space",
+    "publisher": "科技新報"
+  },
+  {
+    "id": "technews-space",
+    "url": "https://technews.tw/tag/%E5%A4%AA%E7%A9%BA/feed/",
+    "language": "繁體中文",
+    "lang": "zh-TW",
+    "defaultTopic": "Space",
+    "publisher": "科技新報"
+  },
+  {
+    "id": "nld-khoahoc",
+    "url": "https://tuoitre.vn/nld/rss/khoa-hoc.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Science",
+    "publisher": "Người Lao Động"
+  },
+  {
+    "id": "ihracat-feed",
+    "url": "https://ihracat.com.tr/feed/",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "International Trade",
+    "publisher": "İhracat Gazetesi"
+  },
+  {
+    "id": "cma-zytq",
+    "url": "https://www.cma.gov.cn/2011xwzx/2011xqxxw/2011xzytq/default_22205.xml",
+    "language": "简体中文",
+    "lang": "zh-CN",
+    "defaultTopic": "Weather",
+    "publisher": "中国气象局"
+  },
+  {
+    "id": "sinica-research",
+    "url": "https://research.sinica.edu.tw/feed/",
+    "language": "繁體中文",
+    "lang": "zh-TW",
+    "defaultTopic": "Science",
+    "publisher": "研之有物"
+  },
+  {
+    "id": "eureka-blog",
+    "url": "https://danielmarin.naukas.com/feed/",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Space",
+    "publisher": "Eureka"
+  },
+  {
+    "id": "esa-es",
+    "url": "https://www.esa.int/rssfeed/Spain",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Space",
+    "publisher": "ESA"
+  },
+  {
+    "id": "mensageiro-sideral",
+    "url": "https://mensageirosideral.blogfolha.uol.com.br/feed/",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Space",
+    "publisher": "Mensageiro Sideral"
+  },
+  {
+    "id": "canaltech-espaco",
+    "url": "https://canaltech.com.br/rss/espaco/",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Space",
+    "publisher": "Canaltech"
+  },
+  {
+    "id": "esa-de",
+    "url": "https://www.esa.int/rssfeed/Germany",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Space",
+    "publisher": "ESA"
+  },
+  {
+    "id": "kozmik-anafor",
+    "url": "https://www.kozmikanafor.com/feed/",
+    "language": "Türkçe",
+    "lang": "tr",
+    "defaultTopic": "Space",
+    "publisher": "Kozmik Anafor"
+  },
+  {
+    "id": "gameblast",
+    "url": "https://www.gameblast.com.br/feeds/posts/default?alt=rss",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Gaming",
+    "publisher": "GameBlast"
+  },
+  {
+    "id": "ign-brasil",
+    "url": "https://br.ign.com/feed.xml",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Gaming",
+    "publisher": "IGN Brasil"
+  },
+  {
+    "id": "adrenaline",
+    "url": "https://www.adrenaline.com.br/feed/",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Gaming",
+    "publisher": "Adrenaline"
+  },
+  {
+    "id": "infomoney",
+    "url": "https://www.infomoney.com.br/feed/",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Finance",
+    "publisher": "InfoMoney"
+  },
+  {
+    "id": "valor-financas",
+    "url": "https://pox.globo.com/rss/valor/financas/",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Finance",
+    "publisher": "Valor"
+  },
+  {
+    "id": "braziljournal",
+    "url": "https://braziljournal.com/feed/",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "Finance",
+    "publisher": "Brazil Journal"
+  },
+  {
+    "id": "comexdobrasil",
+    "url": "https://www.comexdobrasil.com/feed/",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "International Trade",
+    "publisher": "Comex do Brasil"
+  },
+  {
+    "id": "lemonde-eco-monde",
+    "url": "https://www.lemonde.fr/economie-mondiale/rss_full.xml",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "International Trade",
+    "publisher": "Le Monde"
+  },
+  {
+    "id": "soldionline",
+    "url": "https://www.soldionline.it/rss",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "Finance",
+    "publisher": "SoldiOnline"
+  },
+  {
+    "id": "shoppingdesign",
+    "url": "https://www.shoppingdesign.com.tw/rss",
+    "language": "繁體中文",
+    "lang": "zh-TW",
+    "defaultTopic": "Design",
+    "publisher": "Shopping Design"
+  },
+  {
+    "id": "design-tagebuch",
+    "url": "https://www.designtagebuch.de/feed/",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Design",
+    "publisher": "Design Tagebuch"
+  },
+  {
+    "id": "page-online",
+    "url": "https://page-online.de/feed/",
+    "language": "Deutsch",
+    "lang": "de",
+    "defaultTopic": "Design",
+    "publisher": "PAGE"
+  },
+  {
+    "id": "milkdecoration",
+    "url": "https://www.milkdecoration.com/feed/",
+    "language": "Français",
+    "lang": "fr",
+    "defaultTopic": "Design",
+    "publisher": "Milk Decoration"
+  },
+  {
+    "id": "elle-decor-vn",
+    "url": "https://elledecoration.vn/feed/",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Design",
+    "publisher": "ELLE Decoration"
+  },
+  {
+    "id": "theartnewspaper-ru",
+    "url": "https://www.theartnewspaper.ru/rss/",
+    "language": "Русский",
+    "lang": "ru",
+    "defaultTopic": "Art",
+    "publisher": "The Art Newspaper Russia"
+  },
+  {
+    "id": "congthuong-xnk",
+    "url": "https://congthuong.vn/rss/xuat-nhap-khau.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "International Trade",
+    "publisher": "Công Thương"
+  },
+  {
+    "id": "energy-news-kr",
+    "url": "https://www.energy-news.co.kr/rss/allArticle.xml",
+    "language": "한국어",
+    "lang": "ko",
+    "defaultTopic": "Environment",
+    "publisher": "에너지신문"
+  },
+  {
+    "id": "graffica",
+    "url": "https://graffica.info/feed/",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Design",
+    "publisher": "Gràffica"
+  },
+  {
+    "id": "nhandan-vanhoa",
+    "url": "https://nhandan.vn/rss/vanhoa-1251.rss",
+    "language": "Tiếng Việt",
+    "lang": "vi",
+    "defaultTopic": "Art",
+    "publisher": "Nhân Dân"
+  },
+  {
+    "id": "icex-podcast",
+    "url": "https://feeds.feedburner.com/AudiopodcastIcex",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "International Trade",
+    "publisher": "ICEX"
+  },
+  {
+    "id": "expansion-economia",
+    "url": "https://e00-expansion.uecdn.es/rss/economia.xml",
+    "language": "Español",
+    "lang": "es",
+    "defaultTopic": "Economy",
+    "publisher": "Expansión"
+  },
+  {
+    "id": "ice-news",
+    "url": "https://mefite.ice.it/Agenda/rss/RssFeedHandler.ashx?id=0&tp=TUTTE&ru=N",
+    "language": "Italiano",
+    "lang": "it",
+    "defaultTopic": "International Trade",
+    "publisher": "ICE"
+  },
+  {
+    "id": "siscomex-export",
+    "url": "https://www.gov.br/siscomex/pt-br/noticias/noticias-siscomex-exportacao/noticias-siscomex-exportacao/RSS",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "International Trade",
+    "publisher": "Siscomex"
+  },
+  {
+    "id": "siscomex-import",
+    "url": "https://www.gov.br/siscomex/pt-br/noticias/noticias-siscomex-importacao/noticias-siscomex-importacao/RSS",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "International Trade",
+    "publisher": "Siscomex"
+  },
+  {
+    "id": "receita-aduana",
+    "url": "https://www.gov.br/receitafederal/pt-br/assuntos/aduana-e-comercio-exterior/noticias-aduaneiras/RSS",
+    "language": "Português",
+    "lang": "pt",
+    "defaultTopic": "International Trade",
+    "publisher": "Receita Federal"
   }
 ]
