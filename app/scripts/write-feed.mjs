@@ -11,8 +11,10 @@ const items = await ingestAll();
 const visible = items.filter((item) => !item.hidden);
 
 async function enrich(item) {
-  const details = await fetchArticleDetails(item.url);
-  const extracted = (details?.paragraphs?.length ? details.paragraphs : item.paragraphs || []).filter((paragraph) =>
+  const existing = (item.paragraphs || []).filter((paragraph) => isReadableBody(paragraph));
+  const needsPage = existing.length === 0 || !item.imageUrl || item.imageUrl === "/sample-article.svg";
+  const details = needsPage ? await fetchArticleDetails(item.url) : null;
+  const extracted = (details?.paragraphs?.length ? details.paragraphs : existing).filter((paragraph) =>
     isReadableBody(paragraph),
   );
   const lead = item.lead && isReadableBody(item.lead) ? [item.lead] : [];
@@ -42,7 +44,7 @@ async function enrich(item) {
 }
 
 const snapshot = [];
-const concurrency = 6;
+const concurrency = 12;
 for (let i = 0; i < visible.length; i += concurrency) {
   const batch = visible.slice(i, i + concurrency);
   snapshot.push(...(await Promise.all(batch.map(enrich))));

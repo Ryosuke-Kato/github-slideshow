@@ -12,17 +12,17 @@ const TOPIC_HINTS = {
   Politics: ["politic", "election", "government", "parliament", "vote", "ministre", "élection", "政府", "选举", "選挙", "정치", "политика", "siyaset", "chính trị", "政治"],
   Law: ["crime", "court", "justice", "police", "lawsuit", "tribunal", "犯罪", "司法", "법원", "суд", "hukuk", "pháp luật", "法律"],
   Business: ["business", "company", "corporate", "entreprise", "empresa", "企業", "公司", "기업", "бизнес", "işletme", "doanh nghiệp"],
-  Economy: ["economy", "economic", "gdp", "économie", "economía", "经济", "経済", "경제", "экономика", "ekonomi", "kinh tế"],
-  Finance: ["finance", "bank", "stock", "invest", "bourse", "金融", "금융", "финанс", "borsa", "tài chính"],
+  Economy: ["economy", "economic", "gdp", "économie", "economía", "经济", "経済", "景気", "物価", "日銀", "円安", "경제", "экономика", "ekonomi", "kinh tế"],
+  Finance: ["finance", "bank", "stock", "invest", "investment", "bourse", "金融", "금융", "финанс", "borsa", "tài chính"],
   "Real Estate": ["real estate", "housing", "property", "immobilier", "不動産", "房产", "부동산", "immobiliare", "bất động sản", "emlak"],
-  "International Trade": ["trade", "tariff", "export", "import", "commerce extérieur", "贸易", "무역", "ticaret", "thương mại"],
+  "International Trade": ["trade", "tariff", "export", "import", "exports", "imports", "commerce extérieur", "commerce international", "comercio exterior", "comercio internacional", "exportación", "exportaciones", "importación", "importaciones", "commercio estero", "esportazioni", "importazioni", "comércio exterior", "exportação", "exportações", "importação", "importações", "贸易", "貿易", "무역", "ticaret", "ihracat", "ithalat", "thương mại"],
   Startups: ["startup", "venture", "founder", "incubator", "スタートアップ", "스타트업", "стартап", "girişim"],
   "Engineering - IT": ["tech", "engineering", "software", "chip", "cyber", "numérique", "科技", "技術", "工程", "기술", "yazılım", "công nghệ"],
   Science: ["science", "research", "laboratory", "physics", "biology", "科学", "과학", "наука", "bilim", "khoa học"],
-  Space: ["space", "nasa", "astronaut", "orbit", "rocket", "satellite", "宇宙", "航天", "우주", "космос", "espace", "espacio", "spazio", "uzay", "vũ trụ", "jaxa", "esa"],
+  Space: ["space", "nasa", "astronaut", "orbit", "rocket", "satellite", "宇宙", "航天", "太空", "우주", "космос", "espace", "espacial", "espacio exterior", "spazio", "uzay", "vũ trụ", "thiên văn", "thiên hà", "phi hành gia", "sao băng", "jaxa"],
   Environment: ["climate", "environment", "carbon", "wildlife", "climat", "气候", "環境", "환경", "çevre", "môi trường", "ecologia"],
   Weather: ["weather", "storm", "forecast", "météo", "天気", "天气", "날씨", "havadurumu", "thời tiết", "погод"],
-  Automotive: ["auto", "car", "vehicle", "ev", "自動車", "汽车", "자동차", "otomobil", "xe hơi", "автомобил"],
+  Automotive: ["auto", "car", "vehicle", "ev", "自動車", "汽车", "汽車", "자동차", "otomobil", "xe hơi", "автомобил"],
   Sports: ["sport", "football", "match", "olympic", "足球", "スポーツ", "스포츠", "спорт", "spor", "thể thao", "calcio"],
   Entertainment: ["celebrity", "hollywood", "movie", "entertainment", "célébrité", "娱乐", "연예", "eğlence", "giải trí", "шоу-бизнес"],
   Gaming: ["gaming", "video game", "esport", "ゲーム", "电竞", "게임", "oyun", "trò chơi", "игра"],
@@ -205,7 +205,21 @@ export function matchesExpectedLanguage(text, expectedLang, francGuess) {
   const sample = String(text || "").trim();
   if (!sample) return false;
   const expected = String(expectedLang || "").toLowerCase().split("-")[0];
-  const resolved = resolveLanguageCode(sample, francGuess);
+  // Kanji-only Japanese headlines have no kana, so script detection alone reads them as Chinese.
+  // Traditional Chinese still has to stay out of Japanese feeds.
+  if (expected === "ja" && /[\u4e00-\u9fff\u3040-\u30ff]/.test(sample) && !/[\uAC00-\uD7AF\u0400-\u04FF]/.test(sample)) {
+    if (!/[\u3040-\u30ff]/.test(sample) && detectLanguage(sample, "") === "zh-tw") return false;
+    if (
+      !/[\u3040-\u30ff]/.test(sample) &&
+      /[們這說會國語臺灣與無點實發現進應當於裡麼為開關風發經條見從對體個時後過還愛節點]/.test(sample) &&
+      !/[円駅県込峠畑働々「」『』]/.test(sample)
+    ) {
+      return false;
+    }
+    return true;
+  }
+  // Pass the feed language so short Latin headlines still match when franc is unsure.
+  const resolved = resolveLanguageCode(sample, francGuess, expectedLang);
   if (!resolved) return false;
   const resolvedBase = resolved.split("-")[0];
   return resolvedBase === expected || resolved === String(expectedLang || "").toLowerCase();
@@ -261,7 +275,7 @@ export function languageNameFromCode(code) {
 function hintHit(hay, hint) {
   const needle = hint.toLowerCase();
   const latin = /^[\p{L}\p{N}]+$/u.test(needle) && !/[\u4e00-\u9fff\u3040-\u30ff\uAC00-\uD7AF\u0400-\u04FF]/.test(needle);
-  if (latin && needle.length <= 5) {
+  if (latin && (needle.length <= 5 || ["import", "export", "imports", "exports", "invest", "tariff", "esport"].includes(needle))) {
     const escaped = needle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     return new RegExp(`(^|[^\\p{L}\\p{N}])${escaped}([^\\p{L}\\p{N}]|$)`, "u").test(hay);
   }
