@@ -1,7 +1,8 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { isSafeHttpUrl } from "./text.mjs";
+import { isChallengeText, isSafeHttpUrl } from "./text.mjs";
+import { fetchKrArticleDetails } from "./extract.mjs";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PAGE_HEADERS = {
@@ -124,12 +125,33 @@ export function prepareArticleHtml(html, pageUrl) {
   let next = String(html || "");
   next = next.replace(/<meta[^>]+http-equiv=["']?Content-Security-Policy["']?[^>]*>/gi, "");
   next = next.replace(/<meta[^>]+http-equiv=["']?X-Frame-Options["']?[^>]*>/gi, "");
+  next = next.replace(/<meta[^>]+name=["']?router-uri["']?[^>]*>/gi, "");
   if (isMediumPage(next, pageUrl)) next = stripMediumApp(next);
   const head = `<meta http-equiv="Content-Security-Policy" content="sandbox allow-scripts allow-forms"><base href="${escapeAttr(pageUrl)}">${URL_SHIM}${STORAGE_SHIM}`;
   if (/<head[^>]*>/i.test(next)) next = next.replace(/<head[^>]*>/i, (tag) => `${tag}${head}`);
   else next = `${head}${next}`;
   if (/<\/body>/i.test(next)) return next.replace(/<\/body>/i, `${SELECTION_BRIDGE}</body>`);
   return `${next}${SELECTION_BRIDGE}`;
+}
+
+function decodeHtml(buffer, contentType) {
+  const head = buffer.subarray(0, 2400).toString("latin1");
+  const charset = (
+    contentType.match(/charset=([^;]+)/i)?.[1] ||
+    head.match(/charset=["']?([\w-]+)/i)?.[1] ||
+    "utf-8"
+  )
+    .trim()
+    .toLowerCase();
+  const labels = charset === "gb2312" || charset === "gbk" ? ["gb18030", "gbk", "utf-8"] : [charset, "utf-8", "gb18030"];
+  for (const label of labels) {
+    try {
+      return new TextDecoder(label).decode(buffer);
+    } catch {
+      // Try the next charset label.
+    }
+  }
+  return buffer.toString("utf8");
 }
 
 function snapshotItems() {
@@ -163,8 +185,18 @@ export async function fetchArticleHtml(pageUrl) {
     if (!res.ok || !isPublicHttpUrl(finalUrl)) return null;
     const type = res.headers.get("content-type") || "";
     if (type && !/html|xml|text\/plain/i.test(type)) return null;
-    const html = (await res.text()).slice(0, MAX_HTML);
+    const html = decodeHtml(Buffer.from(await res.arrayBuffer()), res.headers.get("content-type") || "").slice(0, MAX_HTML);
     if (!html.trim()) return null;
+    if (isChallengeText(html)) {
+      const recovered = await fetchKrArticleDetails(finalUrl);
+      if (!recovered?.paragraphs?.length) return null;
+      const image = recovered.imageUrl
+        ? `<img src="${escapeAttr(recovered.imageUrl)}" alt="" referrerpolicy="no-referrer">`
+        : "";
+      const body = recovered.paragraphs.map((paragraph) => `<p>${escapeAttr(paragraph)}</p>`).join("");
+      const article = `<!doctype html><html><head><meta charset="utf-8"><title>36氪</title></head><body>${image}${body}</body></html>`;
+      return { html: prepareArticleHtml(article, finalUrl), url: finalUrl };
+    }
     return { html: prepareArticleHtml(html, finalUrl), url: finalUrl };
   } catch {
     return null;

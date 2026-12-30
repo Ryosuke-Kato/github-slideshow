@@ -22,6 +22,7 @@ import {
   fetchArticleDetails,
   paragraphsFromHtml,
   paragraphsFromText,
+  displayImageUrl,
   resolveImageUrl,
 } from "./extract.mjs";
 
@@ -262,7 +263,7 @@ async function mapItem(feed, item) {
     topic: topics[0],
     topics,
     keywords,
-    imageUrl: imageUrl || SAMPLE_IMAGE,
+    imageUrl: displayImageUrl(imageUrl) || SAMPLE_IMAGE,
     source: feed.publisher,
     author: rssText(item.creator || item.author || "").replace(/^https?:\/\/\S+$/, "").slice(0, 80),
     publishedAt: new Date(publishedAt).toISOString(),
@@ -394,15 +395,18 @@ async function enrichCatalog() {
           const details = await fetchArticleDetails(item.url);
           if (!details) return;
           if (details.imageUrl && isSampleImage(item.imageUrl)) {
-            item.imageUrl = details.imageUrl;
+            item.imageUrl = displayImageUrl(details.imageUrl);
             filledImages += 1;
           } else if (details.imageUrl && /\/ace\/(?:standard|ws)\/240\//.test(item.imageUrl || "")) {
-            item.imageUrl = details.imageUrl;
+            item.imageUrl = displayImageUrl(details.imageUrl);
           }
           const paragraphs = (details.paragraphs || []).filter((paragraph) => isReadableBody(paragraph));
-          if (paragraphs.length > (item.paragraphs || []).length) {
+          const existing = (item.paragraphs || []).filter((paragraph) => isReadableBody(paragraph));
+          if (paragraphs.length > existing.length) {
             item.paragraphs = paragraphs;
             filledText += 1;
+          } else if (existing.length !== (item.paragraphs || []).length) {
+            item.paragraphs = existing;
           }
           if (details.author && !item.author) item.author = details.author;
         } catch {

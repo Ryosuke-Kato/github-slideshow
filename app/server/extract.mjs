@@ -1,4 +1,4 @@
-import { decodeEntities, isReadableBody, isSafeHttpUrl } from "./text.mjs";
+import { decodeEntities, isChallengeText, isReadableBody, isSafeHttpUrl } from "./text.mjs";
 
 export const SAMPLE_IMAGE = "/sample-article.svg";
 const PAGE_HEADERS = {
@@ -74,6 +74,37 @@ function jsonLdImages(html, pageUrl) {
   return found;
 }
 
+function usefulImage(url) {
+  if (!url) return false;
+  if (/people\.com\.cn\/img\//i.test(url) || /\/img\/2020/i.test(url)) return false;
+  if (/counter\.people\.cn|\/c\.gif(?:$|\?)/i.test(url)) return false;
+  return !/(?:logo|icon|sprite|avatar|share|arrow|button|banner|qrcode|qr-code|emoji)/i.test(url);
+}
+
+export function displayImageUrl(raw) {
+  const value = String(raw || "").trim();
+  if (!value) return "";
+  try {
+    const url = new URL(value);
+    if (
+      url.hostname.endsWith(".people.com.cn") &&
+      url.hostname !== "www.people.com.cn" &&
+      url.hostname !== "paper.people.com.cn" &&
+      (/^\/(?:mediafile|NMediaFile)\//i.test(url.pathname) || url.pathname.startsWith("/mediafile/"))
+    ) {
+      url.protocol = "https:";
+      url.hostname = "www.people.com.cn";
+      return url.toString();
+    }
+    if (url.protocol === "http:" && /(?:chinanews\.com\.cn|cma\.gov\.cn|finance\.people\.com\.cn)$/i.test(url.hostname)) {
+      url.protocol = "https:";
+    }
+    return url.toString();
+  } catch {
+    return value;
+  }
+}
+
 export function extractImage(html, pageUrl = "") {
   const candidates = [
     meta(html, ["og:image:secure_url", "og:image:url", "og:image", "twitter:image", "twitter:image:src"]),
@@ -81,12 +112,14 @@ export function extractImage(html, pageUrl = "") {
     html.match(/<link[^>]+href=["']([^"']+)["'][^>]+rel=["']image_src["']/i)?.[1] || "",
     ...jsonLdImages(html, pageUrl),
   ];
+  const images = [...String(html || "").matchAll(/<img[^>]+(?:src|data-src)=["']([^"']+)["'][^>]*>/gi)].map((match) => match[1]);
+  const preferred = images.find((src) => /mediafile|36krcdn|article|photo|pic/i.test(src)) || "";
+  candidates.push(preferred, ...images);
   for (const candidate of candidates) {
-    const resolved = resolveImageUrl(candidate, pageUrl);
-    if (resolved) return resolved;
+    const resolved = displayImageUrl(resolveImageUrl(candidate, pageUrl));
+    if (resolved && usefulImage(resolved)) return resolved;
   }
-  const img = html.match(/<img[^>]+(?:src|data-src)=["']([^"']+)["'][^>]*>/i)?.[1] || "";
-  return resolveImageUrl(img, pageUrl);
+  return "";
 }
 
 export function extractArticle(html, pageUrl) {
@@ -211,53 +244,139 @@ async function mediumParagraphs(pageUrl) {
   return paragraphsFromHtml(html);
 }
 
-function fetchableUrl(pageUrl) {
+function alternateUrl(pageUrl) {
   try {
     const url = new URL(pageUrl);
-    if (url.protocol === "http:") url.protocol = "https:";
+    url.protocol = url.protocol === "http:" ? "https:" : "http:";
     return url.toString();
   } catch {
-    return pageUrl;
+    return "";
+  }
+}
+
+function krTarget(pageUrl) {
+  try {
+    const url = new URL(pageUrl);
+    if (!url.hostname.endsWith("36kr.com")) return null;
+    const match = url.pathname.match(/\/(p|newsflashes)\/(\d+)/);
+    if (!match) return null;
+    return { id: match[2], kind: match[1] === "newsflashes" ? "newsflash" : "article" };
+  } catch {
+    return null;
+  }
+}
+
+export async function fetchKrArticleDetails(pageUrl) {
+  const target = krTarget(pageUrl);
+  if (!target) return null;
+  const endpoint =
+    target.kind === "newsflash"
+      ? "https://gateway.36kr.com/api/mis/page/newsflash"
+      : "https://gateway.36kr.com/api/mis/page/article";
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 12000);
+  try {
+    const res = await fetch(endpoint, {
+      method: "POST",
+      signal: controller.signal,
+      headers: { ...PAGE_HEADERS, "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        partner_id: "web",
+        timestamp: Date.now(),
+        param: { itemId: Number(target.id), siteId: 1, platformId: 2 },
+      }),
+    });
+    if (!res.ok) return null;
+    const payload = await res.json();
+    const data = payload?.data || {};
+    const html = String(data.widgetContent || data.summary || "");
+    const paragraphs = paragraphsFromHtml(html).filter((paragraph) => isReadableBody(paragraph));
+    if (!paragraphs.length) {
+      const text = decodeEntities(html.replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
+      if (isReadableBody(text) && !isChallengeText(text)) paragraphs.push(text.slice(0, 700));
+    }
+    if (!paragraphs.length) return null;
+    return {
+      imageUrl: displayImageUrl(data.popinImage || extractImage(html, pageUrl)),
+      author: String(data.author || "").slice(0, 80),
+      publisher: "36氪",
+      publishedAt: "",
+      paragraphs,
+      pageUrl,
+    };
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function decodeHtml(buffer, contentType) {
+  const head = buffer.subarray(0, 2400).toString("latin1");
+  const charset = (
+    contentType.match(/charset=([^;]+)/i)?.[1] ||
+    head.match(/charset=["']?([\w-]+)/i)?.[1] ||
+    "utf-8"
+  )
+    .trim()
+    .toLowerCase();
+  const labels = charset === "gb2312" || charset === "gbk" ? ["gb18030", "gbk", "utf-8"] : [charset, "utf-8", "gb18030"];
+  for (const label of labels) {
+    try {
+      return new TextDecoder(label).decode(buffer);
+    } catch {
+      // Try the next charset label.
+    }
+  }
+  return buffer.toString("utf8");
+}
+
+async function fetchHtml(pageUrl) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 12000);
+  try {
+    const res = await fetch(pageUrl, {
+      signal: controller.signal,
+      headers: PAGE_HEADERS,
+      redirect: "follow",
+    });
+    if (res.status !== 200) return null;
+    const html = decodeHtml(Buffer.from(await res.arrayBuffer()), res.headers.get("content-type") || "").slice(0, 700_000);
+    return { html, url: res.url || pageUrl };
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
   }
 }
 
 export async function fetchArticleDetails(pageUrl) {
   if (!isSafeHttpUrl(pageUrl)) return null;
-  const target = fetchableUrl(pageUrl);
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 12000);
-  try {
-    const res = await fetch(target, {
-      signal: controller.signal,
-      headers: PAGE_HEADERS,
-      redirect: "follow",
-    });
-    if (res.status === 200) {
-      const html = (await res.text()).slice(0, 700_000);
-      const details = extractArticle(html, pageUrl);
-      if (details.paragraphs.length > 0) return details;
-      if (/medium\.com/i.test(pageUrl)) {
-        const paragraphs = await mediumParagraphs(pageUrl);
-        if (paragraphs.length) return { ...details, paragraphs };
-      }
-      return details;
+  if (krTarget(pageUrl)) {
+    const recovered = await fetchKrArticleDetails(pageUrl);
+    if (recovered) return recovered;
+  }
+  const page = (await fetchHtml(pageUrl)) || (alternateUrl(pageUrl) ? await fetchHtml(alternateUrl(pageUrl)) : null);
+  if (page) {
+    if (isChallengeText(page.html)) {
+      const recovered = await fetchKrArticleDetails(pageUrl);
+      if (recovered) return recovered;
+      return null;
     }
+    const details = extractArticle(page.html, page.url || pageUrl);
+    details.imageUrl = displayImageUrl(details.imageUrl);
+    if (details.paragraphs.length > 0) return details;
     if (/medium\.com/i.test(pageUrl)) {
       const paragraphs = await mediumParagraphs(pageUrl);
-      if (paragraphs.length) {
-        return { imageUrl: "", author: "", publisher: "Medium", publishedAt: "", paragraphs, pageUrl };
-      }
+      if (paragraphs.length) return { ...details, paragraphs };
     }
-    return null;
-  } catch {
-    if (/medium\.com/i.test(pageUrl)) {
-      const paragraphs = await mediumParagraphs(pageUrl).catch(() => []);
-      if (paragraphs.length) {
-        return { imageUrl: "", author: "", publisher: "Medium", publishedAt: "", paragraphs, pageUrl };
-      }
-    }
-    return null;
-  } finally {
-    clearTimeout(timer);
+    return details;
   }
+  if (/medium\.com/i.test(pageUrl)) {
+    const paragraphs = await mediumParagraphs(pageUrl).catch(() => []);
+    if (paragraphs.length) {
+      return { imageUrl: "", author: "", publisher: "Medium", publishedAt: "", paragraphs, pageUrl };
+    }
+  }
+  return null;
 }
