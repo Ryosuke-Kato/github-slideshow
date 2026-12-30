@@ -9,8 +9,8 @@ import {
   type ReactNode,
 } from "react";
 import { canonicalizeTopic, canonicalizeTopics, type FeedItem } from "../data/content";
-import feedSnapshot from "../data/feedSnapshot.json";
 import videoSnapshot from "../data/videoSnapshot.json";
+import { loadFeedCatalog } from "../lib/catalog";
 import { selectFeedPage, selectVideoFeed } from "../lib/mixer";
 import {
   allLanguageOptions,
@@ -117,25 +117,9 @@ async function loadFeedPage(
     // Published hosting serves the static snapshot when /api is absent.
   }
 
-  const bundled = (feedSnapshot as { items?: FeedItem[] }).items ?? [];
-  if (bundled.length > 0) {
-    return selectFeedPage(
-      bundled,
-      languages,
-      topics,
-      disliked,
-      FEED_PAGE_SIZE,
-      topicsByLanguage,
-      page,
-      excluded,
-    );
-  }
-
-  const snap = await fetch("/feed.json", { cache: "no-store" });
-  if (!snap.ok) throw new Error("Feed snapshot unavailable");
-  const data = (await snap.json()) as { items?: FeedItem[] };
+  const bundled = await loadFeedCatalog();
   return selectFeedPage(
-    data.items ?? [],
+    bundled,
     languages,
     topics,
     disliked,
