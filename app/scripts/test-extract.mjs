@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
-import { extractArticle, extractImage, paragraphsFromHtml, paragraphsFromText, resolveImageUrl } from "../server/extract.mjs";
-import { decodeEntities, isReadableBody } from "../server/text.mjs";
+import { displayImageUrl, extractArticle, extractImage, paragraphsFromHtml, paragraphsFromText, resolveImageUrl } from "../server/extract.mjs";
+import { canonicalUrl, decodeEntities, isChallengeText, isReadableBody } from "../server/text.mjs";
 
 assert.equal(decodeEntities("continent&#x2019;s economic and&hellip;"), "continent’s economic and…");
 assert.equal(isReadableBody("continent&#x2019;s economic and&#x2026;"), false);
@@ -33,5 +33,26 @@ const rss = paragraphsFromText(
 );
 assert.equal(rss.length, 1);
 assert.equal(paragraphsFromHtml("<div>cookie subscribe newsletter</div>").length, 0);
+assert.equal(isChallengeText("为保障您的访问安全，系统正在检测当前网络环境，该过程通常需要几秒钟，请耐心等待"), true);
+assert.equal(isReadableBody("为保障您的访问安全，系统正在检测当前网络环境，该过程通常需要几秒钟，请耐心等待"), false);
+assert.equal(
+  canonicalUrl("http://go.rss.sina.com.cn/redirect.php?url=http://sports.sina.com.cn/g/laliga/2018-09-23/doc-ifxeuwwr7344441.shtml"),
+  "http://sports.sina.com.cn/g/laliga/2018-09-23/doc-ifxeuwwr7344441.shtml",
+);
+assert.equal(
+  displayImageUrl("http://politics.people.com.cn/mediafile/pic/BIG/20250605/27/5808550813169132831.png"),
+  "https://www.people.com.cn/mediafile/pic/BIG/20250605/27/5808550813169132831.png",
+);
+assert.equal(
+  extractImage(
+    '<img src="/img/logo.png"><img src="/mediafile/pic/BIG/20250605/27/5808550813169132831.png">',
+    "http://politics.people.com.cn/n1/2025/0605/c1001-40494898.html",
+  ),
+  "https://www.people.com.cn/mediafile/pic/BIG/20250605/27/5808550813169132831.png",
+);
+assert.equal(
+  extractImage('<img src="/img/2020peopleindex/img/dyz/01.png">', "http://edu.people.com.cn/n1/2016/0405/c1006-28250127.html"),
+  "",
+);
 
 console.log("extract helpers ok");

@@ -8,7 +8,7 @@ const config: CapacitorConfig = {
     androidScheme: "https",
   },
   android: {
-    allowMixedContent: false,
+    allowMixedContent: true,
   },
   // Native HTTP bypasses WebView CORS for NewsAPI.ai on device.
   plugins: {

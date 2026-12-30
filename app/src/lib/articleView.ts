@@ -1,4 +1,7 @@
 import { Capacitor, CapacitorHttp } from "@capacitor/core";
+import type { FeedItem } from "../data/content";
+import { isChallengeHtml, isChallengeText, readableParagraphs } from "./challenge";
+import { displayMediaUrl, normalizePublisherUrl } from "./publisherUrl";
 
 function escapeAttr(value: string): string {
   return value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
@@ -97,6 +100,7 @@ export function prepareArticleHtml(html: string, pageUrl: string): string {
   let next = html;
   next = next.replace(/<meta[^>]+http-equiv=["']?Content-Security-Policy["']?[^>]*>/gi, "");
   next = next.replace(/<meta[^>]+http-equiv=["']?X-Frame-Options["']?[^>]*>/gi, "");
+  next = next.replace(/<meta[^>]+name=["']?router-uri["']?[^>]*>/gi, "");
   if (isMediumPage(next, pageUrl)) next = stripMediumApp(next);
   const head = `<meta http-equiv="Content-Security-Policy" content="sandbox allow-scripts allow-forms"><base href="${escapeAttr(pageUrl)}">${URL_SHIM}${STORAGE_SHIM}`;
   if (/<head[^>]*>/i.test(next)) next = next.replace(/<head[^>]*>/i, (tag) => `${tag}${head}`);
@@ -109,25 +113,136 @@ function looksLikeAppShell(html: string): boolean {
   return html.includes('id="root"') && (html.includes("Polyjournal") || html.includes("Currents"));
 }
 
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function readerDocument(item: FeedItem, paragraphs: string[]): string {
+  const image = displayMediaUrl(item.imageUrl);
+  const showImage = image && !image.includes("sample-article");
+  const body = paragraphs.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("");
+  return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>
+    body{margin:0;padding:20px 18px 48px;color:#10231f;font:17px/1.65 Figtree,system-ui,sans-serif;background:#fff}
+    h1{font-size:1.35rem;line-height:1.35;margin:0 0 8px}
+    .meta{color:#2a4540;font-size:.85rem;margin:0 0 16px}
+    img{display:block;width:100%;height:auto;border-radius:12px;margin:0 0 16px;background:#e8f0ec}
+    p{margin:0 0 14px}
+  </style></head><body>
+    <h1>${escapeHtml(item.title)}</h1>
+    <p class="meta">${escapeHtml(item.source)}</p>
+    ${showImage ? `<img src="${escapeHtml(image)}" alt="" referrerpolicy="no-referrer">` : ""}
+    ${body}
+    ${SELECTION_BRIDGE}
+  </body></html>`;
+}
+
+function krItemId(pageUrl: string): { id: string; kind: "article" | "newsflash" } | null {
+  try {
+    const url = new URL(pageUrl);
+    if (!url.hostname.endsWith("36kr.com")) return null;
+    const match = url.pathname.match(/\/(p|newsflashes)\/(\d+)/);
+    if (!match) return null;
+    return { id: match[2], kind: match[1] === "newsflashes" ? "newsflash" : "article" };
+  } catch {
+    return null;
+  }
+}
+
+async function loadKrArticle(pageUrl: string): Promise<{ paragraphs: string[]; imageUrl: string } | null> {
+  const target = krItemId(pageUrl);
+  if (!target) return null;
+  const endpoint =
+    target.kind === "newsflash"
+      ? "https://gateway.36kr.com/api/mis/page/newsflash"
+      : "https://gateway.36kr.com/api/mis/page/article";
+  try {
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        partner_id: "web",
+        timestamp: Date.now(),
+        param: { itemId: Number(target.id), siteId: 1, platformId: 2 },
+      }),
+      signal: AbortSignal.timeout(12000),
+    });
+    if (!response.ok) return null;
+    const payload = (await response.json()) as {
+      data?: { widgetContent?: string; popinImage?: string; summary?: string };
+    };
+    const html = String(payload.data?.widgetContent || payload.data?.summary || "");
+    const paragraphs = readableParagraphs(
+      html
+        .replace(/<script[\s\S]*?<\/script>/gi, " ")
+        .split(/<\/p>|<br\s*\/?>/i)
+        .map((block) => block.replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim())
+        .filter((block) => block.length >= 16),
+    ).slice(0, 8);
+    if (!paragraphs.length && html.trim()) paragraphs.push(html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim());
+    if (!paragraphs.length || paragraphs.some((paragraph) => isChallengeText(paragraph))) return null;
+    return { paragraphs, imageUrl: String(payload.data?.popinImage || "") };
+  } catch {
+    return null;
+  }
+}
+
+async function readerFallback(item: FeedItem | null, pageUrl: string) {
+  if (!item) return null;
+  let paragraphs = readableParagraphs(item.paragraphs);
+  let imageUrl = item.imageUrl;
+  if (!paragraphs.length || krItemId(pageUrl)) {
+    const recovered = await loadKrArticle(pageUrl);
+    if (recovered) {
+      paragraphs = recovered.paragraphs;
+      if (recovered.imageUrl) imageUrl = recovered.imageUrl;
+    }
+  }
+  if (!paragraphs.length) return null;
+  return { kind: "srcdoc" as const, srcdoc: readerDocument({ ...item, imageUrl }, paragraphs) };
+}
+
+function publisherHtmlUsable(html: string): boolean {
+  return Boolean(html.trim()) && !looksLikeAppShell(html) && !isChallengeHtml(html);
+}
+
+function leavesForApp(html: string): boolean {
+  return /sinanews:\/\//i.test(html) || /name=["']?router-uri["']?/i.test(html);
+}
+
+async function fetchNativeHtml(pageUrl: string): Promise<string> {
+  const response = await CapacitorHttp.get({
+    url: pageUrl,
+    headers: { Accept: "text/html,application/xhtml+xml" },
+    responseType: "text",
+  });
+  const html = typeof response.data === "string" ? response.data : "";
+  if (response.status >= 200 && response.status < 400 && publisherHtmlUsable(html)) return html;
+  return "";
+}
+
 export async function loadArticleDocument(
   id: string,
   pageUrl: string,
+  item: FeedItem | null = null,
 ): Promise<{ kind: "src"; src: string } | { kind: "srcdoc"; srcdoc: string } | null> {
+  const targetUrl = normalizePublisherUrl(pageUrl) || pageUrl;
+  const sinaHost = /(^|\.)sina\.(com\.)?cn$/i.test(new URL(targetUrl).hostname);
+  if (sinaHost) {
+    const reader = await readerFallback(item, targetUrl);
+    if (reader) return reader;
+  }
   if (Capacitor.isNativePlatform()) {
     try {
-      const response = await CapacitorHttp.get({
-        url: pageUrl,
-        headers: { Accept: "text/html,application/xhtml+xml" },
-        responseType: "text",
-      });
-      const html = typeof response.data === "string" ? response.data : "";
-      if (response.status >= 200 && response.status < 400 && html.trim()) {
-        return { kind: "srcdoc", srcdoc: prepareArticleHtml(html, pageUrl) };
-      }
+      const html = (await fetchNativeHtml(targetUrl)) || (targetUrl !== pageUrl ? await fetchNativeHtml(pageUrl) : "");
+      if (html && !leavesForApp(html)) return { kind: "srcdoc", srcdoc: prepareArticleHtml(html, targetUrl) };
     } catch {
-      return null;
+      // Fall through to the in-app reader when the publisher page cannot be fetched.
     }
-    return null;
+    return readerFallback(item, targetUrl);
   }
 
   try {
@@ -137,13 +252,25 @@ export async function loadArticleDocument(
     });
     const type = response.headers.get("content-type") || "";
     const html = await response.text();
-    if (response.ok && type.includes("text/html") && html.trim() && !looksLikeAppShell(html)) {
+    if (response.ok && type.includes("text/html") && publisherHtmlUsable(html) && !leavesForApp(html)) {
       return { kind: "src", src: `/api/article-view/${encodeURIComponent(id)}` };
+    }
+    if (response.ok && leavesForApp(html)) {
+      const reader = await readerFallback(item, targetUrl);
+      if (reader) return reader;
     }
   } catch {
     // Static hosting has no article proxy.
   }
 
+  const pageIsHttp = targetUrl.startsWith("http:");
+  const appIsHttps = typeof location !== "undefined" && location.protocol === "https:";
+  if (krItemId(targetUrl) || sinaHost || (pageIsHttp && appIsHttps)) {
+    const reader = await readerFallback(item, targetUrl);
+    if (reader) return reader;
+    if (krItemId(targetUrl)) return null;
+  }
+
   // Some publishers allow framing. Sites that send X-Frame-Options still need the proxy or the native fetch.
-  return { kind: "src", src: pageUrl };
+  return { kind: "src", src: targetUrl };
 }

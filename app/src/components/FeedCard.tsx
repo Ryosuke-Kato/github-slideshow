@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import type { FeedItem } from "../data/content";
 import { useApp } from "../context/AppContext";
-import { SAMPLE_IMAGE, thumbnailSrc } from "../lib/media";
+import { SAMPLE_IMAGE, thumbnailCandidates, thumbnailSrc } from "../lib/media";
 import { ReactionButtons } from "./ReactionButtons";
 
 interface FeedCardProps {
@@ -23,8 +23,10 @@ function formatTime(iso: string): string {
 export function FeedCard({ item }: FeedCardProps) {
   const { markRead } = useApp();
   const [imageSrc, setImageSrc] = useState(() => thumbnailSrc(item.imageUrl));
+  const [imageAttempt, setImageAttempt] = useState(0);
   useEffect(() => {
     setImageSrc(thumbnailSrc(item.imageUrl));
+    setImageAttempt(0);
   }, [item.imageUrl]);
   return (
     <article className="feed-card" data-type="news">
@@ -38,8 +40,12 @@ export function FeedCard({ item }: FeedCardProps) {
           src={imageSrc}
           alt=""
           loading="lazy"
+          referrerPolicy="no-referrer"
           onError={() => {
-            if (imageSrc !== SAMPLE_IMAGE) setImageSrc(SAMPLE_IMAGE);
+            const candidates = thumbnailCandidates(item.imageUrl);
+            const next = candidates[imageAttempt + 1] || SAMPLE_IMAGE;
+            setImageAttempt((attempt) => attempt + 1);
+            if (next !== imageSrc) setImageSrc(next);
           }}
         />
       </Link>

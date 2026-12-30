@@ -96,7 +96,7 @@ export function ArticlePage() {
       setFailed(catalogReady);
       return;
     }
-    void loadArticleDocument(item.id, url).then((doc) => {
+    void loadArticleDocument(item.id, url, item).then((doc) => {
       if (cancelled) return;
       if (!doc) {
         setFailed(true);

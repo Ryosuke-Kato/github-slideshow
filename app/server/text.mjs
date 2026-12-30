@@ -70,8 +70,24 @@ export function decodeEntities(value) {
     .replace(/&([a-z]+);/gi, (match, name) => NAMED_ENTITIES[name.toLowerCase()] ?? match);
 }
 
+const CHALLENGE_MARKERS = [
+  "火山引擎",
+  "正在进行安全检测",
+  "为保障您的访问安全",
+  "__waf_verification_challenge",
+  "Just a moment...",
+  "cf-browser-verification",
+  "challenge-platform",
+];
+
+export function isChallengeText(value) {
+  const text = String(value || "");
+  return CHALLENGE_MARKERS.some((marker) => text.includes(marker)) || (text.includes("请耐心等待") && text.includes("安全检测"));
+}
+
 export function isReadableBody(text) {
   const value = String(text || "").replace(/\s+/g, " ").trim();
+  if (isChallengeText(value)) return false;
   if (value.length < 24) return false;
   if (/\uFFFD/.test(value)) return false;
   if (/&#x?[0-9a-f]+;/i.test(value)) return false;
@@ -97,7 +113,11 @@ export function cleanHeadline(raw) {
 
 export function canonicalUrl(raw) {
   try {
-    const url = new URL(String(raw));
+    let url = new URL(String(raw));
+    if (url.hostname === "go.rss.sina.com.cn") {
+      const inner = url.searchParams.get("url");
+      if (inner) url = new URL(inner);
+    }
     if (url.protocol !== "http:" && url.protocol !== "https:") return "";
     url.hash = "";
     for (const key of [...url.searchParams.keys()]) {
