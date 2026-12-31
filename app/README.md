@@ -51,7 +51,7 @@ GitHub Actions → **Android test APK** builds the current version and uploads `
 
 ## iOS / TestFlight (Capacitor)
 
-Bundle id: `com.currents.news` · Display name: Polyjournal
+Bundle id: `com.polyjournal.news` · Display name: Polyjournal
 
 This repo includes the Capacitor `ios/` project. **Archiving and TestFlight upload require a Mac with Xcode** and an Apple Developer Program membership (not available on the Linux Cloud Agent).
 
@@ -64,7 +64,7 @@ npm run ios:prepare
 
 ### Upload from a Mac
 
-1. Create the app in [App Store Connect](https://appstoreconnect.apple.com) with bundle id `com.currents.news` if it does not exist.
+1. Create the app in [App Store Connect](https://appstoreconnect.apple.com) with bundle id `com.polyjournal.news` if it does not exist.
 2. Open Xcode: `npm run ios:open`
 3. Signing & Capabilities → select your Team (automatic signing is fine for TestFlight).
 4. Product → Archive → Distribute App → App Store Connect → upload.
