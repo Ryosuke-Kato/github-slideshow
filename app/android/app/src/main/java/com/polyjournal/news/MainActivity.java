@@ -1,4 +1,4 @@
-package com.currents.news;
+package com.polyjournal.news;
 
 import com.getcapacitor.BridgeActivity;
 

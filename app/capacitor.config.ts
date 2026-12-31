@@ -1,7 +1,7 @@
 import type { CapacitorConfig } from "@capacitor/cli";
 
 const config: CapacitorConfig = {
-  appId: "com.currents.news",
+  appId: "com.polyjournal.news",
   appName: "Polyjournal",
   webDir: "dist",
   server: {

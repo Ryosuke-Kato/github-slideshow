@@ -26,10 +26,10 @@ def testKeystore = file(testStoreFile)
 def hasTestSigning = testKeystore.exists() && testStorePassword && testKeyPassword
 
 android {
-    namespace = "com.currents.news"
+    namespace = "com.polyjournal.news"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.currents.news"
+        applicationId "com.polyjournal.news"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode currentsVersionCode
