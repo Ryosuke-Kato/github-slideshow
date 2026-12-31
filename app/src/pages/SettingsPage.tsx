@@ -146,6 +146,16 @@ export function SettingsPage() {
         ) : null}
       </section>
 
+      <section className="tag-section">
+        <div className="tag-section__head">
+          <h2>{copy.chromeExtension}</h2>
+          <p>{copy.chromeExtensionHint}</p>
+        </div>
+        <a className="settings-download" href="/polyjournal-save.zip" download="polyjournal-save.zip">
+          {copy.chromeExtensionDownload}
+        </a>
+      </section>
+
       <NotificationSettings />
 
       {Capacitor.isNativePlatform() ? (

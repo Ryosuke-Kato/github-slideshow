@@ -20,7 +20,7 @@ The API listens on port 8787. Vite proxies `/api` to it.
 
 ## Chrome extension
 
-Load the unpacked extension in `chrome-extension/`. Select text on a webpage, right-click, and choose **save to Current**. Open Polyjournal to see the text in Saved phrases. Details are in `chrome-extension/README.md`.
+Setting includes a download for **Polyjournal Save**. Unzip it and load the `polyjournal-save` folder in Chrome. You can also load `chrome-extension/` unpacked. Select text on a webpage, right-click, and choose **Save to Polyjournal**. Open Polyjournal to see the text in Saved phrases. Details are in `chrome-extension/README.md`.
 
 ## Content pipeline
 

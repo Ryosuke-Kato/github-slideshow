@@ -68,6 +68,9 @@ export type UiCopy = {
   watchUnavailable: string;
   selectToTranslate: string;
   translateDisclosure: string;
+  chromeExtension: string;
+  chromeExtensionHint: string;
+  chromeExtensionDownload: string;
   notification: string;
   notificationHint: string;
   notificationOn: string;
@@ -160,6 +163,10 @@ const EN: UiCopy = {
   watchUnavailable: "Watch unavailable",
   selectToTranslate: "Select any sentence to translate it into your first language.",
   translateDisclosure: "Selected text is sent to MyMemory for translation.",
+  chromeExtension: "Chrome extension",
+  chromeExtensionHint:
+    "Download Polyjournal Save, unzip it, then load the polyjournal-save folder in Chrome. Select text on a webpage and choose Save to Polyjournal.",
+  chromeExtensionDownload: "Download Chrome extension",
   notification: "Notification",
   notificationHint: "Set a routine reminder to read articles.",
   notificationOn: "On",
@@ -249,6 +256,10 @@ const FR: UiCopy = {
   watchUnavailable: "Vidéos indisponibles",
   selectToTranslate: "Sélectionnez une phrase pour la traduire dans votre première langue.",
   translateDisclosure: "Le texte sélectionné est envoyé à MyMemory pour traduction.",
+  chromeExtension: "Extension Chrome",
+  chromeExtensionHint:
+    "Téléchargez Polyjournal Save, décompressez le fichier, puis chargez le dossier polyjournal-save dans Chrome. Sélectionnez du texte sur une page et choisissez Save to Polyjournal.",
+  chromeExtensionDownload: "Télécharger l’extension Chrome",
   notification: "Notification",
   notificationHint: "Réglez un rappel pour lire des articles.",
   notificationOn: "Activé",
@@ -354,6 +365,10 @@ const ZH: UiCopy = {
   friday: "星期五",
   saturday: "星期六",
   sunday: "星期日",
+  chromeExtension: "Chrome 扩展",
+  chromeExtensionHint:
+    "下载 Polyjournal Save，解压后在 Chrome 中加载 polyjournal-save 文件夹。在网页上选中文字，然后选择 Save to Polyjournal。",
+  chromeExtensionDownload: "下载 Chrome 扩展",
 };
 
 const ES: UiCopy = {
@@ -443,6 +458,10 @@ const ES: UiCopy = {
   friday: "Viernes",
   saturday: "Sábado",
   sunday: "Domingo",
+  chromeExtension: "Extensión de Chrome",
+  chromeExtensionHint:
+    "Descarga Polyjournal Save, descomprime el archivo y carga la carpeta polyjournal-save en Chrome. Selecciona texto en una página y elige Save to Polyjournal.",
+  chromeExtensionDownload: "Descargar extensión de Chrome",
 };
 
 const JA: UiCopy = {
@@ -532,6 +551,10 @@ const JA: UiCopy = {
   friday: "金曜日",
   saturday: "土曜日",
   sunday: "日曜日",
+  chromeExtension: "Chrome 拡張機能",
+  chromeExtensionHint:
+    "Polyjournal Save をダウンロードして解凍し、Chrome で polyjournal-save フォルダを読み込みます。ウェブページの文字を選択して Save to Polyjournal を選びます。",
+  chromeExtensionDownload: "Chrome 拡張機能をダウンロード",
 };
 
 const DE: UiCopy = {
@@ -619,6 +642,10 @@ const DE: UiCopy = {
   friday: "Freitag",
   saturday: "Samstag",
   sunday: "Sonntag",
+  chromeExtension: "Chrome-Erweiterung",
+  chromeExtensionHint:
+    "Laden Sie Polyjournal Save herunter, entpacken Sie die Datei und laden Sie den Ordner polyjournal-save in Chrome. Markieren Sie Text auf einer Webseite und wählen Sie Save to Polyjournal.",
+  chromeExtensionDownload: "Chrome-Erweiterung herunterladen",
 };
 
 const IT: UiCopy = {
@@ -706,6 +733,10 @@ const IT: UiCopy = {
   friday: "Venerdì",
   saturday: "Sabato",
   sunday: "Domenica",
+  chromeExtension: "Estensione Chrome",
+  chromeExtensionHint:
+    "Scarica Polyjournal Save, decomprimi il file e carica la cartella polyjournal-save in Chrome. Seleziona il testo in una pagina e scegli Save to Polyjournal.",
+  chromeExtensionDownload: "Scarica l’estensione Chrome",
 };
 
 const PT: UiCopy = {
@@ -793,6 +824,10 @@ const PT: UiCopy = {
   friday: "Sexta-feira",
   saturday: "Sábado",
   sunday: "Domingo",
+  chromeExtension: "Extensão do Chrome",
+  chromeExtensionHint:
+    "Descarregue o Polyjournal Save, extraia o ficheiro e carregue a pasta polyjournal-save no Chrome. Selecione texto numa página e escolha Save to Polyjournal.",
+  chromeExtensionDownload: "Descarregar extensão do Chrome",
 };
 
 const BY_LANGUAGE: Record<string, UiCopy> = {

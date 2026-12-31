@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Polyjournal Save",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Save selected webpage text to Polyjournal.",
   "permissions": ["contextMenus", "storage"],
   "host_permissions": [
