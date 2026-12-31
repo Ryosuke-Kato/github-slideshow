@@ -1,8 +1,21 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { isChallengeText, isSafeHttpUrl } from "./text.mjs";
+import { isSafeHttpUrl } from "./text.mjs";
 import { fetchKrArticleDetails } from "./extract.mjs";
+import {
+  hkoForecastFeedUrl,
+  hkoForecastHtml,
+  isChallengeInterstitial,
+  isPublisherHomepage,
+  mobileAlternateUrl,
+  pageLooksMissing,
+  pinViewport,
+  preferredArticleUrl,
+  publisherPageReadable,
+  sanitizePublisherHtml,
+} from "../src/lib/mobileArticle.ts";
+import { normalizePublisherUrl } from "../src/lib/publisherUrl.ts";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PAGE_HEADERS = {
@@ -127,9 +140,11 @@ export function prepareArticleHtml(html, pageUrl) {
   next = next.replace(/<meta[^>]+http-equiv=["']?X-Frame-Options["']?[^>]*>/gi, "");
   next = next.replace(/<meta[^>]+name=["']?router-uri["']?[^>]*>/gi, "");
   if (isMediumPage(next, pageUrl)) next = stripMediumApp(next);
+  next = sanitizePublisherHtml(next, pageUrl);
   const head = `<meta http-equiv="Content-Security-Policy" content="sandbox allow-scripts allow-forms"><base href="${escapeAttr(pageUrl)}">${URL_SHIM}${STORAGE_SHIM}`;
   if (/<head[^>]*>/i.test(next)) next = next.replace(/<head[^>]*>/i, (tag) => `${tag}${head}`);
   else next = `${head}${next}`;
+  next = pinViewport(next);
   if (/<\/body>/i.test(next)) return next.replace(/<\/body>/i, `${SELECTION_BRIDGE}</body>`);
   return `${next}${SELECTION_BRIDGE}`;
 }
@@ -167,40 +182,85 @@ function snapshotItems() {
 export function findArticleUrl(id, catalog) {
   const item =
     catalog.find((entry) => entry.id === id) || snapshotItems().find((entry) => entry.id === id);
-  const url = item?.url || "";
+  const url = normalizePublisherUrl(item?.url || "") || item?.url || "";
   return isPublicHttpUrl(url) ? url : "";
 }
 
-export async function fetchArticleHtml(pageUrl) {
+async function fetchRawArticle(pageUrl) {
   if (!isPublicHttpUrl(pageUrl)) return null;
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 12000);
-  try {
-    const res = await fetch(pageUrl, {
-      signal: controller.signal,
-      headers: PAGE_HEADERS,
-      redirect: "follow",
-    });
-    const finalUrl = res.url || pageUrl;
-    if (!res.ok || !isPublicHttpUrl(finalUrl)) return null;
-    const type = res.headers.get("content-type") || "";
-    if (type && !/html|xml|text\/plain/i.test(type)) return null;
-    const html = decodeHtml(Buffer.from(await res.arrayBuffer()), res.headers.get("content-type") || "").slice(0, MAX_HTML);
-    if (!html.trim()) return null;
-    if (isChallengeText(html)) {
-      const recovered = await fetchKrArticleDetails(finalUrl);
-      if (!recovered?.paragraphs?.length) return null;
-      const image = recovered.imageUrl
-        ? `<img src="${escapeAttr(recovered.imageUrl)}" alt="" referrerpolicy="no-referrer">`
-        : "";
-      const body = recovered.paragraphs.map((paragraph) => `<p>${escapeAttr(paragraph)}</p>`).join("");
-      const article = `<!doctype html><html><head><meta charset="utf-8"><title>36氪</title></head><body>${image}${body}</body></html>`;
-      return { html: prepareArticleHtml(article, finalUrl), url: finalUrl };
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 22000);
+    try {
+      const res = await fetch(pageUrl, {
+        signal: controller.signal,
+        headers: PAGE_HEADERS,
+        redirect: "follow",
+      });
+      const finalUrl = res.url || pageUrl;
+      if (!res.ok || !isPublicHttpUrl(finalUrl)) {
+        if (attempt === 0 && (res.status === 403 || res.status === 429 || res.status >= 500)) {
+          await new Promise((resolve) => setTimeout(resolve, 800));
+          continue;
+        }
+        return null;
+      }
+      const type = res.headers.get("content-type") || "";
+      if (type && !/html|xml|text\/plain/i.test(type)) return null;
+      const html = decodeHtml(Buffer.from(await res.arrayBuffer()), res.headers.get("content-type") || "").slice(0, MAX_HTML);
+      if (!html.trim() || pageLooksMissing(html)) return null;
+      return { html, url: finalUrl };
+    } catch {
+      if (attempt === 1) return null;
+    } finally {
+      clearTimeout(timer);
     }
-    return { html: prepareArticleHtml(html, finalUrl), url: finalUrl };
-  } catch {
-    return null;
-  } finally {
-    clearTimeout(timer);
   }
+  return null;
+}
+
+async function fetchHkoForecast(pageUrl) {
+  const feedUrl = hkoForecastFeedUrl(pageUrl);
+  if (!feedUrl) return null;
+  const feed = await fetchRawArticle(feedUrl);
+  const html = feed ? hkoForecastHtml(feed.html, pageUrl) : "";
+  return html ? { html, url: pageUrl } : null;
+}
+
+async function fetchPublisherPage(pageUrl) {
+  const normalized = normalizePublisherUrl(pageUrl) || pageUrl;
+  const forecast = await fetchHkoForecast(normalized);
+  if (forecast) return forecast;
+  const preferred = preferredArticleUrl(normalized);
+  let page = await fetchRawArticle(preferred);
+  if (!page && preferred !== normalized) page = await fetchRawArticle(normalized);
+  if (!page) return null;
+  if (isPublisherHomepage(page.url, normalized) && preferred !== normalized) {
+    const original = await fetchRawArticle(normalized);
+    if (original && !isPublisherHomepage(original.url, normalized)) page = original;
+  }
+  if (!page || isPublisherHomepage(page.url, normalized) || !publisherPageReadable(page.html)) return null;
+
+  const alternate = mobileAlternateUrl(page.html, page.url);
+  if (alternate && alternate !== page.url && isPublicHttpUrl(alternate)) {
+    const mobile = await fetchRawArticle(alternate);
+    if (mobile && !isPublisherHomepage(mobile.url, normalized) && publisherPageReadable(mobile.html)) page = mobile;
+  }
+  return page;
+}
+
+export async function fetchArticleHtml(pageUrl) {
+  const page = await fetchPublisherPage(pageUrl);
+  if (!page) return null;
+  if (isChallengeInterstitial(page.html)) {
+    const recovered = await fetchKrArticleDetails(page.url);
+    if (!recovered?.paragraphs?.length) return null;
+    const image = recovered.imageUrl
+      ? `<img src="${escapeAttr(recovered.imageUrl)}" alt="" referrerpolicy="no-referrer">`
+      : "";
+    const body = recovered.paragraphs.map((paragraph) => `<p>${escapeAttr(paragraph)}</p>`).join("");
+    const article = `<!doctype html><html><head><meta charset="utf-8"><title>36氪</title></head><body>${image}${body}</body></html>`;
+    return { html: prepareArticleHtml(article, page.url), url: page.url };
+  }
+  return { html: prepareArticleHtml(page.html, page.url), url: page.url };
 }

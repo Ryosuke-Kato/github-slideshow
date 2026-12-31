@@ -21,5 +21,7 @@ export function isChallengeHtml(html: string | undefined): boolean {
 }
 
 export function readableParagraphs(paragraphs: string[] | undefined): string[] {
-  return (paragraphs || []).map((paragraph) => paragraph.trim()).filter((paragraph) => paragraph && !isChallengeText(paragraph));
+  return (paragraphs || [])
+    .map((paragraph) => paragraph.trim())
+    .filter((paragraph) => paragraph && !isChallengeText(paragraph) && !/googletag|document\.write\s*\(|window\.[A-Za-z_$][\w$]*\s*=/.test(paragraph));
 }

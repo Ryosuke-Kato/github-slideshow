@@ -3,7 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import type { FeedItem } from "../data/content";
 import { ArticleTranslateTab } from "../components/ArticleTranslateTab";
 import { useApp } from "../context/AppContext";
-import { loadArticleDocument } from "../lib/articleView";
+import { loadArticleDocument, readerArticleDocument } from "../lib/articleView";
 import { loadFeedCatalog } from "../lib/catalog";
 import {
   loadSavedPhrases,
@@ -110,15 +110,39 @@ export function ArticlePage() {
   }, [catalogReady, item, url]);
 
   useEffect(() => {
+    let settled = false;
+    const fallback = () => {
+      if (settled || !item || !url || frame?.kind === "srcdoc") return;
+      settled = true;
+      void readerArticleDocument(item, url).then((doc) => {
+        if (doc) setFrame(doc);
+      });
+    };
     const onMessage = (event: MessageEvent) => {
       if (event.source !== frameRef.current?.contentWindow) return;
-      if (!event.data || event.data.type !== "currents:selection") return;
+      if (!event.data) return;
+      if (event.data.type === "currents:article-ready") {
+        const length = Number(event.data.textLength || 0);
+        const missing = Boolean(event.data.missing);
+        if (!event.data.done || !item || !url || frame?.kind === "srcdoc") return;
+        if (!missing && length >= 40) {
+          settled = true;
+          return;
+        }
+        fallback();
+        return;
+      }
+      if (event.data.type !== "currents:selection") return;
       const text = String(event.data.text || "").trim().slice(0, 480);
       if (text.length >= 2) setSelectedText(text);
     };
     window.addEventListener("message", onMessage);
-    return () => window.removeEventListener("message", onMessage);
-  }, []);
+    const timer = frame?.kind === "src" ? window.setTimeout(fallback, 5200) : 0;
+    return () => {
+      window.removeEventListener("message", onMessage);
+      if (timer) window.clearTimeout(timer);
+    };
+  }, [frame?.kind, item, url]);
 
   const readFrameSelection = () => {
     try {

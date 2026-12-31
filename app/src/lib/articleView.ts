@@ -1,6 +1,18 @@
 import { Capacitor, CapacitorHttp } from "@capacitor/core";
 import type { FeedItem } from "../data/content";
-import { isChallengeHtml, isChallengeText, readableParagraphs } from "./challenge";
+import { isChallengeText, readableParagraphs } from "./challenge";
+import {
+  hkoForecastFeedUrl,
+  hkoForecastHtml,
+  isPublisherHomepage,
+  mobileAlternateUrl,
+  pageLooksMissing,
+  isChallengeInterstitial,
+  pinViewport,
+  preferredArticleUrl,
+  publisherPageReadable,
+  sanitizePublisherHtml,
+} from "./mobileArticle";
 import { displayMediaUrl, normalizePublisherUrl } from "./publisherUrl";
 
 function escapeAttr(value: string): string {
@@ -102,9 +114,11 @@ export function prepareArticleHtml(html: string, pageUrl: string): string {
   next = next.replace(/<meta[^>]+http-equiv=["']?X-Frame-Options["']?[^>]*>/gi, "");
   next = next.replace(/<meta[^>]+name=["']?router-uri["']?[^>]*>/gi, "");
   if (isMediumPage(next, pageUrl)) next = stripMediumApp(next);
+  next = sanitizePublisherHtml(next, pageUrl);
   const head = `<meta http-equiv="Content-Security-Policy" content="sandbox allow-scripts allow-forms"><base href="${escapeAttr(pageUrl)}">${URL_SHIM}${STORAGE_SHIM}`;
   if (/<head[^>]*>/i.test(next)) next = next.replace(/<head[^>]*>/i, (tag) => `${tag}${head}`);
   else next = `${head}${next}`;
+  next = pinViewport(next);
   if (/<\/body>/i.test(next)) return next.replace(/<\/body>/i, `${SELECTION_BRIDGE}</body>`);
   return `${next}${SELECTION_BRIDGE}`;
 }
@@ -206,22 +220,60 @@ async function readerFallback(item: FeedItem | null, pageUrl: string) {
 }
 
 function publisherHtmlUsable(html: string): boolean {
-  return Boolean(html.trim()) && !looksLikeAppShell(html) && !isChallengeHtml(html);
+  return Boolean(html.trim()) && !looksLikeAppShell(html) && !isChallengeInterstitial(html) && publisherPageReadable(html);
+}
+
+export async function readerArticleDocument(item: FeedItem | null, pageUrl: string) {
+  return readerFallback(item, pageUrl);
 }
 
 function leavesForApp(html: string): boolean {
   return /sinanews:\/\//i.test(html) || /name=["']?router-uri["']?/i.test(html);
 }
 
-async function fetchNativeHtml(pageUrl: string): Promise<string> {
+async function fetchNativeHtml(pageUrl: string): Promise<{ html: string; url: string }> {
   const response = await CapacitorHttp.get({
     url: pageUrl,
     headers: { Accept: "text/html,application/xhtml+xml" },
     responseType: "text",
   });
   const html = typeof response.data === "string" ? response.data : "";
-  if (response.status >= 200 && response.status < 400 && publisherHtmlUsable(html)) return html;
-  return "";
+  const finalUrl = typeof response.url === "string" && response.url ? response.url : pageUrl;
+  if (response.status >= 200 && response.status < 400 && html.trim() && !pageLooksMissing(html)) {
+    return { html, url: finalUrl };
+  }
+  return { html: "", url: finalUrl };
+}
+
+async function loadHkoForecast(pageUrl: string): Promise<{ html: string; url: string } | null> {
+  const feedUrl = hkoForecastFeedUrl(pageUrl);
+  if (!feedUrl) return null;
+  const feed = await fetchNativeHtml(feedUrl);
+  const html = feed.html ? hkoForecastHtml(feed.html, pageUrl) : "";
+  return html ? { html, url: pageUrl } : null;
+}
+
+async function loadNativePublisherPage(pageUrl: string): Promise<{ html: string; url: string } | null> {
+  const forecast = await loadHkoForecast(pageUrl);
+  if (forecast) return forecast;
+  const preferred = preferredArticleUrl(pageUrl);
+  let page = await fetchNativeHtml(preferred);
+  if (!page.html && preferred !== pageUrl) page = await fetchNativeHtml(pageUrl);
+  if (!page.html) return null;
+  if (isPublisherHomepage(page.url, pageUrl) && preferred !== pageUrl) {
+    const original = await fetchNativeHtml(pageUrl);
+    if (original.html && !isPublisherHomepage(original.url, pageUrl)) page = original;
+  }
+  if (!page.html || isPublisherHomepage(page.url, pageUrl)) return null;
+
+  const alternate = mobileAlternateUrl(page.html, page.url);
+  if (alternate && alternate !== page.url) {
+    const mobile = await fetchNativeHtml(alternate);
+    if (mobile.html && !isPublisherHomepage(mobile.url, pageUrl) && !pageLooksMissing(mobile.html) && publisherPageReadable(mobile.html)) {
+      page = mobile;
+    }
+  }
+  return page;
 }
 
 export async function loadArticleDocument(
@@ -237,8 +289,12 @@ export async function loadArticleDocument(
   }
   if (Capacitor.isNativePlatform()) {
     try {
-      const html = (await fetchNativeHtml(targetUrl)) || (targetUrl !== pageUrl ? await fetchNativeHtml(pageUrl) : "");
-      if (html && !leavesForApp(html)) return { kind: "srcdoc", srcdoc: prepareArticleHtml(html, targetUrl) };
+      const page =
+        (await loadNativePublisherPage(targetUrl)) ||
+        (targetUrl !== pageUrl ? await loadNativePublisherPage(pageUrl) : null);
+      if (page?.html && !leavesForApp(page.html) && publisherPageReadable(page.html)) {
+        return { kind: "srcdoc", srcdoc: prepareArticleHtml(page.html, page.url) };
+      }
     } catch {
       // Fall through to the in-app reader when the publisher page cannot be fetched.
     }
@@ -248,17 +304,15 @@ export async function loadArticleDocument(
   try {
     const response = await fetch(`/api/article-view/${encodeURIComponent(id)}`, {
       headers: { Accept: "text/html" },
-      signal: AbortSignal.timeout(15000),
+      signal: AbortSignal.timeout(28000),
     });
     const type = response.headers.get("content-type") || "";
     const html = await response.text();
     if (response.ok && type.includes("text/html") && publisherHtmlUsable(html) && !leavesForApp(html)) {
       return { kind: "src", src: `/api/article-view/${encodeURIComponent(id)}` };
     }
-    if (response.ok && leavesForApp(html)) {
-      const reader = await readerFallback(item, targetUrl);
-      if (reader) return reader;
-    }
+    const reader = await readerFallback(item, targetUrl);
+    if (reader) return reader;
   } catch {
     // Static hosting has no article proxy.
   }
@@ -270,6 +324,9 @@ export async function loadArticleDocument(
     if (reader) return reader;
     if (krItemId(targetUrl)) return null;
   }
+
+  const reader = await readerFallback(item, targetUrl);
+  if (reader) return reader;
 
   // Some publishers allow framing. Sites that send X-Frame-Options still need the proxy or the native fetch.
   return { kind: "src", src: targetUrl };
