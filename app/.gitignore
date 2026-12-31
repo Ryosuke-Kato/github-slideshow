@@ -15,6 +15,9 @@ dist-ssr
 # Build sideload APKs locally; do not ship binaries with the web app
 demo/*.apk
 
+# Staging folder used while packing the Chrome extension zip
+.chrome-extension-pack
+
 # Android test signing material stays local
 android/app/*.keystore
 android/keystore.properties

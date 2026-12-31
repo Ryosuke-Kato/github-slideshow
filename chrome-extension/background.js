@@ -7,7 +7,7 @@ function ensureMenu() {
     chrome.contextMenus.create(
       {
         id: MENU_ID,
-        title: "save to Current",
+        title: "Save to Polyjournal",
         contexts: ["selection"],
       },
       () => {
