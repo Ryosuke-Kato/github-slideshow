@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import type { FeedItem } from "../data/content";
 import { ArticleTranslateTab } from "../components/ArticleTranslateTab";
@@ -47,11 +47,7 @@ export function ArticlePage() {
   );
   const [failed, setFailed] = useState(false);
   const [selectedText, setSelectedText] = useState("");
-  const [phraseTranslation, setPhraseTranslation] = useState("");
   const [phrases, setPhrases] = useState<SavedPhrase[]>(() => loadSavedPhrases());
-  const onTranslation = useCallback((translation: string) => {
-    setPhraseTranslation(translation);
-  }, []);
   const [selectionArticleId, setSelectionArticleId] = useState(id);
   const frameRef = useRef<HTMLIFrameElement>(null);
   const boundDocument = useRef<Document | null>(null);
@@ -76,7 +72,6 @@ export function ArticlePage() {
   if (selectionArticleId !== id) {
     setSelectionArticleId(id);
     setSelectedText("");
-    setPhraseTranslation("");
   }
 
   useEffect(() => {
@@ -224,27 +219,6 @@ export function ArticlePage() {
       {item ? (
         <div className="article-guide">
           <p>{copy.selectToTranslate}</p>
-          <button
-            type="button"
-            className={`article-translate__save ${phraseSaved ? "is-on" : ""}`}
-            aria-label={phraseSaved ? copy.phraseSaved : copy.savePhrase}
-            aria-pressed={phraseSaved}
-            disabled={phraseSaved || !selectedText || !phraseTranslation.trim()}
-            onClick={() => savePhrase({ phrase: selectedText, translation: phraseTranslation })}
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              {phraseSaved ? (
-                <path d="M6 4h12a1 1 0 0 1 1 1v16l-7-4-7 4V5a1 1 0 0 1 1-1z" />
-              ) : (
-                <path
-                  d="M6 4h12a1 1 0 0 1 1 1v16l-7-4-7 4V5a1 1 0 0 1 1-1z"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                />
-              )}
-            </svg>
-          </button>
         </div>
       ) : null}
       {item && frame ? (
@@ -282,7 +256,6 @@ export function ArticlePage() {
           saved={phraseSaved}
           disclosureLabel={copy.translateDisclosure}
           onSave={savePhrase}
-          onTranslation={onTranslation}
         />
       ) : null}
     </div>

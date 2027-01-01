@@ -13,7 +13,6 @@ interface Props {
   saved: boolean;
   disclosureLabel: string;
   onSave: (payload: { phrase: string; translation: string }) => void;
-  onTranslation: (translation: string) => void;
 }
 
 export function ArticleTranslateTab({
@@ -28,7 +27,6 @@ export function ArticleTranslateTab({
   saved,
   disclosureLabel,
   onSave,
-  onTranslation,
 }: Props) {
   const [open, setOpen] = useState(true);
   const [translation, setTranslation] = useState("");
@@ -41,12 +39,10 @@ export function ArticleTranslateTab({
       setLoading(true);
       setError("");
       setTranslation("");
-      onTranslation("");
       try {
         const next = await translateText(selectedText, sourceLanguage, firstLanguage);
         if (!cancelled) {
           setTranslation(next);
-          onTranslation(next);
         }
       } catch {
         if (!cancelled) setError(errorLabel);
@@ -58,7 +54,7 @@ export function ArticleTranslateTab({
     return () => {
       cancelled = true;
     };
-  }, [errorLabel, firstLanguage, onTranslation, selectedText, sourceLanguage]);
+  }, [errorLabel, firstLanguage, selectedText, sourceLanguage]);
 
   if (!selectedText.trim()) return null;
 
