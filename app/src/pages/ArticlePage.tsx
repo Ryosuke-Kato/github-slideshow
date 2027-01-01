@@ -177,33 +177,13 @@ export function ArticlePage() {
           <p className="article-web__host">{url ? hostLabel(url) : item?.source || ""}</p>
         </div>
       </header>
-      {item && frame ? (
-        <iframe
-          ref={frameRef}
-          className="article-web__frame"
-          title={item.title}
-          src={frame.kind === "src" ? frame.src : undefined}
-          srcDoc={frame.kind === "srcdoc" ? frame.srcdoc : undefined}
-          referrerPolicy="no-referrer"
-          sandbox="allow-scripts allow-forms"
-          onLoad={readFrameSelection}
-        />
-      ) : (
-        <div className="empty-state">
-          <h2>{failed ? "Article unavailable" : copy.loading}</h2>
-          <p>
-            {failed
-              ? "This publisher page could not be opened in Polyjournal."
-              : "Opening the publisher page."}
-          </p>
-        </div>
-      )}
       {item ? (
         <ArticleTranslateTab
           key={selectedText}
           selectedText={selectedText}
           sourceLanguage={item.language}
           firstLanguage={settings.firstLanguage}
+          guideLabel={copy.selectToTranslate}
           translatingLabel={copy.flashTranslating}
           errorLabel={copy.flashTranslateFailed}
           playLabel={copy.flashSpeak}
@@ -228,6 +208,27 @@ export function ArticlePage() {
           }}
         />
       ) : null}
+      {item && frame ? (
+        <iframe
+          ref={frameRef}
+          className="article-web__frame"
+          title={item.title}
+          src={frame.kind === "src" ? frame.src : undefined}
+          srcDoc={frame.kind === "srcdoc" ? frame.srcdoc : undefined}
+          referrerPolicy="no-referrer"
+          sandbox="allow-scripts allow-forms"
+          onLoad={readFrameSelection}
+        />
+      ) : (
+        <div className="empty-state">
+          <h2>{failed ? "Article unavailable" : copy.loading}</h2>
+          <p>
+            {failed
+              ? "This publisher page could not be opened in Polyjournal."
+              : "Opening the publisher page."}
+          </p>
+        </div>
+      )}
     </div>
   );
 }

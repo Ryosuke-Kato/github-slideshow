@@ -1340,44 +1340,42 @@ html.native-app .page--reel {
   flex: 0 0 auto;
   z-index: 6;
   background: #fff;
-  border-top: 1px solid var(--line);
-  box-shadow: 0 -10px 28px rgba(16, 35, 31, 0.12);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 8px 18px rgba(16, 35, 31, 0.06);
 }
 
-.article-translate__toggle {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  height: 28px;
-  border: 0;
-  background: transparent;
-  color: var(--ink-soft);
-  font-size: 1rem;
-}
-
-.article-translate__body {
-  max-height: 38vh;
-  overflow: auto;
-  padding: 0 16px 14px;
-}
-
-.article-translate__selected {
+.article-translate__guide {
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 10px;
-  align-items: start;
+  align-items: center;
+  padding: 10px 14px;
 }
 
-.article-translate__selected p,
+.article-translate__guide p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.article-translate.is-open .article-translate__guide p {
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.article-translate__body {
+  max-height: 28vh;
+  overflow: auto;
+  padding: 0 14px 12px;
+}
+
 .article-translate__result p {
   margin: 0;
   line-height: 1.4;
   overflow-wrap: anywhere;
-}
-
-.article-translate__selected p {
-  font-size: 0.95rem;
-  font-weight: 700;
 }
 
 .article-translate__icons {
@@ -1419,9 +1417,7 @@ html.native-app .page--reel {
 }
 
 .article-translate__result {
-  margin-top: 10px;
-  padding-top: 10px;
-  border-top: 1px solid var(--line);
+  padding-top: 2px;
   color: var(--ink-soft);
   font-size: 0.92rem;
 }
