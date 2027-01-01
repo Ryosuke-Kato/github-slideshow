@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import type { FeedItem } from "../data/content";
 import { ArticleTranslateTab } from "../components/ArticleTranslateTab";
@@ -34,7 +34,7 @@ function hostLabel(raw: string): string {
 
 export function ArticlePage() {
   const { id = "" } = useParams();
-  const { feed, savedItems, markRead, settings } = useApp();
+  const { feed, savedItems, markRead, settings, isSaved, toggleSaved } = useApp();
   const copy = uiCopyFor(settings.firstLanguage);
   const [catalog, setCatalog] = useState<FeedItem[]>([]);
   const [catalogReady, setCatalogReady] = useState(false);
@@ -47,14 +47,36 @@ export function ArticlePage() {
   );
   const [failed, setFailed] = useState(false);
   const [selectedText, setSelectedText] = useState("");
+  const [phraseTranslation, setPhraseTranslation] = useState("");
   const [phrases, setPhrases] = useState<SavedPhrase[]>(() => loadSavedPhrases());
+  const onTranslation = useCallback((translation: string) => {
+    setPhraseTranslation(translation);
+  }, []);
   const [selectionArticleId, setSelectionArticleId] = useState(id);
   const frameRef = useRef<HTMLIFrameElement>(null);
   const boundDocument = useRef<Document | null>(null);
+  const phraseSaved = Boolean(
+    item && selectedText && phrases.some((entry) => entry.id === makePhraseId(selectedText, item.language)),
+  );
+  const savePhrase = (payload: { phrase: string; translation: string }) => {
+    if (!item) return;
+    const next = upsertSavedPhrase(phrases, {
+      phrase: payload.phrase,
+      translation: payload.translation,
+      language: item.language,
+      firstLanguage: settings.firstLanguage,
+      sourceItemId: item.id,
+      sourceTitle: item.title,
+    });
+    saveSavedPhrases(next);
+    setPhrases(next);
+    window.dispatchEvent(new Event("currents:phrases-changed"));
+  };
 
   if (selectionArticleId !== id) {
     setSelectionArticleId(id);
     setSelectedText("");
+    setPhraseTranslation("");
   }
 
   useEffect(() => {
@@ -176,37 +198,54 @@ export function ArticlePage() {
           <p className="article-web__title">{item?.title || "Article"}</p>
           <p className="article-web__host">{url ? hostLabel(url) : item?.source || ""}</p>
         </div>
+        {item ? (
+          <button
+            type="button"
+            className={`article-web__save ${isSaved(item.id) ? "is-on" : ""}`}
+            aria-label={isSaved(item.id) ? copy.saved : "Save"}
+            aria-pressed={isSaved(item.id)}
+            onClick={() => toggleSaved(item.id, item)}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              {isSaved(item.id) ? (
+                <path d="M6 4h12a1 1 0 0 1 1 1v16l-7-4-7 4V5a1 1 0 0 1 1-1z" />
+              ) : (
+                <path
+                  d="M6 4h12a1 1 0 0 1 1 1v16l-7-4-7 4V5a1 1 0 0 1 1-1z"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                />
+              )}
+            </svg>
+          </button>
+        ) : null}
       </header>
       {item ? (
-        <ArticleTranslateTab
-          key={selectedText}
-          selectedText={selectedText}
-          sourceLanguage={item.language}
-          firstLanguage={settings.firstLanguage}
-          guideLabel={copy.selectToTranslate}
-          translatingLabel={copy.flashTranslating}
-          errorLabel={copy.flashTranslateFailed}
-          playLabel={copy.flashSpeak}
-          saveLabel={copy.savePhrase}
-          savedLabel={copy.phraseSaved}
-          saved={phrases.some((entry) => entry.id === makePhraseId(selectedText, item.language))}
-          disclosureLabel={copy.translateDisclosure}
-          onSave={({ phrase, translation }) => {
-            setPhrases((prev) => {
-              const next = upsertSavedPhrase(prev, {
-                phrase,
-                translation,
-                language: item.language,
-                firstLanguage: settings.firstLanguage,
-                sourceItemId: item.id,
-                sourceTitle: item.title,
-              });
-              saveSavedPhrases(next);
-              return next;
-            });
-            window.dispatchEvent(new Event("currents:phrases-changed"));
-          }}
-        />
+        <div className="article-guide">
+          <p>{copy.selectToTranslate}</p>
+          <button
+            type="button"
+            className={`article-translate__save ${phraseSaved ? "is-on" : ""}`}
+            aria-label={phraseSaved ? copy.phraseSaved : copy.savePhrase}
+            aria-pressed={phraseSaved}
+            disabled={phraseSaved || !selectedText || !phraseTranslation.trim()}
+            onClick={() => savePhrase({ phrase: selectedText, translation: phraseTranslation })}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              {phraseSaved ? (
+                <path d="M6 4h12a1 1 0 0 1 1 1v16l-7-4-7 4V5a1 1 0 0 1 1-1z" />
+              ) : (
+                <path
+                  d="M6 4h12a1 1 0 0 1 1 1v16l-7-4-7 4V5a1 1 0 0 1 1-1z"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                />
+              )}
+            </svg>
+          </button>
+        </div>
       ) : null}
       {item && frame ? (
         <iframe
@@ -229,6 +268,23 @@ export function ArticlePage() {
           </p>
         </div>
       )}
+      {item && selectedText ? (
+        <ArticleTranslateTab
+          key={selectedText}
+          selectedText={selectedText}
+          sourceLanguage={item.language}
+          firstLanguage={settings.firstLanguage}
+          translatingLabel={copy.flashTranslating}
+          errorLabel={copy.flashTranslateFailed}
+          playLabel={copy.flashSpeak}
+          saveLabel={copy.savePhrase}
+          savedLabel={copy.phraseSaved}
+          saved={phraseSaved}
+          disclosureLabel={copy.translateDisclosure}
+          onSave={savePhrase}
+          onTranslation={onTranslation}
+        />
+      ) : null}
     </div>
   );
 }
