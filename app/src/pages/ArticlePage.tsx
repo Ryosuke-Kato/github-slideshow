@@ -34,7 +34,7 @@ function hostLabel(raw: string): string {
 
 export function ArticlePage() {
   const { id = "" } = useParams();
-  const { feed, savedItems, markRead, settings } = useApp();
+  const { feed, savedItems, markRead, settings, isSaved, toggleSaved } = useApp();
   const copy = uiCopyFor(settings.firstLanguage);
   const [catalog, setCatalog] = useState<FeedItem[]>([]);
   const [catalogReady, setCatalogReady] = useState(false);
@@ -51,6 +51,23 @@ export function ArticlePage() {
   const [selectionArticleId, setSelectionArticleId] = useState(id);
   const frameRef = useRef<HTMLIFrameElement>(null);
   const boundDocument = useRef<Document | null>(null);
+  const phraseSaved = Boolean(
+    item && selectedText && phrases.some((entry) => entry.id === makePhraseId(selectedText, item.language)),
+  );
+  const savePhrase = (payload: { phrase: string; translation: string }) => {
+    if (!item) return;
+    const next = upsertSavedPhrase(phrases, {
+      phrase: payload.phrase,
+      translation: payload.translation,
+      language: item.language,
+      firstLanguage: settings.firstLanguage,
+      sourceItemId: item.id,
+      sourceTitle: item.title,
+    });
+    saveSavedPhrases(next);
+    setPhrases(next);
+    window.dispatchEvent(new Event("currents:phrases-changed"));
+  };
 
   if (selectionArticleId !== id) {
     setSelectionArticleId(id);
@@ -176,7 +193,34 @@ export function ArticlePage() {
           <p className="article-web__title">{item?.title || "Article"}</p>
           <p className="article-web__host">{url ? hostLabel(url) : item?.source || ""}</p>
         </div>
+        {item ? (
+          <button
+            type="button"
+            className={`article-web__save ${isSaved(item.id) ? "is-on" : ""}`}
+            aria-label={isSaved(item.id) ? copy.saved : "Save"}
+            aria-pressed={isSaved(item.id)}
+            onClick={() => toggleSaved(item.id, item)}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              {isSaved(item.id) ? (
+                <path d="M6 4h12a1 1 0 0 1 1 1v16l-7-4-7 4V5a1 1 0 0 1 1-1z" />
+              ) : (
+                <path
+                  d="M6 4h12a1 1 0 0 1 1 1v16l-7-4-7 4V5a1 1 0 0 1 1-1z"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                />
+              )}
+            </svg>
+          </button>
+        ) : null}
       </header>
+      {item ? (
+        <div className="article-guide">
+          <p>{copy.selectToTranslate}</p>
+        </div>
+      ) : null}
       {item && frame ? (
         <iframe
           ref={frameRef}
@@ -198,7 +242,7 @@ export function ArticlePage() {
           </p>
         </div>
       )}
-      {item ? (
+      {item && selectedText ? (
         <ArticleTranslateTab
           key={selectedText}
           selectedText={selectedText}
@@ -209,23 +253,9 @@ export function ArticlePage() {
           playLabel={copy.flashSpeak}
           saveLabel={copy.savePhrase}
           savedLabel={copy.phraseSaved}
-          saved={phrases.some((entry) => entry.id === makePhraseId(selectedText, item.language))}
+          saved={phraseSaved}
           disclosureLabel={copy.translateDisclosure}
-          onSave={({ phrase, translation }) => {
-            setPhrases((prev) => {
-              const next = upsertSavedPhrase(prev, {
-                phrase,
-                translation,
-                language: item.language,
-                firstLanguage: settings.firstLanguage,
-                sourceItemId: item.id,
-                sourceTitle: item.title,
-              });
-              saveSavedPhrases(next);
-              return next;
-            });
-            window.dispatchEvent(new Event("currents:phrases-changed"));
-          }}
+          onSave={savePhrase}
         />
       ) : null}
     </div>

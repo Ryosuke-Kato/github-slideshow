@@ -41,7 +41,9 @@ export function ArticleTranslateTab({
       setTranslation("");
       try {
         const next = await translateText(selectedText, sourceLanguage, firstLanguage);
-        if (!cancelled) setTranslation(next);
+        if (!cancelled) {
+          setTranslation(next);
+        }
       } catch {
         if (!cancelled) setError(errorLabel);
       } finally {
