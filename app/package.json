@@ -18,6 +18,7 @@
     "android:build": "bash scripts/build-android-test.sh",
     "android:test": "bash scripts/build-android-test.sh",
     "android:bump": "node scripts/android-version.mjs bump",
+    "android:bundle": "bash scripts/build-android-bundle.sh",
     "android:open": "npx cap open android",
     "ios:prepare": "bash scripts/prepare-ios-testflight.sh",
     "ios:open": "npx cap open ios"
